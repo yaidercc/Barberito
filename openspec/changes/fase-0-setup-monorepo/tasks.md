@@ -7,7 +7,7 @@
 ## 2. Proyecto del front
 
 - [x] 2.1 Crear el proyecto de Vite con React y TypeScript en `frontend/`, con las versiones del diseño, modo estricto y alias `@/`, sin los archivos de ejemplo. Verificar que `npm run build` pasa. Commit: `chore(frontend): scaffold vite app`
-- [ ] 2.2 Configurar ESLint y Prettier. Verificar que `npm run lint` y `npm run format:check` pasan. Commit: `chore(frontend): add eslint and prettier`
+- [x] 2.2 Configurar ESLint y Prettier. Verificar que `npm run lint` y `npm run format:check` pasan. Commit: `chore(frontend): add eslint and prettier`
 - [ ] 2.3 Configurar Vitest con jsdom y Testing Library. Verificar con un test mínimo que `npm test` corre. Commit: `test(frontend): set up vitest`
 - [x] 2.4 Instalar las librerías de datos, rutas, formularios, fechas e íconos. Verificar que `npm ls` no reporta conflictos y que ningún paquete rechaza la versión de Node. Commit: `chore(frontend): add base libraries`
 
