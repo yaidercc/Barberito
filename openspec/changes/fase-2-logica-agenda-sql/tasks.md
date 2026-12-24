@@ -1,6 +1,6 @@
 ## 1. Horas libres
 
-- [ ] 1.1 Crear la migración `scheduling_functions` con `_raise_app_error`, `_working_ranges`, `_compute_slots` y `available_slots`, con sus permisos y comentarios. Verificar con `available_slots.test.sql` todos los escenarios de `disponibilidad`. Commit: `feat(db): compute available slots`
+- [x] 1.1 Crear la migración `scheduling_functions` con `_raise_app_error`, `_working_ranges`, `_compute_slots` y `available_slots`, con sus permisos y comentarios. Verificar con `available_slots.test.sql` todos los escenarios de `disponibilidad`. Commit: `feat(db): compute available slots`
 
 ## 2. Citas
 
