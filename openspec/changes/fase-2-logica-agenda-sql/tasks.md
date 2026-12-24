@@ -10,7 +10,7 @@
 
 ## 3. Clientes y horario
 
-- [ ] 3.1 Agregar `search_clients`. Verificar con `clients_and_hours.test.sql` los escenarios de búsqueda. Commit: `feat(db): add client search`
+- [x] 3.1 Agregar `search_clients`. Verificar con `clients_and_hours.test.sql` los escenarios de búsqueda. Commit: `feat(db): add client search`
 - [ ] 3.2 Agregar `replace_working_hours`. Verificar en el mismo archivo los escenarios de guardar el horario. Commit: `feat(db): add replace_working_hours`
 
 ## 4. Tipos

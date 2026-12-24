@@ -431,3 +431,42 @@ from public, anon, authenticated;
 grant execute on function
   public.set_appointment_status(uuid, public.appointment_status)
 to authenticated;
+
+-- ============================================================================
+-- Clientes
+-- ============================================================================
+
+-- Busca clientes por parte del nombre (sin tildes ni mayúsculas) o del teléfono.
+-- Vacío: devuelve los de visita más reciente. Máximo 20.
+-- strpos en vez de like: así % y _ no funcionan como comodines.
+-- Solo lee, así que no necesita security definer: RLS también la protege.
+create function public.search_clients(p_query text)
+returns table (id uuid, name text, phone text, appointments_count int, last_visit_at timestamptz)
+language sql
+stable
+set search_path = ''
+as $$
+  with q as (
+    select extensions.unaccent(lower(trim(coalesce(p_query, '')))) as text,
+           -- Con letras es un nombre: no se busca en el teléfono.
+           case when p_query ~ '[[:alpha:]]' then ''
+                else regexp_replace(coalesce(p_query, ''), '[^0-9]', '', 'g') end as digits
+  )
+  select c.id, c.name, c.phone, h.appointments_count, h.last_visit_at
+  from public.clients c
+  cross join q
+  cross join lateral (
+    select (count(*) filter (where a.status <> 'CANCELLED'))::int as appointments_count,
+           max(a.starts_at) filter (where a.status = 'DONE') as last_visit_at
+    from public.appointments a
+    where a.barber_id = c.barber_id and a.client_id = c.id
+  ) h
+  where c.barber_id = (select auth.uid())
+    and (strpos(extensions.unaccent(lower(c.name)), q.text) > 0
+         or (q.digits <> '' and strpos(c.phone, q.digits) > 0))
+  order by h.last_visit_at desc nulls last, c.name
+  limit 20;
+$$;
+
+revoke execute on function public.search_clients(text) from public, anon, authenticated;
+grant execute on function public.search_clients(text) to authenticated;
