@@ -10,7 +10,7 @@
 
 ## 3. Panel
 
-- [ ] 3.1 Crear el router, `RequireAuth`, `AppLayout`, `TabBar`, las páginas de error y las cuatro pantallas con su título, y borrar `App.tsx`. Verificar con tests los escenarios de `navegacion` sobre sesión, barra, dirección inexistente y fallo inesperado. Commit: `feat(app): add protected routes and tab bar`
+- [x] 3.1 Crear el router, `RequireAuth`, `AppLayout`, `TabBar`, las páginas de error y las cuatro pantallas con su título, y borrar `App.tsx`. Verificar con tests los escenarios de `navegacion` sobre sesión, barra, dirección inexistente y fallo inesperado. Commit: `feat(app): add protected routes and tab bar`
 - [ ] 3.2 Crear `useBarber`, y con él la fecha de Hoy y el perfil y "Cerrar sesión" en Ajustes. Verificar con tests los escenarios de carga, fallo, reintento y cierre de sesión. Commit: `feat(app): show barber profile and sign out`
 
 ## 4. Cierre de la fase
