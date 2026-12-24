@@ -13,7 +13,7 @@ import {
   type SlotsQuery,
 } from '../api/appointments.api';
 import type { Appointment } from '../lib/agenda-types';
-import { AppointmentFormSheet } from './AppointmentFormSheet';
+import { AppointmentFormSheet, type BookingDraft } from './AppointmentFormSheet';
 
 vi.mock('../api/appointments.api');
 vi.mock('@/features/clients/api/clients.api');
@@ -49,7 +49,7 @@ beforeEach(() => {
   );
 });
 
-function open(props: { within?: Range; moving?: Appointment } = {}) {
+function open(props: { within?: Range; moving?: Appointment; draft?: BookingDraft } = {}) {
   renderWithProviders(
     <AppointmentFormSheet barber={barber} date={MONDAY} onClose={onClose} {...props} />,
   );
@@ -82,9 +82,35 @@ describe('agendar', () => {
       startsAt: at('16:00'),
       notes: 'Degradado',
       allowOutsideHours: false,
+      source: 'PANEL',
     });
     await click('Listo');
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('con los datos de la voz se abre lleno y se guarda con origen VOICE', async () => {
+    open({
+      draft: {
+        client: { kind: 'existing', client: CLIENT },
+        clientName: 'Carlos',
+        serviceId: CORTE.id,
+        time: '15:10',
+        notes: 'Degradado',
+      },
+    });
+    await screen.findByRole('button', { name: /^Corte ?30/ });
+    expect(pressed()).toEqual([expect.stringContaining('Corte30')]);
+    expect(screen.getByLabelText('Otra hora')).toHaveValue('15:10');
+    await submit();
+    await screen.findByRole('dialog', { name: 'Cita agendada' });
+    expect(createAppointment).toHaveBeenCalledExactlyOnceWith({
+      client: { id: 'client-9' },
+      serviceId: 'service-1',
+      startsAt: at('15:10'),
+      notes: 'Degradado',
+      allowOutsideHours: false,
+      source: 'VOICE',
+    });
   });
 
   it('desde un hueco deja marcada la primera hora disponible', async () => {

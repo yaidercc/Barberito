@@ -10,7 +10,7 @@
 
 - [x] 2.1 Crear `match-clients.ts` y `check-slot.ts`. Verificar con tests los escenarios de "Reconocer al cliente" y los de hora libre, ocupada, bloqueada, pasada y fuera de horario. Commit: `feat(voice): match clients and check slots`
 - [x] 2.2 Crear `useSpeechRecognition`. Verificar con una API falsa: texto en vivo, silencio, "Listo", 8 segundos sin palabras, cada error de la decisión 7 y que se apaga al cerrar. Commit: `feat(voice): add speech recognition hook`
-- [ ] 2.3 Hacer que `createAppointment` reciba el origen y devuelva el id, y que `AppointmentFormSheet` acepte datos iniciales. Verificar que los tests de la fase 4 siguen pasando y que el formulario se abre lleno. Commit: `feat(agenda): prefill booking form`
+- [x] 2.3 Hacer que `createAppointment` reciba el origen y devuelva el id, y que `AppointmentFormSheet` acepte datos iniciales. Verificar que los tests de la fase 4 siguen pasando y que el formulario se abre lleno. Commit: `feat(agenda): prefill booking form`
 
 ## 3. Panel de voz
 

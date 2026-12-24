@@ -13,12 +13,20 @@ export type ClientSelection =
 interface ClientPickerProps {
   value: ClientSelection | null;
   onChange: (value: ClientSelection | null) => void;
+  /** Texto con el que empieza la búsqueda. */
+  initialSearch?: string;
   nameError?: string;
   phoneError?: string;
 }
 
 /** Escoge un cliente guardado o escribe los datos de uno nuevo. */
-export function ClientPicker({ value, onChange, nameError, phoneError }: ClientPickerProps) {
+export function ClientPicker({
+  value,
+  onChange,
+  initialSearch,
+  nameError,
+  phoneError,
+}: ClientPickerProps) {
   if (value?.kind === 'existing') {
     return (
       <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card-2 pl-4">
@@ -37,17 +45,19 @@ export function ClientPicker({ value, onChange, nameError, phoneError }: ClientP
       />
     );
   }
-  return <ClientSearch onChange={onChange} error={nameError} />;
+  return <ClientSearch onChange={onChange} initialText={initialSearch} error={nameError} />;
 }
 
 function ClientSearch({
   onChange,
+  initialText = '',
   error,
 }: {
   onChange: (value: ClientSelection) => void;
+  initialText?: string;
   error?: string;
 }) {
-  const [text, setText] = useState('');
+  const [text, setText] = useState(initialText);
   const results = useClientSearch(text);
 
   function createNew() {

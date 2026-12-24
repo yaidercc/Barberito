@@ -17,6 +17,8 @@ export interface NewAppointment {
   startsAt: Date;
   notes: string;
   allowOutsideHours: boolean;
+  /** Cómo se agendó: con el formulario o por voz. */
+  source: 'PANEL' | 'VOICE';
 }
 
 export interface AppointmentMove {
@@ -47,21 +49,24 @@ export async function fetchSlots({ serviceId, date, movingId }: SlotsQuery): Pro
   return slots.map((slot) => new Date(slot.starts_at));
 }
 
-export async function createAppointment(input: NewAppointment): Promise<void> {
+/** Devuelve el id de la cita creada. */
+export async function createAppointment(input: NewAppointment): Promise<string> {
   const client =
     'id' in input.client
       ? { p_client_id: input.client.id }
       : { p_client_name: input.client.name, p_client_phone: input.client.phone };
 
-  unwrap(
+  const appointment = unwrap(
     await supabase.rpc('create_appointment', {
       ...client,
       p_service_id: input.serviceId,
       p_starts_at: input.startsAt.toISOString(),
       p_notes: input.notes,
       p_allow_outside_hours: input.allowOutsideHours,
+      p_source: input.source,
     }),
   );
+  return appointment.id;
 }
 
 export async function rescheduleAppointment(input: AppointmentMove): Promise<void> {

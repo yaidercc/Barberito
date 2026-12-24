@@ -36,12 +36,25 @@ type TimeChoice =
 
 type Errors = Partial<Record<'client' | 'phone' | 'service' | 'date' | 'time' | 'form', string>>;
 
+/** Datos que ya se conocen al abrir el formulario, como los que se entendieron por voz. */
+export interface BookingDraft {
+  client: ClientSelection | null;
+  /** Nombre para buscar, si todavía no se sabe qué cliente es. */
+  clientName: string;
+  serviceId: string | null;
+  /** HH:mm, o vacío. */
+  time: string;
+  notes: string;
+}
+
 interface AppointmentFormSheetProps {
   barber: Barber;
   date: DateKey;
   within?: Range;
   /** Cita que se mueve. Sin ella, el formulario agenda una nueva. */
   moving?: Appointment;
+  /** Cita entendida por voz, para revisarla aquí. Se guarda con origen VOICE. */
+  draft?: BookingDraft;
   onClose: () => void;
 }
 
@@ -50,22 +63,26 @@ export function AppointmentFormSheet({
   date: initialDate,
   within,
   moving,
+  draft,
   onClose,
 }: AppointmentFormSheetProps) {
   const { timezone } = barber;
   const originalStart = moving ? new Date(moving.starts_at) : null;
 
-  const [client, setClient] = useState<ClientSelection | null>(null);
-  const [serviceId, setServiceId] = useState<string | null>(moving?.service.id ?? null);
-  const [date, setDate] = useState(initialDate);
-  const [time, setTime] = useState<TimeChoice>(
-    originalStart ? { kind: 'slot', startsAt: originalStart } : { kind: 'suggested' },
+  const [client, setClient] = useState<ClientSelection | null>(draft?.client ?? null);
+  const [serviceId, setServiceId] = useState<string | null>(
+    moving?.service.id ?? draft?.serviceId ?? null,
   );
-  const [notes, setNotes] = useState(moving?.notes ?? '');
+  const [date, setDate] = useState(initialDate);
+  const [time, setTime] = useState<TimeChoice>(() => {
+    if (originalStart) return { kind: 'slot', startsAt: originalStart };
+    return draft?.time ? { kind: 'custom', time: draft.time } : { kind: 'suggested' };
+  });
+  const [notes, setNotes] = useState(moving?.notes ?? draft?.notes ?? '');
   const [errors, setErrors] = useState<Errors>({});
   const [confirmOutside, setConfirmOutside] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [changed, setChanged] = useState(false);
+  const [changed, setChanged] = useState(draft !== undefined);
   const [booked, setBooked] = useState<{ clientName: string; startsAt: Date } | null>(null);
 
   const services = useServices();
@@ -144,6 +161,7 @@ export function AppointmentFormSheet({
           startsAt,
           notes,
           allowOutsideHours,
+          source: draft ? 'VOICE' : 'PANEL',
         });
         setBooked({
           clientName: client.kind === 'existing' ? client.client.name : client.name.trim(),
@@ -206,6 +224,7 @@ export function AppointmentFormSheet({
         ) : (
           <ClientPicker
             value={client}
+            initialSearch={draft?.clientName}
             onChange={(value) => edit(() => setClient(value))}
             nameError={errors.client}
             phoneError={errors.phone}

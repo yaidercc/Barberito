@@ -13,10 +13,11 @@ export function useSaveAppointment() {
   const queryClient = useQueryClient();
   const refresh = useAgendaRefresh();
 
-  async function create(input: NewAppointment): Promise<void> {
+  async function create(input: NewAppointment): Promise<string> {
     try {
-      await createAppointment(input);
+      const id = await createAppointment(input);
       void queryClient.invalidateQueries({ queryKey: queryKeys.clients.all });
+      return id;
     } finally {
       refresh();
     }
