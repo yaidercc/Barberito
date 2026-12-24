@@ -1,6 +1,6 @@
 ## 1. Esquema
 
-- [ ] 1.1 Crear la migración `init` con extensiones, enums, las seis tablas, restricciones e índices (decisiones 1 a 3). Verificar que `npm run db:reset` la aplica sin errores. Commit: `feat(db): add initial schema`
+- [x] 1.1 Crear la migración `init` con extensiones, enums, las seis tablas, restricciones e índices (decisiones 1 a 3). Verificar que `npm run db:reset` la aplica sin errores. Commit: `feat(db): add initial schema`
 - [ ] 1.2 Escribir `schema.test.sql` con los escenarios de `servicios`, `horario`, `citas` y las validaciones del perfil. Verificar que `npm run db:test` pasa. Commit: `test(db): cover schema constraints`
 
 ## 2. Registro y teléfono
