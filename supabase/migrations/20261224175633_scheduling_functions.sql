@@ -387,3 +387,47 @@ from public, anon, authenticated;
 grant execute on function
   public.reschedule_appointment(uuid, timestamptz, uuid, text, boolean)
 to authenticated;
+
+-- Cambia el estado de una cita.
+--   BOOKED -> DONE, NO_SHOW o CANCELLED
+--   DONE, NO_SHOW o CANCELLED -> BOOKED (deshacer)
+-- Al deshacer solo importa que nadie haya ocupado el hueco: lo garantiza appointments_no_overlap.
+-- Errores: NOT_FOUND, INVALID_STATUS_TRANSITION, SLOT_TAKEN.
+create function public.set_appointment_status(p_id uuid, p_status public.appointment_status)
+returns public.appointments
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_appointment public.appointments;
+begin
+  select * into v_appointment from public.appointments a
+  where a.id = p_id and a.barber_id = auth.uid()
+  for update;
+  if not found then
+    perform public._raise_app_error('NOT_FOUND');
+  end if;
+
+  -- Exactamente uno de los dos estados debe ser BOOKED.
+  if p_status is null or (v_appointment.status = 'BOOKED') = (p_status = 'BOOKED') then
+    perform public._raise_app_error('INVALID_STATUS_TRANSITION');
+  end if;
+
+  update public.appointments a set status = p_status
+  where a.id = p_id
+  returning * into v_appointment;
+
+  return v_appointment;
+exception
+  when exclusion_violation then
+    perform public._raise_app_error('SLOT_TAKEN');
+end;
+$$;
+
+revoke execute on function
+  public.set_appointment_status(uuid, public.appointment_status)
+from public, anon, authenticated;
+grant execute on function
+  public.set_appointment_status(uuid, public.appointment_status)
+to authenticated;

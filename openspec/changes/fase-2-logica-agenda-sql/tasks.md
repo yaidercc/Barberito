@@ -6,7 +6,7 @@
 
 - [x] 2.1 Agregar `_slot_rejection` y `create_appointment`. Verificar con `create_appointment.test.sql` los escenarios de agendar, rechazos, permiso fuera de horario y cliente al agendar. Commit: `feat(db): add create_appointment`
 - [x] 2.2 Agregar `reschedule_appointment`. Verificar con `change_appointment.test.sql` los escenarios de mover. Commit: `feat(db): add reschedule_appointment`
-- [ ] 2.3 Agregar `set_appointment_status`. Verificar en el mismo archivo las 16 combinaciones de estados y el hueco ocupado. Commit: `feat(db): add set_appointment_status`
+- [x] 2.3 Agregar `set_appointment_status`. Verificar en el mismo archivo las 16 combinaciones de estados y el hueco ocupado. Commit: `feat(db): add set_appointment_status`
 
 ## 3. Clientes y horario
 
