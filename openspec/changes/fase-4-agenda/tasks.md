@@ -21,7 +21,7 @@
 
 - [x] 4.1 Crear `CalendarPage` con pestañas, flechas, "Hoy", la vista en la dirección y la vista de día. Verificar con tests los escenarios de "Navegar el calendario". Commit: `feat(calendar): add day view and navigation`
 - [x] 4.2 Crear `week-layout` y `WeekView`. Verificar con tests los escenarios de "Vista de semana". Commit: `feat(calendar): add week view`
-- [ ] 4.3 Crear `MonthView`. Verificar con tests los escenarios de "Vista de mes" y meses que empiezan en lunes y en domingo. Commit: `feat(calendar): add month view`
+- [x] 4.3 Crear `MonthView`. Verificar con tests los escenarios de "Vista de mes" y meses que empiezan en lunes y en domingo. Commit: `feat(calendar): add month view`
 - [x] 4.4 Crear `TimeOffFormSheet` y `TimeOffSheet`. Verificar con tests los escenarios de "Bloquear tiempo desde la app". Commit: `feat(agenda): block and unblock time`
 
 ## 5. Cierre de la fase
