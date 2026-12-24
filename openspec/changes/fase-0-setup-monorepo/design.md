@@ -46,6 +46,8 @@ Sin npm workspaces: hay un solo paquete de JavaScript y cada carpeta se instala 
 
 `npm i -D supabase` y se usa con `npx supabase`. La versión queda en el repo y es igual en cualquier computador. Una instalación global puede cambiar de una máquina a otra.
 
+La CLI 3 genera `config.jsonc`; se convirtió a `config.toml` con `supabase config convert --to toml`, un formato que sigue soportado.
+
 En `config.toml`:
 
 | Clave | Valor | Motivo |
@@ -71,13 +73,14 @@ En `config.toml`:
 | Íconos | `lucide-react` | 1 |
 | Tests | `vitest`, `jsdom` | 5, **29** |
 | | `@testing-library/react`, `dom`, `jest-dom` | 16, 10, 8 |
-| Calidad | `eslint`, `typescript-eslint` | 10, 8 |
+| Calidad | `eslint`, `typescript-eslint` | **10.9**, 8 |
 | | `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh` | 7, 0.5 |
 | | `prettier`, `eslint-config-prettier` | 3, 10 |
 
 Las que están en negrita no son la última versión:
 - **`react-router` 7:** es la que pide el plan, y la 8 no soporta Node 22.14.
 - **`jsdom` 29:** la última que soporta Node 22.14.
+- **`eslint` 10.9:** desde la 10.10 usa una caché interna que pide Node 22.18. Se descubrió al implementar.
 - **`typescript` 6.0:** `typescript-eslint` todavía no soporta la 7.
 
 Alternativa: actualizar Node y usar todo en su última versión. Se descarta porque ninguna función del MVP lo necesita.
@@ -149,4 +152,5 @@ Para que Yaider las apruebe o las cambie:
 - [La primera vez, `supabase start` descarga varias imágenes de Docker y puede tardar] → Avisarlo en el README. Las siguientes veces arranca rápido.
 - [Google Fonts necesita internet] → `display=swap` y fuentes del sistema como respaldo.
 - [Librerías instaladas que todavía no se usan] → No llegan al navegador hasta que algún archivo las importa.
+- [`eslint` 10.9 trae una versión de `minimatch` con 2 alertas moderadas de `npm audit`] → Solo se usa al revisar el código, no llega a la app. Se resuelve al subir a Node 22.18 y ESLint 10.17.
 - [La plantilla de Vite cambia con el tiempo] → La configuración que manda es la de este documento; lo que sobre de la plantilla se quita.
