@@ -21,6 +21,6 @@
 
 ## 5. Cierre de la fase
 
-- [ ] 5.1 Verificar que `npm run db:reset` y `npm run db:test` pasan completos, y también `npm run lint`, `npm run build` y `npm test` en `frontend/`
-- [ ] 5.2 Verificar por la API: la cuenta demo inicia sesión y lee sus citas con cliente y servicio; sin sesión no se lee nada; un registro nuevo crea su perfil y no ve los datos demo; un registro sin nombre se rechaza. Borrar la cuenta de prueba
-- [ ] 5.3 Verificar que Studio abre y muestra el barbero demo, sus servicios, su horario y sus citas
+- [x] 5.1 Verificar que `npm run db:reset` y `npm run db:test` pasan completos, y también `npm run lint`, `npm run build` y `npm test` en `frontend/`
+- [x] 5.2 Verificar por la API: la cuenta demo inicia sesión y lee sus citas con cliente y servicio; sin sesión no se lee nada; un registro nuevo crea su perfil y no ve los datos demo; un registro sin nombre se rechaza. Borrar la cuenta de prueba
+- [x] 5.3 Verificar que Studio abre y muestra el barbero demo, sus servicios, su horario y sus citas
