@@ -6,9 +6,13 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "db:types": "supabase gen types typescript --local > frontend/src/shared/types/database.ts"
+    "db:types": "supabase gen types typescript --local > frontend/src/shared/types/database.ts",
+    "fn:test": "deno test --config supabase/functions/voice-interpret/deno.json supabase/functions/voice-interpret",
+    "fn:check": "deno fmt --check --config supabase/functions/voice-interpret/deno.json supabase/functions/voice-interpret && deno lint --config supabase/functions/voice-interpret/deno.json supabase/functions/voice-interpret",
+    "fn:eval": "deno run --config supabase/functions/voice-interpret/deno.json --env-file=supabase/functions/.env --allow-env --allow-net supabase/functions/voice-interpret/phrases.eval.ts"
   },
   "devDependencies": {
+    "deno": "^2.9.10",
     "supabase": "^3.8.0"
   },
   "engines": {
