@@ -32,7 +32,7 @@ El detalle de cada fase está en `docs/07-plan-de-implementacion.md`. Lee solo l
 | [x] | `fase-0-setup-monorepo` | `02`, `06` (tokens) |
 | [x] | `fase-1-esquema-rls-seed` | `03`, `04` §1–2 |
 | [x] | `fase-2-logica-agenda-sql` | `05` §A, `04` §2 y §5 |
-| [ ] | `fase-3-front-base` | `02` (frontend), `04` §2–3, `06` (tokens, rutas, principios, Login; **sin registro**) |
+| [x] | `fase-3-front-base` | `02` (frontend), `04` §2–3, `06` (tokens, rutas, principios, Login; **sin registro**) |
 | [ ] | `fase-4-agenda` | `05` §B, `04` §4–5 y §7, `06` (Hoy, Calendario, NewAppointmentSheet) |
 | [ ] | `fase-5-voz` | `08`, `04` §8 |
 | [ ] | `fase-6-ajustes` | `04` §4–5, `06` (Ajustes) |
