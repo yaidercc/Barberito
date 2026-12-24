@@ -15,7 +15,7 @@
 
 ## 4. Datos demo y tipos
 
-- [ ] 4.1 Crear `seed.sql` según la decisión 8. Verificar tras `npm run db:reset` que existen la cuenta, 3 servicios, 12 bloques de horario, 8 clientes, citas en los cuatro estados y un bloqueo. Commit: `feat(db): add demo seed`
+- [x] 4.1 Crear `seed.sql` según la decisión 8. Verificar tras `npm run db:reset` que existen la cuenta, 3 servicios, 12 bloques de horario, 8 clientes, citas en los cuatro estados y un bloqueo. Commit: `feat(db): add demo seed`
 - [ ] 4.2 Regenerar los tipos con `npm run db:types`. Verificar que incluyen las seis tablas y que `npm run build` pasa. Commit: `chore(frontend): regenerate database types`
 - [ ] 4.3 Agregar la cuenta demo al `README.md`. Verificar que los datos coinciden con el seed. Commit: `docs: add demo account`
 
