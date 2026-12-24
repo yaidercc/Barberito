@@ -23,16 +23,144 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            [_ in never]: never
+            "appointments": {
+                  Row: {
+                    "barber_id": string,"client_id": string,"created_at": string,"ends_at": string,"id": string,"notes": string | null,"price": number,"service_id": string,"source": Database["public"]['Enums']["appointment_source"],"starts_at": string,"status": Database["public"]['Enums']["appointment_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "barber_id": string,"client_id": string,"created_at"?: string,"ends_at": string,"id"?: string,"notes"?: string | null,"price": number,"service_id": string,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at": string,"status"?: Database["public"]['Enums']["appointment_status"]
+                  }
+                  Update: {
+                    "barber_id"?: string,"client_id"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"notes"?: string | null,"price"?: number,"service_id"?: string,"source"?: Database["public"]['Enums']["appointment_source"],"starts_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointments_barber_id_fkey"
+      columns: ["barber_id"]
+isOneToOne: false
+      referencedRelation: "barbers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appointments_client_fkey"
+      columns: ["barber_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["barber_id","id"]
+    },{
+      foreignKeyName: "appointments_service_fkey"
+      columns: ["barber_id","service_id"]
+isOneToOne: false
+      referencedRelation: "services"
+      referencedColumns: ["barber_id","id"]
+    }
+                  ]
+                },"barbers": {
+                  Row: {
+                    "address": string | null,"confirmation_note": string,"created_at": string,"id": string,"name": string,"shop_name": string,"slot_interval_min": number,"timezone": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"confirmation_note"?: string,"created_at"?: string,"id": string,"name": string,"shop_name": string,"slot_interval_min"?: number,"timezone"?: string
+                  }
+                  Update: {
+                    "address"?: string | null,"confirmation_note"?: string,"created_at"?: string,"id"?: string,"name"?: string,"shop_name"?: string,"slot_interval_min"?: number,"timezone"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"clients": {
+                  Row: {
+                    "barber_id": string,"created_at": string,"id": string,"name": string,"phone": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "barber_id": string,"created_at"?: string,"id"?: string,"name": string,"phone"?: string | null
+                  }
+                  Update: {
+                    "barber_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"phone"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clients_barber_id_fkey"
+      columns: ["barber_id"]
+isOneToOne: false
+      referencedRelation: "barbers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"services": {
+                  Row: {
+                    "barber_id": string,"color": Database["public"]['Enums']["service_color"],"created_at": string,"duration_min": number,"id": string,"is_active": boolean,"name": string,"price": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "barber_id": string,"color"?: Database["public"]['Enums']["service_color"],"created_at"?: string,"duration_min"?: number,"id"?: string,"is_active"?: boolean,"name": string,"price": number
+                  }
+                  Update: {
+                    "barber_id"?: string,"color"?: Database["public"]['Enums']["service_color"],"created_at"?: string,"duration_min"?: number,"id"?: string,"is_active"?: boolean,"name"?: string,"price"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "services_barber_id_fkey"
+      columns: ["barber_id"]
+isOneToOne: false
+      referencedRelation: "barbers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"time_off": {
+                  Row: {
+                    "barber_id": string,"created_at": string,"ends_at": string,"id": string,"reason": string | null,"starts_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "barber_id": string,"created_at"?: string,"ends_at": string,"id"?: string,"reason"?: string | null,"starts_at": string
+                  }
+                  Update: {
+                    "barber_id"?: string,"created_at"?: string,"ends_at"?: string,"id"?: string,"reason"?: string | null,"starts_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "time_off_barber_id_fkey"
+      columns: ["barber_id"]
+isOneToOne: false
+      referencedRelation: "barbers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"working_hours": {
+                  Row: {
+                    "barber_id": string,"end_time": string,"id": string,"start_time": string,"weekday": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "barber_id": string,"end_time": string,"id"?: string,"start_time": string,"weekday": number
+                  }
+                  Update: {
+                    "barber_id"?: string,"end_time"?: string,"id"?: string,"start_time"?: string,"weekday"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "working_hours_barber_id_fkey"
+      columns: ["barber_id"]
+isOneToOne: false
+      referencedRelation: "barbers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "normalize_phone":
+{ Args: { "p_phone": string }; Returns: string
+                           }
           }
           Enums: {
-            [_ in never]: never
+            "appointment_source": "PANEL"|"VOICE"|"LINK"|"WHATSAPP","appointment_status": "BOOKED"|"DONE"|"NO_SHOW"|"CANCELLED","service_color": "red"|"blue"|"gold"|"green"|"purple"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -152,7 +280,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            
+            "appointment_source": ["PANEL", "VOICE", "LINK", "WHATSAPP"],"appointment_status": ["BOOKED", "DONE", "NO_SHOW", "CANCELLED"],"service_color": ["red", "blue", "gold", "green", "purple"]
           }
         }
 } as const
