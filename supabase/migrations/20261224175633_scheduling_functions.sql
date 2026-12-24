@@ -470,3 +470,60 @@ $$;
 
 revoke execute on function public.search_clients(text) from public, anon, authenticated;
 grant execute on function public.search_clients(text) to authenticated;
+
+-- ============================================================================
+-- Horario
+-- ============================================================================
+
+-- Reemplaza todo el horario semanal del barbero de la sesión.
+-- p_blocks: [{ "weekday": 1, "start_time": "10:00", "end_time": "12:30" }, ...]
+-- Un día sin bloques queda cerrado. No toca las citas ya agendadas.
+-- Si algo es inválido, lanza VALIDATION_ERROR y el horario anterior se conserva.
+create function public.replace_working_hours(p_blocks jsonb)
+returns setof public.working_hours
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_barber_id uuid := auth.uid();
+begin
+  if p_blocks is null or jsonb_typeof(p_blocks) <> 'array' then
+    perform public._raise_app_error('VALIDATION_ERROR');
+  end if;
+
+  -- Bloquea el perfil: si llegan dos horarios a la vez, el segundo espera al primero.
+  perform 1 from public.barbers b where b.id = v_barber_id for update;
+
+  delete from public.working_hours w where w.barber_id = v_barber_id;
+
+  insert into public.working_hours (barber_id, weekday, start_time, end_time)
+  select v_barber_id, x.weekday, x.start_time, x.end_time
+  from jsonb_to_recordset(p_blocks) as x (weekday smallint, start_time time, end_time time);
+
+  if exists (
+    select 1 from public.working_hours w
+    where w.barber_id = v_barber_id
+      and (extract(epoch from w.start_time) % 300 <> 0 or extract(epoch from w.end_time) % 300 <> 0)
+  ) then
+    perform public._raise_app_error('VALIDATION_ERROR', 'Las horas deben ir de 5 en 5 minutos');
+  end if;
+
+  return query
+    select * from public.working_hours w
+    where w.barber_id = v_barber_id
+    order by w.weekday, w.start_time;
+exception
+  when exclusion_violation then
+    perform public._raise_app_error('VALIDATION_ERROR', 'Hay bloques que se cruzan el mismo día');
+  when check_violation then
+    perform public._raise_app_error('VALIDATION_ERROR', 'Cada bloque debe empezar antes de terminar, en un día válido');
+  when not_null_violation then
+    perform public._raise_app_error('VALIDATION_ERROR', 'Faltan datos en un bloque');
+  when data_exception then -- una hora o un día mal escritos
+    perform public._raise_app_error('VALIDATION_ERROR');
+end;
+$$;
+
+revoke execute on function public.replace_working_hours(jsonb) from public, anon, authenticated;
+grant execute on function public.replace_working_hours(jsonb) to authenticated;
