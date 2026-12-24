@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reservar</title>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;family=Rye&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E0D1}
+a{color:#B3261E}a:hover{color:#1A1918}
+.pole{height:6px;background:repeating-linear-gradient(135deg,#D93A2B 0 12px,#F3EBDD 12px 24px,#3D7CC9 24px 36px,#F3EBDD 36px 48px)}
+button{font-family:inherit;cursor:pointer}
+</style>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3EBDD; color: #1A1918; font-family: Inter, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div class="pole"></div>
+<header style="padding: 22px 20px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<span style="font-family: Rye, serif; font-size: 26px; line-height: 1.1">[Nombre de la barbería]</span>
+<span style="font-size: 13px; color: #5E574D">Reserva tu turno en 3 pasos</span>
+</header>
+
+<ol aria-label="Pasos" style="list-style: none; margin: 14px 20px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px">
+<li style="height: 6px; border-radius: 999px; background: #1A1918"></li>
+<li style="height: 6px; border-radius: 999px; background: #1A1918"></li>
+<li style="height: 6px; border-radius: 999px; background: #CFC4B2"></li>
+</ol>
+
+<h2 style="margin: 18px 20px 10px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 1px">1 · Servicio</h2>
+<div style="margin: 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+<button style="border: 1.5px solid #CFC4B2; background: #FFFFFF; border-radius: 14px; padding: 12px 8px; display: flex; flex-direction: column; gap: 4px; align-items: center; color: #1A1918"><span style="font-weight: 700; font-size: 14px">Corte</span><span style="font-size: 12px; color: #5E574D">$25.000</span></button>
+<button style="border: 1.5px solid #CFC4B2; background: #FFFFFF; border-radius: 14px; padding: 12px 8px; display: flex; flex-direction: column; gap: 4px; align-items: center; color: #1A1918"><span style="font-weight: 700; font-size: 14px">Barba</span><span style="font-size: 12px; color: #5E574D">$15.000</span></button>
+<button aria-pressed="true" style="border: 2px solid #B3261E; background: #FFF4F1; border-radius: 14px; padding: 12px 8px; display: flex; flex-direction: column; gap: 4px; align-items: center; color: #1A1918"><span style="font-weight: 700; font-size: 14px">Corte + barba</span><span style="font-size: 12px; color: #5E574D">$35.000</span></button>
+</div>
+
+<h2 style="margin: 20px 20px 10px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 1px">2 · Día y hora</h2>
+<div style="margin: 0 20px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px">
+<button style="height: 60px; border: 0; border-radius: 12px; background: #1A1918; color: #F3EBDD; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 11px">HOY</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1">31</span></button>
+<button style="height: 60px; border: 1.5px solid #CFC4B2; border-radius: 12px; background: #FFFFFF; color: #8A8276; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 11px">DOM</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1">1</span></button>
+<button style="height: 60px; border: 1.5px solid #CFC4B2; border-radius: 12px; background: #FFFFFF; color: #1A1918; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 11px">LUN</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1">2</span></button>
+<button style="height: 60px; border: 1.5px solid #CFC4B2; border-radius: 12px; background: #FFFFFF; color: #1A1918; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 11px">MAR</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1">3</span></button>
+<button style="height: 60px; border: 1.5px solid #CFC4B2; border-radius: 12px; background: #FFFFFF; color: #1A1918; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 11px">MIÉ</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1">4</span></button>
+</div>
+<div style="margin: 10px 20px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px">
+<button style="height: 44px; border: 1.5px solid #CFC4B2; border-radius: 10px; background: #FFFFFF; color: #1A1918; font-weight: 600">5:45</button>
+<button aria-pressed="true" style="height: 44px; border: 0; border-radius: 10px; background: #B3261E; color: #FFFFFF; font-weight: 700">6:30</button>
+<button style="height: 44px; border: 1.5px solid #CFC4B2; border-radius: 10px; background: #FFFFFF; color: #1A1918; font-weight: 600">7:15</button>
+<button disabled style="height: 44px; border: 1.5px dashed #CFC4B2; border-radius: 10px; background: transparent; color: #8A8276; font-weight: 600; text-decoration: line-through">8:00</button>
+</div>
+
+<h2 style="margin: 20px 20px 10px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 1px; color: #8A8276">3 · Tus datos</h2>
+<div style="margin: 0 20px; display: flex; flex-direction: column; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #5E574D">Nombre<input type="text" placeholder="Tu nombre" style="height: 46px; border: 1.5px solid #CFC4B2; border-radius: 12px; padding: 0 14px; font-size: 15px; font-family: inherit; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #5E574D">WhatsApp<input type="tel" placeholder="300 000 0000" style="height: 46px; border: 1.5px solid #CFC4B2; border-radius: 12px; padding: 0 14px; font-size: 15px; font-family: inherit; background: #FFFFFF"></label>
+</div>
+
+<button style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 58px; border: 0; border-radius: 16px; background: #1A1918; color: #F3EBDD; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 20px"><span>Confirmar reserva</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #D4A83A">Hoy 6:30 · $35.000</span></button>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+schema: spec-driven
+
+context: |
+  Barber App: PWA que usa solo el barbero de Barbería Cabrera (con login). Celular primero.
+  P0: agendar por voz y agenda con huecos libres y ocupados. P1: confirmación por WhatsApp y ganancias.
+  Stack: Supabase (Postgres, Auth, RLS, RPC y una Edge Function en Deno) + React, Vite, TypeScript strict y Tailwind v4.
+  Sin backend propio en el MVP. La lógica SQL debe quedar comentada y fácil de portar a NestJS o Spring Boot.
+  Las reglas técnicas, el alcance y el orden de los cambios están en CLAUDE.md.
+  openspec/ es la fuente de verdad. docs/ es solo material de partida: se usa para redactar
+  las propuestas y se va absorbiendo cambio por cambio.
+
+rules:
+  proposal:
+    - Escribir en español, corto y claro. Un cambio corresponde a una sola fila del roadmap de CLAUDE.md.
+    - Incluir una sección de lo que queda fuera del cambio.
+  specs:
+    - Escribir en español, pero conservar en inglés lo que valida OpenSpec (encabezados "## ADDED Requirements", "### Requirement:", "#### Scenario:" y las palabras SHALL o MUST, WHEN, THEN).
+    - Describir comportamiento verificable, no detalles de implementación.
+    - Pasar a escenarios las reglas, los códigos de error y los casos de prueba de los docs que absorbe el cambio, sin perder ninguno.
+    - El spec debe entenderse solo, sin remitir a docs/.
+  design:
+    - Escribir en español. Aquí van tablas, firmas de RPC, tipos, estructura de archivos y decisiones con su porqué.
+    - Si algo contradice a docs/ o a un spec existente, señalarlo para que Yaider decida.
+  tasks:
+    - Escribir en español, con tareas pequeñas de un commit cada una.
+    - Terminar con los checks de la fase y sus criterios de "Hecho cuando".
