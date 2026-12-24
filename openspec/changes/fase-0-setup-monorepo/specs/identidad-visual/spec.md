@@ -1,0 +1,48 @@
+## Purpose
+
+Define la marca, los colores, la tipografía y el idioma comunes a todas las pantallas, para que la app se vea como una sola y se lea bien en el celular.
+
+## ADDED Requirements
+
+### Requirement: Franja de poste de barbero
+Toda pantalla SHALL mostrar en el borde superior una franja diagonal de 6 px de alto con los colores del poste de barbero, en el orden rojo, crema, azul y crema.
+
+#### Scenario: Abrir la app
+- **WHEN** el barbero abre la app
+- **THEN** ve la franja de poste a todo el ancho, en el borde superior de la pantalla
+
+#### Scenario: La franja es decorativa
+- **WHEN** un lector de pantalla recorre la página
+- **THEN** no anuncia la franja
+
+### Requirement: Tema oscuro de la marca
+La app SHALL usar fondo oscuro (`#1A1918`) y texto principal crema (`#F3EBDD`), sin depender del tema claro u oscuro del dispositivo.
+
+#### Scenario: Celular en tema claro
+- **WHEN** el barbero abre la app en un celular configurado en tema claro
+- **THEN** la app se ve con fondo oscuro y texto crema
+
+### Requirement: Tipografía de la marca
+Los títulos SHALL mostrarse en Bebas Neue y el resto del texto en Inter. Si las fuentes no cargan, el texto MUST seguir siendo legible con una fuente del sistema.
+
+#### Scenario: Título de la página inicial
+- **WHEN** la página inicial termina de cargar con conexión
+- **THEN** el título "Barber App" se muestra en Bebas Neue
+
+#### Scenario: Las fuentes no cargan
+- **WHEN** las fuentes externas no están disponibles
+- **THEN** los textos se muestran con una fuente del sistema
+
+### Requirement: Uso en celular
+La app SHALL poder usarse en pantallas desde 390 px de ancho sin desplazamiento horizontal.
+
+#### Scenario: Celular de 390 px
+- **WHEN** la app se abre en una pantalla de 390 px de ancho
+- **THEN** todo el contenido cabe a lo ancho, sin desplazamiento horizontal
+
+### Requirement: Idioma español
+La app SHALL mostrar sus textos en español y declarar el español como idioma de la página.
+
+#### Scenario: Idioma declarado
+- **WHEN** el navegador o un lector de pantalla consulta el idioma de la página
+- **THEN** recibe español
