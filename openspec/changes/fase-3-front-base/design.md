@@ -15,7 +15,7 @@ Comprobado contra el Supabase local antes de diseñar:
 
 **Goals:**
 - Que las fases 4 a 8 solo agreguen pantallas, sin tocar sesión, rutas ni manejo de errores.
-- Que cambiar Supabase por otro backend toque solo los `api.ts` y `shared/lib/`.
+- Que cambiar Supabase por otro backend toque solo los archivos `*.api.ts` y `shared/lib/`.
 
 **Non-Goals:**
 - Una biblioteca de componentes. Solo se crea lo que usa una pantalla de esta fase.
@@ -35,18 +35,22 @@ frontend/src/
     NotFoundPage.tsx, ErrorPage.tsx
   features/
     auth/
-      api.ts              getSession, onSessionChange, signIn, signOut
-      AuthProvider.tsx, auth-context.ts (useAuth)
-      RequireAuth.tsx, LoginPage.tsx
-    barber/               api.ts, hooks.ts (useBarber)
-    today/TodayPage.tsx
-    calendar/CalendarPage.tsx
-    earnings/EarningsPage.tsx
-    settings/SettingsPage.tsx
+      api/auth.api.ts     getSessionUserId, onSessionChange, signIn, signOut
+      components/RequireAuth.tsx
+      context/            AuthProvider.tsx, auth-context.ts
+      hooks/useAuth.ts
+      pages/LoginPage.tsx
+    barber/               api/barber.api.ts, hooks/useBarber.ts
+    today/pages/TodayPage.tsx
+    calendar/pages/CalendarPage.tsx
+    earnings/pages/EarningsPage.tsx
+    settings/pages/SettingsPage.tsx
   shared/
     lib/                  errors.ts, dates.ts, query-client.ts, query-keys.ts
     ui/                   Button, TextField, Spinner, ErrorState, EmptyState, PageHeader
 ```
+
+Todas las features usan las mismas carpetas: `pages/`, `components/`, `hooks/`, `context/`, `api/` y `lib/` (funciones puras). Solo se crean las que tengan archivos.
 
 `App.tsx` y su test se borran: eran provisionales. La franja va en `providers.tsx`, para que salga en todas las pantallas, incluidas las de carga y error.
 
@@ -76,7 +80,7 @@ frontend/src/
 
 ### 4. Datos
 
-Componente → hook → `api.ts` → `supabase`. `features/auth/api.ts` es el único que usa `supabase.auth`.
+Componente → hook → `<feature>.api.ts` → `supabase`. `auth.api.ts` es el único que usa `supabase.auth`.
 
 ```ts
 useBarber(): UseQueryResult<Barber, AppError>  // Pick de id, name, shop_name, timezone, slot_interval_min
@@ -116,7 +120,7 @@ Contraste: texto **blanco** en los botones rojos, borde `faint` en los campos (`
 
 ### 7. Tests
 
-Con Vitest y Testing Library, simulando los `api.ts`: `errors`, `dates`, sesión y rutas, login, y barra. `vite.config.ts` define un `.env` falso para los tests, para que nunca lleguen a una base real ni dependan de `.env.local`.
+Con Vitest y Testing Library, simulando los `*.api.ts`: `errors`, `dates`, sesión y rutas, login, y barra. `vite.config.ts` define un `.env` falso para los tests, para que nunca lleguen a una base real ni dependan de `.env.local`.
 
 Lo que depende de Supabase o del navegador (entrar de verdad, recargar, quedarse sin red, medidas a 390 px) se verifica en el navegador con la cuenta demo.
 

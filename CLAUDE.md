@@ -62,7 +62,8 @@ El detalle de cada fase está en `docs/07-plan-de-implementacion.md`. Lee solo l
 - **Secretos**: la `ANTHROPIC_API_KEY` solo vive en los secretos de la Edge Function. La `service_role` key **nunca** va al front ni al repo. `.env` en `.gitignore`, con `.env.example` versionado.
 - **TypeScript estricto** en el front y en la Edge Function. Nada de `any` sin justificar.
 - Tipos de la BD generados con `supabase gen types typescript --local`. Regenerar después de cada migración.
-- Los componentes no llaman a `supabase` directo: componente → hook (React Query) → `api.ts` → `shared/lib/supabase.ts`.
+- Los componentes no llaman a `supabase` directo: componente → hook (React Query) → `<feature>.api.ts` → `shared/lib/supabase.ts`.
+- Cada feature del front se organiza en `pages/`, `components/`, `hooks/`, `context/`, `api/` y `lib/` (funciones puras). Solo se crean las carpetas que tengan archivos; nada suelto en la raíz de la feature. Cada test va junto a su archivo.
 
 ## Comandos
 

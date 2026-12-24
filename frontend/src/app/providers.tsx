@@ -1,6 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
-import { AuthProvider } from '@/features/auth/AuthProvider';
+import { AuthProvider } from '@/features/auth/context/AuthProvider';
 import { createQueryClient } from '@/shared/lib/query-client';
 import { BarberStripe } from '@/shared/ui/BarberStripe';
 

@@ -2,16 +2,16 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { flushSync } from 'react-dom';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import * as authApi from '@/features/auth/api';
-import { fetchBarber } from '@/features/barber/api';
-import { CalendarPage } from '@/features/calendar/CalendarPage';
+import * as authApi from '@/features/auth/api/auth.api';
+import { fetchBarber } from '@/features/barber/api/barber.api';
+import { CalendarPage } from '@/features/calendar/pages/CalendarPage';
 import { AppError } from '@/shared/lib/errors';
 import { AppProviders } from './providers';
 import { routes } from './router';
 
-vi.mock('@/features/auth/api');
-vi.mock('@/features/barber/api');
-vi.mock('@/features/calendar/CalendarPage', { spy: true });
+vi.mock('@/features/auth/api/auth.api');
+vi.mock('@/features/barber/api/barber.api');
+vi.mock('@/features/calendar/pages/CalendarPage', { spy: true });
 
 const barber = {
   id: 'a',

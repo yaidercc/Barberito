@@ -3,11 +3,11 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppError } from '@/shared/lib/errors';
 import { createQueryClient } from '@/shared/lib/query-client';
-import * as api from './api';
+import * as api from '../api/auth.api';
 import { AuthProvider } from './AuthProvider';
-import { useAuth } from './auth-context';
+import { useAuth } from '../hooks/useAuth';
 
-vi.mock('./api');
+vi.mock('../api/auth.api');
 
 let emit: (userId: string | null) => void;
 let queryClient: QueryClient;

@@ -2,11 +2,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppError } from '@/shared/lib/errors';
-import { signIn } from './api';
-import { AuthContext } from './auth-context';
+import { signIn } from '../api/auth.api';
+import { AuthContext } from '../context/auth-context';
 import { LoginPage } from './LoginPage';
 
-vi.mock('./api');
+vi.mock('../api/auth.api');
 
 function submit(email: string, password: string) {
   fireEvent.change(screen.getByLabelText('Correo'), { target: { value: email } });

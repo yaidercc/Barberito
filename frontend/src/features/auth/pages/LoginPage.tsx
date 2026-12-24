@@ -5,8 +5,8 @@ import { z } from 'zod';
 import { toAppError } from '@/shared/lib/errors';
 import { Button } from '@/shared/ui/Button';
 import { TextField } from '@/shared/ui/TextField';
-import { signIn } from './api';
-import { useAuth } from './auth-context';
+import { signIn } from '../api/auth.api';
+import { useAuth } from '../hooks/useAuth';
 
 const loginSchema = z.object({
   email: z.string().trim().min(1, 'Escribe tu correo').pipe(z.email('Revisa tu correo')),

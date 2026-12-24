@@ -1,5 +1,5 @@
 import { Scissors } from 'lucide-react';
-import { useBarber } from '@/features/barber/hooks';
+import { useBarber } from '@/features/barber/hooks/useBarber';
 import { formatLongDate } from '@/shared/lib/dates';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';

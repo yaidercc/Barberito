@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useAuth } from '@/features/auth/auth-context';
-import { useBarber } from '@/features/barber/hooks';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useBarber } from '@/features/barber/hooks/useBarber';
 import { Button } from '@/shared/ui/Button';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { PageHeader } from '@/shared/ui/PageHeader';

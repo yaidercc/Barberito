@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { AppError, toAppError } from '@/shared/lib/errors';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { Spinner } from '@/shared/ui/Spinner';
-import { getSessionUserId, onSessionChange, signOut as apiSignOut } from './api';
+import { getSessionUserId, onSessionChange, signOut as apiSignOut } from '../api/auth.api';
 import { AuthContext } from './auth-context';
 
 type AuthState =
