@@ -28,6 +28,13 @@ describe('useSpeechRecognition', () => {
     expect(onPhrase).not.toHaveBeenCalled();
   });
 
+  it('enciende el micrófono una sola vez, aunque React monte dos veces en desarrollo', () => {
+    renderHook(() => useSpeechRecognition({ onPhrase, onProblem }), { reactStrictMode: true });
+    act(() => vi.advanceTimersByTime(10));
+    expect(FakeRecognition.starts).toBe(1);
+    expect(onProblem).not.toHaveBeenCalled();
+  });
+
   it('al callarse entrega la frase, una sola vez', () => {
     listen();
     FakeRecognition.last.hear('Juan a las 4');

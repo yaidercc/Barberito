@@ -4,13 +4,17 @@ import { vi } from 'vitest';
 /** Reconocimiento de voz de mentira: el test decide qué se oye. */
 export class FakeRecognition {
   static last: FakeRecognition;
+  /** Veces que se encendió algún micrófono. */
+  static starts = 0;
 
   lang = '';
   interimResults = false;
   onresult: ((event: unknown) => void) | null = null;
   onerror: ((event: { error: string }) => void) | null = null;
   onend: (() => void) | null = null;
-  start = vi.fn();
+  start = vi.fn(() => {
+    FakeRecognition.starts++;
+  });
   abort = vi.fn();
   stop = vi.fn(() => this.end());
 
@@ -31,5 +35,6 @@ export class FakeRecognition {
 
 /** Instala el reconocimiento de mentira. Sin llamarla, el navegador no tiene ninguno. */
 export function installSpeech() {
+  FakeRecognition.starts = 0;
   vi.stubGlobal('webkitSpeechRecognition', FakeRecognition);
 }

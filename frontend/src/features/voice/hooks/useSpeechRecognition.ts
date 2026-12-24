@@ -74,6 +74,7 @@ export function useSpeechRecognition({ onPhrase, onProblem }: Listeners) {
     function release() {
       done = true;
       clearTimeout(timer);
+      clearTimeout(starter);
       instance.abort();
     }
 
@@ -91,11 +92,15 @@ export function useSpeechRecognition({ onPhrase, onProblem }: Listeners) {
     };
     instance.onerror = ({ error }) => finish(PROBLEMS.get(error) ?? 'unavailable');
     instance.onend = () => finish('silence');
-    try {
-      instance.start();
-    } catch {
-      finish('unavailable');
-    }
+    // En desarrollo, React monta, quita y vuelve a montar enseguida. Esperar un instante evita
+    // encender el micrófono dos veces seguidas, que el navegador puede rechazar.
+    const starter = setTimeout(() => {
+      try {
+        instance.start();
+      } catch {
+        finish('unavailable');
+      }
+    });
     return release;
   }, []);
 
