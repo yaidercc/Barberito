@@ -296,3 +296,94 @@ from public, anon, authenticated;
 grant execute on function
   public.create_appointment(uuid, timestamptz, uuid, text, text, text, public.appointment_source, boolean)
 to authenticated;
+
+-- Mueve una cita BOOKED: cambia la hora, el servicio o las notas.
+--   * Mismo servicio (o p_service_id null): conserva la duración y el precio de la cita.
+--   * Servicio distinto: toma la duración y el precio del nuevo.
+--   * p_notes: null las conserva, '' las borra.
+--   * Si el inicio no cambia, no importa que ya haya pasado: el cliente puede estar en la silla.
+--   * Si no cambia ni el inicio ni el fin, no se revisa el horario.
+-- Errores: VALIDATION_ERROR, NOT_FOUND, INVALID_STATUS_TRANSITION, SERVICE_INACTIVE
+-- y los de _slot_rejection.
+create function public.reschedule_appointment(
+  p_id uuid,
+  p_starts_at timestamptz,
+  p_service_id uuid default null,
+  p_notes text default null,
+  p_allow_outside_hours boolean default false
+)
+returns public.appointments
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_barber_id   uuid := auth.uid();
+  v_starts_at   timestamptz := date_trunc('minute', p_starts_at);
+  v_ends_at     timestamptz;
+  v_appointment public.appointments;
+  v_service     public.services;
+  v_rejection   text;
+begin
+  if v_starts_at is null then
+    perform public._raise_app_error('VALIDATION_ERROR');
+  end if;
+
+  -- for update: si llegan dos cambios a la vez, el segundo espera al primero.
+  select * into v_appointment from public.appointments a
+  where a.id = p_id and a.barber_id = v_barber_id
+  for update;
+  if not found then
+    perform public._raise_app_error('NOT_FOUND');
+  elsif v_appointment.status <> 'BOOKED' then
+    perform public._raise_app_error('INVALID_STATUS_TRANSITION');
+  end if;
+
+  v_ends_at := v_starts_at + (v_appointment.ends_at - v_appointment.starts_at);
+
+  if p_service_id is distinct from v_appointment.service_id and p_service_id is not null then
+    select * into v_service from public.services s
+    where s.id = p_service_id and s.barber_id = v_barber_id and s.is_active;
+    if not found then
+      perform public._raise_app_error('SERVICE_INACTIVE');
+    end if;
+    v_ends_at := v_starts_at + make_interval(mins => v_service.duration_min);
+    v_appointment.service_id := v_service.id;
+    v_appointment.price := v_service.price;
+  end if;
+
+  if (v_starts_at, v_ends_at) is distinct from (v_appointment.starts_at, v_appointment.ends_at) then
+    v_rejection := public._slot_rejection(
+      v_barber_id, v_starts_at, v_ends_at,
+      case when v_starts_at = v_appointment.starts_at then '-infinity'
+           else now() - interval '5 minutes' end,
+      p_allow_outside_hours, p_id);
+    if v_rejection is not null then
+      perform public._raise_app_error(v_rejection);
+    end if;
+  end if;
+
+  update public.appointments a
+  set starts_at = v_starts_at,
+      ends_at = v_ends_at,
+      service_id = v_appointment.service_id,
+      price = v_appointment.price,
+      notes = case when p_notes is null then a.notes else nullif(trim(p_notes), '') end
+  where a.id = p_id
+  returning * into v_appointment;
+
+  return v_appointment;
+exception
+  when exclusion_violation then
+    perform public._raise_app_error('SLOT_TAKEN');
+  when check_violation then
+    perform public._raise_app_error('VALIDATION_ERROR');
+end;
+$$;
+
+revoke execute on function
+  public.reschedule_appointment(uuid, timestamptz, uuid, text, boolean)
+from public, anon, authenticated;
+grant execute on function
+  public.reschedule_appointment(uuid, timestamptz, uuid, text, boolean)
+to authenticated;
