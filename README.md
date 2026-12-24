@@ -99,7 +99,7 @@ Las reglas que sigue la IA son públicas y están en [`CLAUDE.md`](CLAUDE.md).
 
 ## Instalación
 
-**Necesitas** Node 22.13 o superior y Docker corriendo. Deno solo hará falta para los tests de la función de voz (Fase 5).
+**Necesitas** Node 22.13 o superior y Docker corriendo.
 
 ```bash
 # 1. Instalar Supabase CLI (queda dentro del proyecto) y levantar la base de datos local
@@ -117,6 +117,8 @@ La primera vez, `db:start` descarga varias imágenes de Docker y puede tardar un
 **3.** Copia la clave `PUBLISHABLE_KEY` que muestra `npx supabase status` y pégala en `VITE_SUPABASE_ANON_KEY`, dentro de `frontend/.env.local`. Nunca uses ahí la clave secreta.
 
 **4.** Desde `frontend/`, ejecuta `npm run dev` y abre <http://localhost:5173>.
+
+**5.** Opcional, para agendar por voz: copia `supabase/functions/.env.example` como `.env`, pega ahí una clave gratis de [Groq](https://console.groq.com/keys) y reinicia Supabase (`npm run db:stop` y `npm run db:start`). El micrófono funciona en Chrome y necesita `localhost` o HTTPS. Sin la clave, todo lo demás funciona igual.
 
 ### Datos demo
 
@@ -136,6 +138,8 @@ La cuenta solo existe en la base local. Los nombres y teléfonos son inventados.
 | Raíz | `npm run db:reset` | Recrea la base de datos y carga los datos demo |
 | Raíz | `npm run db:test` | Tests de la base de datos |
 | Raíz | `npm run db:types` | Regenera los tipos de TypeScript |
+| Raíz | `npm run fn:test` / `fn:check` | Tests, o formato y reglas, de la función de voz |
+| Raíz | `npm run fn:eval` | Mide la IA con frases reales. Gasta un tercio del cupo diario de Groq |
 | `frontend/` | `npm run dev` | App en modo desarrollo |
 | `frontend/` | `npm run build` | Revisa los tipos y compila |
 | `frontend/` | `npm test` | Tests del front |
@@ -150,7 +154,7 @@ El panel de la base de datos (Studio) queda en <http://127.0.0.1:54323>.
 - [x] **Fase 2:** lógica de agenda en SQL
 - [x] **Fase 3:** base del front y login
 - [x] **Fase 4:** agenda, Hoy y Calendario
-- [ ] **Fase 5:** reserva por voz
+- [x] **Fase 5:** reserva por voz
 - [ ] **Fase 6:** ajustes
 - [ ] **Fase 7:** confirmación por WhatsApp
 - [ ] **Fase 8:** ganancias

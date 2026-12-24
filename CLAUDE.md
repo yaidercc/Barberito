@@ -34,7 +34,7 @@ El detalle de cada fase está en `docs/07-plan-de-implementacion.md`. Lee solo l
 | [x] | `fase-2-logica-agenda-sql` | `05` §A, `04` §2 y §5 |
 | [x] | `fase-3-front-base` | `02` (frontend), `04` §2–3, `06` (tokens, rutas, principios, Login; **sin registro**) |
 | [x] | `fase-4-agenda` | `05` §B, `04` §4–5 y §7, `06` (Hoy, Calendario, NewAppointmentSheet) |
-| [ ] | `fase-5-voz` | `08`, `04` §8 |
+| [x] | `fase-5-voz` | `08`, `04` §8 |
 | [ ] | `fase-6-ajustes` | `04` §4–5, `06` (Ajustes) |
 | [ ] | `fase-7-confirmacion-whatsapp` | `09`, `04` §6 |
 | [ ] | `fase-8-ganancias` | `04` §7, `06` (Ganancias) |
@@ -72,8 +72,7 @@ supabase start                       # Postgres, Auth, API y Studio locales (req
 supabase db reset                    # migraciones + seed desde cero
 supabase test db                     # tests pgTAP
 supabase gen types typescript --local > frontend/src/shared/types/database.ts
-supabase functions serve --env-file supabase/functions/.env
-cd supabase/functions/voice-interpret && deno test
+npm run fn:test                      # tests de la función de voz
 cd frontend && npm run dev           # http://localhost:5173
 cd frontend && npm test              # vitest
 ```
