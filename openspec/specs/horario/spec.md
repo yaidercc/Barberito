@@ -1,0 +1,45 @@
+# horario Specification
+
+## Purpose
+
+Define cuándo trabaja el barbero: su horario semanal por bloques y los ratos puntuales que bloquea.
+
+## Requirements
+
+### Requirement: Horario semanal por bloques
+El sistema SHALL guardar el horario como bloques por día de la semana, del lunes (1) al domingo (7). Un día puede tener varios bloques; uno sin bloques está cerrado. Cada bloque MUST empezar antes de terminar y no cruzarse con otro bloque del mismo barbero en el mismo día.
+
+#### Scenario: Día con almuerzo
+- **WHEN** el lunes tiene los bloques 10:00–12:30 y 13:30–19:00
+- **THEN** ambos quedan guardados y el espacio entre ellos no es horario laboral
+
+#### Scenario: Bloques que se tocan
+- **WHEN** un día tiene los bloques 10:00–12:00 y 12:00–14:00
+- **THEN** ambos se aceptan, porque tocarse no es cruzarse
+
+#### Scenario: Bloques que se cruzan
+- **WHEN** se intenta guardar 12:00–14:00 en un día que ya tiene 10:00–12:30
+- **THEN** el bloque se rechaza
+
+#### Scenario: Bloque al revés
+- **WHEN** se intenta guardar un bloque que empieza a las 14:00 y termina a las 10:00
+- **THEN** el bloque se rechaza
+
+#### Scenario: Día inexistente
+- **WHEN** se intenta guardar un bloque para el día 0 o el día 8
+- **THEN** el bloque se rechaza
+
+### Requirement: Bloqueos de tiempo
+El barbero SHALL poder crear, cambiar y borrar bloqueos con inicio, fin y un motivo opcional de hasta 200 caracteres. El inicio MUST ser anterior al fin.
+
+#### Scenario: Bloquear la tarde
+- **WHEN** el barbero bloquea hoy de 4:00 p. m. a 7:00 p. m. con motivo "Cita médica"
+- **THEN** el bloqueo queda guardado
+
+#### Scenario: Bloqueo sobre una cita
+- **WHEN** el barbero crea un bloqueo en un rango donde ya tiene una cita
+- **THEN** el bloqueo se guarda y la cita no se cancela
+
+#### Scenario: Bloqueo al revés
+- **WHEN** el barbero intenta crear un bloqueo que termina antes de empezar
+- **THEN** el bloqueo se rechaza
