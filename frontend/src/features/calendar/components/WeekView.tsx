@@ -133,7 +133,7 @@ function WeekBlock({ item, box, label, onOpenSheet, onBook }: WeekBlockProps) {
           onClick={() => onOpenSheet({ type: 'appointment', appointment })}
           aria-label={`${client.name}, ${service.name}, ${label}${isDone ? ', hecho' : ''}`}
           className={`${BLOCK_CLASS} border-l-3 font-semibold ${isDone ? 'text-muted' : ''}`}
-          style={{ ...box, ...serviceTint(service.color) }}
+          style={{ ...box, ...serviceTint(service.color, isDone) }}
         >
           <span className="truncate">{client.name.split(' ')[0]}</span>
         </button>

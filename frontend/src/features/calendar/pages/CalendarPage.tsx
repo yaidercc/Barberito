@@ -88,7 +88,7 @@ function CalendarContent({ barber }: { barber: Barber }) {
             label="Anterior"
             onClick={() => show({ date: previous })}
           />
-          <Button variant="secondary" className="px-3" onClick={() => show({ date: today })}>
+          <Button variant="secondary" onClick={() => show({ date: today })}>
             Hoy
           </Button>
           <IconButton icon={ChevronRight} label="Siguiente" onClick={() => show({ date: next })} />
@@ -101,16 +101,12 @@ function CalendarContent({ barber }: { barber: Barber }) {
         value={view}
         onChange={(value) => show({ view: value })}
       />
-      <div className="my-4 grid grid-cols-2 gap-2">
+      <div className="my-4 grid grid-cols-[auto_1fr] gap-2">
         <Button variant="secondary" onClick={() => setSheet({ type: 'book', date: defaultDate })}>
           <Plus aria-hidden="true" className="size-5" />
           Agendar
         </Button>
-        <Button
-          variant="secondary"
-          className="px-3"
-          onClick={() => setSheet({ type: 'block', date: defaultDate })}
-        >
+        <Button variant="secondary" onClick={() => setSheet({ type: 'block', date: defaultDate })}>
           <Ban aria-hidden="true" className="size-5" />
           Bloquear tiempo
         </Button>

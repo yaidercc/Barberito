@@ -8,10 +8,10 @@ export function serviceColor(color: ServiceColor): CSSProperties {
   return { backgroundColor: `var(--color-${color})` };
 }
 
-/** Fondo oscuro teñido: el texto crema se lee bien sobre cualquier color de servicio. */
-export function serviceTint(color: ServiceColor): CSSProperties {
+/** Fondo oscuro teñido: el texto se lee bien sobre cualquier color. Las citas hechas, más tenue. */
+export function serviceTint(color: ServiceColor, isDone: boolean): CSSProperties {
   return {
-    backgroundColor: `color-mix(in srgb, var(--color-${color}) 28%, var(--color-card))`,
+    backgroundColor: `color-mix(in srgb, var(--color-${color}) ${isDone ? 12 : 28}%, var(--color-card))`,
     borderLeftColor: `var(--color-${color})`,
   };
 }

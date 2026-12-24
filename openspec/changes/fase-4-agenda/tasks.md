@@ -26,6 +26,6 @@
 
 ## 5. Cierre de la fase
 
-- [ ] 5.1 Verificar que `npm run db:reset`, `npm run db:test`, y en `frontend/` `npm run lint`, `npm run format:check`, `npm run build` y `npm test` pasan
-- [ ] 5.2 Verificar en el navegador a 390 px, con la cuenta demo y la versión de producción: Hoy con siguiente cliente y huecos; agendar tocando un hueco; una hora ocupada da "Ese horario ya no está disponible"; marcar "Hecho" sube "Ganado hoy"; cancelar y deshacer; mover; agendar fuera de horario; bloquear y quitar el bloqueo; y las tres vistas del calendario
-- [ ] 5.3 Medir en el navegador los tamaños para tocar, el contraste, el foco con teclado y que no hay desplazamiento horizontal en todas las pantallas y paneles. Recargar los datos demo al final
+- [x] 5.1 Verificar que `npm run db:reset`, `npm run db:test`, y en `frontend/` `npm run lint`, `npm run format:check`, `npm run build` y `npm test` pasan
+- [x] 5.2 Verificar en el navegador a 390 px, con la cuenta demo y la versión de producción: Hoy con siguiente cliente y huecos; agendar tocando un hueco; una hora ocupada da "Ese horario ya no está disponible"; marcar "Hecho" sube "Ganado hoy"; cancelar y deshacer; mover; agendar fuera de horario; bloquear y quitar el bloqueo; y las tres vistas del calendario
+- [x] 5.3 Medir en el navegador los tamaños para tocar, el contraste, el foco con teclado y que no hay desplazamiento horizontal en todas las pantallas y paneles. Recargar los datos demo al final

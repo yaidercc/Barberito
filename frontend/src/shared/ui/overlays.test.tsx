@@ -124,7 +124,7 @@ describe('useNow', () => {
   it('cambia al empezar cada minuto', () => {
     const { result } = renderHook(() => useNow());
     act(() => vi.advanceTimersByTime(19_000));
-    expect(result.current).toEqual(new Date('2026-11-16T15:00:40Z'));
+    expect(result.current).toEqual(new Date('2026-11-16T15:00:00Z'));
     act(() => vi.advanceTimersByTime(1_000));
     expect(result.current).toEqual(new Date('2026-11-16T15:01:00Z'));
     act(() => vi.advanceTimersByTime(60_000));

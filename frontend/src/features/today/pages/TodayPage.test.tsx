@@ -86,6 +86,12 @@ describe('TodayPage', () => {
     ]);
   });
 
+  it('no cuenta los segundos: la duración cuadra con las horas que se ven', async () => {
+    open(new Date(at('15:48').getTime() + 36_000));
+    expect(await rows()).toContain('Libre · 2:30 – 3:48 p. m. · 1 h 18 min');
+    expect(screen.getByText('en 12 min')).toBeInTheDocument();
+  });
+
   it('resalta la cita que sigue', async () => {
     open();
     expect(await screen.findByRole('button', { current: true })).toHaveTextContent('Juan Pérez');
