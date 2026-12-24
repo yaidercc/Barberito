@@ -2,8 +2,8 @@
 
 - [x] 1.1 Activar `edge_runtime`, agregar `deno` a la raíz con el comando `npm run fn:test`, y crear `functions/.env.example` y `deno.json`. Verificar que `supabase start` sirve la función y lee `functions/.env`, y que `.env` sigue fuera del repo. Commit: `chore(voice): set up edge function`
 - [x] 1.2 Crear `draft.ts` y `prompt.ts`. Verificar con tests las reglas fijas de la decisión 4, el calendario de 14 días en la zona del barbero (también de noche, cuando en UTC ya es otro día) y que las instrucciones no llevan clientes ni teléfonos. Commit: `feat(voice): build prompt and validate draft`
-- [ ] 1.3 Crear `interpret.ts`, `handler.ts` e `index.ts`. Verificar con tests los códigos 400, 401 y 503, el tiempo límite, el cupo agotado (429), una respuesta cortada y que el registro no contiene la frase. Commit: `feat(voice): interpret phrases with Groq`
-- [ ] 1.4 Verificar contra la función local: sin sesión y solo con la clave pública da 401; con sesión y sin `GROQ_API_KEY` da 503
+- [x] 1.3 Crear `interpret.ts`, `handler.ts` e `index.ts`. Verificar con tests los códigos 400, 401 y 503, el tiempo límite, el cupo agotado (429), una respuesta cortada y que el registro no contiene la frase. Commit: `feat(voice): interpret phrases with Groq`
+- [x] 1.4 Verificar contra la función local: sin sesión y solo con la clave pública da 401; con sesión y sin `GROQ_API_KEY` da 503
 - [ ] 1.5 Crear `phrases.eval.ts` con unas 25 frases, incluidas las del spec, y correrlo contra Groq, sin pasar de 10 frases por minuto. **Necesita la `GROQ_API_KEY` de Yaider.** Verificar la meta de la decisión 9, confirmar en la respuesta de Groq el cupo diario real y anotar en el resumen los aciertos y el tiempo por frase. Commit: `test(voice): add phrase evaluation`
 
 ## 2. Reglas del front
