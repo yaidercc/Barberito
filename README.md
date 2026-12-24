@@ -61,7 +61,7 @@ flowchart LR
     F -->|"consultas y RPC"| S["Supabase<br/>Auth + API"]
     S --> P[("Postgres<br/>RLS + funciones SQL")]
     F -->|"frase transcrita"| E["Edge Function<br/>voice-interpret"]
-    E --> C["Claude API"]
+    E --> C["Groq API"]
     E --> P
 ```
 

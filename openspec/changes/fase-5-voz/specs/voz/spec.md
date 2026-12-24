@@ -192,6 +192,10 @@ Un fallo al interpretar MUST NOT dejar al barbero sin poder agendar. La interpre
 - **WHEN** el servicio de IA falla, tarda demasiado o no está configurado
 - **THEN** ve "La voz no está disponible ahora" y el botón "Agendar a mano", que abre el formulario
 
+#### Scenario: Cupo diario agotado
+- **WHEN** el servicio de IA rechaza la frase porque se acabó el cupo
+- **THEN** ve lo mismo que cuando no está disponible, y puede agendar a mano
+
 #### Scenario: Sin internet
 - **WHEN** no hay conexión al interpretar
 - **THEN** ve el motivo, conserva la frase y puede reintentar sin repetirla

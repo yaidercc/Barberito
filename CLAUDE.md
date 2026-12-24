@@ -59,7 +59,7 @@ El detalle de cada fase está en `docs/07-plan-de-implementacion.md`. Lee solo l
 - **Fechas**: `timestamptz` en UTC. En SQL convertir con `AT TIME ZONE barber.timezone`. En el front, `date-fns` + `date-fns-tz`. Zona por defecto `America/Bogota`.
 - **Plata**: entero en COP. Se muestra con `Intl.NumberFormat('es-CO')` → `$25.000`.
 - **La voz nunca agenda sola**: devuelve un borrador y el barbero confirma con un toque.
-- **Secretos**: la `ANTHROPIC_API_KEY` solo vive en los secretos de la Edge Function. La `service_role` key **nunca** va al front ni al repo. `.env` en `.gitignore`, con `.env.example` versionado.
+- **Secretos**: la `GROQ_API_KEY` (la IA que interpreta la voz) solo vive en los secretos de la Edge Function. La `service_role` key **nunca** va al front ni al repo. `.env` en `.gitignore`, con `.env.example` versionado.
 - **TypeScript estricto** en el front y en la Edge Function. Nada de `any` sin justificar.
 - Tipos de la BD generados con `supabase gen types typescript --local`. Regenerar después de cada migración.
 - Los componentes no llaman a `supabase` directo: componente → hook (React Query) → `<feature>.api.ts` → `shared/lib/supabase.ts`.
