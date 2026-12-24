@@ -5,7 +5,7 @@
 
 ## 2. Registro y teléfono
 
-- [ ] 2.1 Crear la migración `auth_trigger` con `normalize_phone` y el trigger de teléfono. Verificar con `phone.test.sql` todos los escenarios de `clientes`. Commit: `feat(db): normalize client phones`
+- [x] 2.1 Crear la migración `auth_trigger` con `normalize_phone` y el trigger de teléfono. Verificar con `phone.test.sql` todos los escenarios de `clientes`. Commit: `feat(db): normalize client phones`
 - [ ] 2.2 Agregar a esa migración el trigger de registro. Verificar con tests: perfil creado, valores iniciales y rechazo si falta el nombre o la barbería. Commit: `feat(db): create barber profile on sign up`
 
 ## 3. Permisos

@@ -51,3 +51,29 @@ create trigger clients_normalize_phone
 -- Postgres deja que cualquiera ejecute una función nueva: se quita.
 revoke execute on function public.normalize_phone(text) from public, anon, authenticated;
 revoke execute on function public.set_client_phone() from public, anon, authenticated;
+
+-- Crea el perfil del barbero al registrarse, con los datos que manda el formulario
+-- (name y shop_name). Si falta alguno, falla y el registro completo se deshace.
+-- security definer: quien se registra todavía no tiene permisos sobre barbers.
+create function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.barbers (id, name, shop_name)
+  values (
+    new.id,
+    trim(new.raw_user_meta_data ->> 'name'),
+    trim(new.raw_user_meta_data ->> 'shop_name')
+  );
+  return new;
+end;
+$$;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
