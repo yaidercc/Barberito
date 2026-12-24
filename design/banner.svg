@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Barber App: la agenda del barbero, sin soltar la máquina">
+  <defs>
+    <pattern id="poste" width="96" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-45)">
+      <rect width="24" height="16" fill="#D93A2B"/>
+      <rect x="24" width="24" height="16" fill="#F3EBDD"/>
+      <rect x="48" width="24" height="16" fill="#3D7CC9"/>
+      <rect x="72" width="24" height="16" fill="#F3EBDD"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" fill="#1A1918"/>
+  <rect width="1200" height="16" fill="url(#poste)"/>
+  <rect y="304" width="1200" height="16" fill="url(#poste)"/>
+  <text x="80" y="172" fill="#F3EBDD" font-family="'Bebas Neue','Arial Narrow',Impact,sans-serif" font-size="112" letter-spacing="4">BARBER APP</text>
+  <text x="84" y="226" fill="#D4A83A" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="30">La agenda del barbero, sin soltar la máquina</text>
+  <circle cx="1030" cy="160" r="72" fill="#D93A2B"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1016" y="120" width="28" height="48" rx="14"/>
+    <path d="M1002 154a28 28 0 0 0 56 0M1030 182v16"/>
+  </g>
+</svg>

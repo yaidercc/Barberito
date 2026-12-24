@@ -1,62 +1,133 @@
-# Barber App — guías para construir el MVP con Claude Code
+<div align="center">
 
-Esta carpeta es el **punto de partida del repo**. Trae las instrucciones (`CLAUDE.md`), la especificación (`docs/`) y los mockups (`design/`). Claude Code la lee y construye el proyecto fase por fase, aquí mismo.
+<img src="design/banner.svg" alt="Barber App: la agenda del barbero, sin soltar la máquina" width="100%">
 
-## Qué hay
+<br>
+
+![Estado](https://img.shields.io/badge/estado-en_desarrollo-D4A83A?style=flat-square)
+![React](https://img.shields.io/badge/React_19-1A1918?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-1A1918?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-1A1918?style=flat-square&logo=tailwindcss)
+![Supabase](https://img.shields.io/badge/Supabase-1A1918?style=flat-square&logo=supabase)
+![OpenSpec](https://img.shields.io/badge/specs-OpenSpec-D93A2B?style=flat-square)
+
+**App web instalable para que un barbero agende por voz, vea sus huecos libres y sepa cuánto ganó.**
+
+[El problema](#el-problema) · [Funciones](#funciones) · [Arquitectura](#arquitectura) · [Hecho con IA](#hecho-con-ia-dirigido-por-una-persona) · [Roadmap](#roadmap)
+
+</div>
+
+---
+
+## El problema
+
+Un barbero de barrio recibe las reservas por WhatsApp y las anota en las notas del celular. Cada mensaje lo obliga a parar, y un corte de 20 minutos termina durando 40.
+
+Con Barber App toca el micrófono y dice:
+
+> *"Agéndame a Carlos mañana a las 4 para corte y barba"*
+
+La app entiende la frase, revisa si la hora está libre y le muestra la cita lista. Él confirma con un toque y sigue trabajando.
+
+## Funciones
+
+| | Función | Qué resuelve |
+|:-:|---|---|
+| 🎙️ | **Agendar por voz** | Crear una cita sin soltar la máquina. Siempre se confirma con un toque |
+| 📅 | **Agenda con huecos** | Ver qué horas están libres y cuáles ocupadas, con qué cliente y servicio |
+| 💬 | **Confirmación por WhatsApp** | Mandarle al cliente una imagen y un texto con los datos de su cita |
+| 💰 | **Ganancias** | Saber cuánto hizo en el día, la semana y el mes |
+
+Estas son las funciones del MVP. El avance de cada una está en el [roadmap](#roadmap).
+
+## Diseño
+
+<table>
+  <tr>
+    <td align="center"><img src="design/screens/01-hoy.png" alt="Pantalla Hoy, con el siguiente cliente y la agenda del día" width="200"><br><sub><b>Hoy</b></sub></td>
+    <td align="center"><img src="design/screens/02-calendario.png" alt="Pantalla Calendario en vista de semana" width="200"><br><sub><b>Calendario</b></sub></td>
+    <td align="center"><img src="design/screens/03-ganancias.png" alt="Pantalla Ganancias" width="200"><br><sub><b>Ganancias</b></sub></td>
+    <td align="center"><img src="design/screens/06-confirmacion.png" alt="Imagen de confirmación que recibe el cliente" width="200"><br><sub><b>Confirmación</b></sub></td>
+  </tr>
+</table>
+
+<div align="center"><sub>Mockups del diseño, con datos de ejemplo.</sub></div>
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    B([Barbero]) --> F["PWA<br/>React + TypeScript"]
+    F -->|"consultas y RPC"| S["Supabase<br/>Auth + API"]
+    S --> P[("Postgres<br/>RLS + funciones SQL")]
+    F -->|"frase transcrita"| E["Edge Function<br/>voice-interpret"]
+    E --> C["Claude API"]
+    E --> P
+```
+
+- **Cada barbero solo ve lo suyo.** Lo garantiza la base de datos con RLS (seguridad por fila), no el front.
+- **Dos citas no se pueden cruzar.** Un constraint de Postgres lo impide, aunque falle todo lo demás.
+- **La voz nunca agenda sola.** La IA propone un borrador y el barbero decide.
+- **Lista para crecer.** La lógica vive en SQL documentado, pensada para migrar luego a NestJS o Spring Boot.
+
+## Hecho con IA, dirigido por una persona
+
+Este proyecto se desarrolla con **[Claude Code](https://claude.com/claude-code)** bajo la **supervisión total de Yaider**, que define el producto, toma las decisiones de arquitectura y aprueba cada fase. La IA propone y escribe; no decide sola.
+
+Para que eso sea un proceso y no improvisación, se trabaja con **desarrollo guiado por especificaciones** usando **[OpenSpec](https://github.com/Fission-AI/OpenSpec)**: primero se acuerda qué se va a construir y después se escribe el código.
+
+```mermaid
+flowchart LR
+    A["Propuesta<br/>y specs"] --> B{"Yaider<br/>aprueba"}
+    B -->|ajustar| A
+    B -->|OK| C["Código<br/>y tests"]
+    C --> D{"Yaider<br/>revisa"}
+    D -->|corregir| C
+    D -->|OK| E["Spec<br/>archivado"]
+```
+
+| Práctica | Cómo se aplica |
+|---|---|
+| **Specs antes que código** | Cada fase empieza con propuesta, specs, diseño y tareas en [`openspec/`](openspec/) |
+| **Aprobación humana** | No se escribe código de una fase sin el OK de Yaider |
+| **Tests** | pgTAP para la base de datos, Vitest para el front y `deno test` para la voz |
+| **Seguridad** | RLS en todas las tablas y ninguna clave secreta en el front ni en el repo |
+| **Esquema versionado** | La base de datos solo cambia por migraciones SQL |
+| **Historial claro** | Commits pequeños con Conventional Commits |
+
+Las reglas que sigue la IA son públicas y están en [`CLAUDE.md`](CLAUDE.md).
+
+## Roadmap
+
+- [ ] **Fase 0:** setup del monorepo
+- [ ] **Fase 1:** esquema, RLS y datos demo
+- [ ] **Fase 2:** lógica de agenda en SQL
+- [ ] **Fase 3:** base del front y login
+- [ ] **Fase 4:** agenda, Hoy y Calendario
+- [ ] **Fase 5:** reserva por voz
+- [ ] **Fase 6:** ajustes
+- [ ] **Fase 7:** confirmación por WhatsApp
+- [ ] **Fase 8:** ganancias
+- [ ] **Fase 9:** PWA y despliegue
+
+## Estructura
 
 ```
-CLAUDE.md                          ← instrucciones que Claude Code lee solo en cada sesión
-docs/
-  01-producto.md                   ← problema, prioridades (voz + agenda = P0), alcance, flujos
-  02-arquitectura.md               ← Supabase + React, estructura, dónde va cada lógica
-  03-modelo-de-datos.md            ← tablas, constraints, RLS, seed
-  04-contrato-datos.md             ← tablas, RPCs, errores, Edge Function (fuente de verdad)
-  05-disponibilidad.md             ← horas libres (SQL) y agenda (TS) con casos de prueba
-  06-frontend.md                   ← pantallas, rutas, tokens de diseño
-  07-plan-de-implementacion.md     ← las 10 fases con criterios de "hecho"
-  08-reserva-por-voz.md            ← el micrófono de punta a punta
-  09-confirmacion-whatsapp.md      ← imagen + texto de confirmación para el cliente
-design/
-  README.md
-  screens/*.png, *.html            ← las pantallas + la imagen de confirmación
+barber-app/
+├── frontend/     App React (desde la Fase 0)
+├── supabase/     Migraciones, funciones y tests (desde la Fase 0)
+├── openspec/     Specs y cambios: la fuente de verdad
+├── design/       Mockups de las pantallas
+├── docs/         Material de partida para los specs
+└── CLAUDE.md     Reglas de trabajo para la IA
 ```
 
-## Requisitos en WSL
+La guía de instalación llega con la Fase 0. Se necesitará Node 20+, Docker, Supabase CLI y Deno.
 
-- Node 20 o superior.
-- Docker (Docker Desktop con integración WSL activada, o Docker Engine dentro de WSL).
-- Supabase CLI: `npm i -g supabase`, o `npx supabase` en cada comando.
-- Deno (para los tests de la Edge Function): `curl -fsSL https://deno.land/install.sh | sh`.
-- Claude Code.
-- Para la voz: una API key de Anthropic (console.anthropic.com). Sin ella todo lo demás funciona.
+---
 
-## Cómo arrancar
+<div align="center">
 
-```bash
-# 1. Copiar la carpeta a tu home de WSL (fuera de OneDrive)
-cp -r "/mnt/c/Users/yaide/OneDrive/Documentos/02-Courses & College/Projects/barber-app-spec" ~/barber-app
-cd ~/barber-app
-git init && git add . && git commit -m "docs: initial spec"
+Diseñado y dirigido por **Yaider** · Construido con Claude Code y OpenSpec
 
-# 2. Abrir Claude Code
-claude
-```
-
-Primer mensaje (en modo plan, con `Shift+Tab`):
-
-> Lee `CLAUDE.md` y la Fase 0 de `docs/07-plan-de-implementacion.md`. Lee solo los documentos que esa fase menciona. Propón el plan y espera mi OK.
-
-## Para gastar menos tokens
-
-- **Una fase por sesión.** Al terminar una fase: revisa, haz commit y usa `/clear` antes de la siguiente.
-- Arranca cada fase en **modo plan**: revisas el plan antes de que escriba código, y es más barato corregir un plan que código.
-- No le pidas "haz todo el MVP": el plan ya está dividido para que cada sesión lea solo lo que necesita.
-- Si una fase se alarga, usa `/compact` en vez de seguir acumulando contexto.
-
-## Orden y prioridades
-
-Fases 0–5 = lo que pidió el barbero: **agendar por voz** y **ver la agenda con huecos libres y ocupados**. Después vienen ajustes, la confirmación por WhatsApp, ganancias y despliegue. La página pública de reservas para el cliente **no** está en el MVP.
-
-## Después (cuando domines NestJS o Spring Boot)
-
-La base de datos es Postgres estándar y la lógica está en funciones SQL documentadas. Puedes montar tu propio backend contra la misma BD y reemplazar Supabase poco a poco. Ver la sección "Camino de salida" de `docs/02-arquitectura.md`.
+</div>

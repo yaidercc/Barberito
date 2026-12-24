@@ -44,7 +44,7 @@ El detalle de cada fase está en `docs/07-plan-de-implementacion.md`. Lee solo l
 1. **Un cambio a la vez**, en el orden del roadmap. No adelantes trabajo de fases futuras.
 2. `/opsx:propose <cambio>` genera la propuesta. **Espera el OK de Yaider** antes de escribir código.
 3. `/opsx:apply` implementa las tareas. Al terminar, corre los checks que apliquen (`supabase db reset`, `supabase test db`, `npm run lint`, `npm run build`, `npm test`) y confirma que pasan.
-4. Con el OK de Yaider, `/opsx:archive` pasa los specs a `openspec/specs/`. Marca `[x]` en el roadmap y haz un resumen de 3 a 5 líneas: qué quedó, qué falta, qué decidiste y por qué.
+4. Con el OK de Yaider, `/opsx:archive` pasa los specs a `openspec/specs/`. Marca `[x]` en el roadmap de aquí y en el de `README.md`, y haz un resumen de 3 a 5 líneas: qué quedó, qué falta, qué decidiste y por qué.
 5. Si algo del spec no cuadra o falta, **no improvises**: propón el cambio, espera la aprobación y usa `/opsx:update` **antes** de implementarlo.
 6. **Pide confirmación** antes de borrar archivos, renombrar carpetas, agregar dependencias grandes, hacer `git push`, `supabase db push`, `supabase functions deploy` o cualquier cosa contra el proyecto de producción.
 7. Commits pequeños, uno por tarea lógica, con Conventional Commits en inglés (`feat(agenda): build free/busy timeline`).
