@@ -1,7 +1,7 @@
 ## 1. Base
 
 - [x] 1.1 Crear una migración que reemplace `available_slots` según la decisión 4. Verificar en `available_slots.test.sql` los escenarios nuevos de `disponibilidad`, y que los anteriores siguen pasando. Commit: `feat(db): use appointment duration when moving`
-- [ ] 1.2 Crear `intervals.ts` y `money.ts`, y ampliar `dates.ts`. Verificar con tests los formatos de `identidad-visual` y las conversiones de zona horaria. Commit: `feat(frontend): add interval, money and time helpers`
+- [x] 1.2 Crear `intervals.ts` y `money.ts`, y ampliar `dates.ts`. Verificar con tests los formatos de `identidad-visual` y las conversiones de zona horaria. Commit: `feat(frontend): add interval, money and time helpers`
 - [ ] 1.3 Crear `Sheet`, `Toast`, `Tabs`, `Chip`, `IconButton`, `useNow` y `useDebouncedValue`. Verificar con tests el cierre de paneles, que no se pierde lo escrito, el aviso con "Deshacer" y el cambio de minuto. Commit: `feat(ui): add sheet, toast and tabs`
 
 ## 2. Agenda

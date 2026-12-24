@@ -1,6 +1,6 @@
 import { Scissors } from 'lucide-react';
 import { useBarber } from '@/features/barber/hooks/useBarber';
-import { formatLongDate } from '@/shared/lib/dates';
+import { formatLongDate, toDateKey } from '@/shared/lib/dates';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { PageHeader } from '@/shared/ui/PageHeader';
@@ -22,7 +22,10 @@ export function TodayPage() {
 
   return (
     <>
-      <PageHeader title="Hoy" eyebrow={formatLongDate(new Date(), barber.data.timezone)} />
+      <PageHeader
+        title="Hoy"
+        eyebrow={formatLongDate(toDateKey(new Date(), barber.data.timezone))}
+      />
       <EmptyState icon={Scissors} message="Aquí verás tus citas del día." />
     </>
   );
