@@ -147,7 +147,7 @@ El panel de la base de datos (Studio) queda en <http://127.0.0.1:54323>.
 
 - [x] **Fase 0:** setup del monorepo
 - [x] **Fase 1:** esquema, RLS y datos demo
-- [ ] **Fase 2:** lógica de agenda en SQL
+- [x] **Fase 2:** lógica de agenda en SQL
 - [ ] **Fase 3:** base del front y login
 - [ ] **Fase 4:** agenda, Hoy y Calendario
 - [ ] **Fase 5:** reserva por voz
