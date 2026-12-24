@@ -6,7 +6,7 @@ Revisado antes de diseñar:
 
 | Punto | Resultado | Fuente |
 |---|---|---|
-| Cupo de `gpt-oss-120b` | 10 solicitudes por minuto y 100 al día. La página no aclara si es la cifra del plan gratis: se confirma con la cuenta | [Groq](https://console.groq.com/docs/rate-limits) |
+| Cupo de `gpt-oss-120b` | 100 solicitudes al día y 8.000 tokens por minuto, confirmado con la cuenta de Yaider. La página dice además 10 solicitudes por minuto | [Groq](https://console.groq.com/docs/rate-limits) |
 | Qué guarda Groq | Por defecto, nada de las frases. Puede registrarlas hasta 30 días si hay fallas o sospecha de abuso, y se puede desactivar. No dice si entrena con ellas | [Groq](https://console.groq.com/docs/your-data) |
 | JSON garantizado | `gpt-oss-120b` lo soporta en modo estricto, con todos los campos obligatorios y `null` para lo que falte | [Groq](https://console.groq.com/docs/structured-outputs) |
 | Celular del barbero | Android: el reconocimiento de voz de Chrome sirve | Yaider |
@@ -101,7 +101,7 @@ frontend/src/features/voice/
 
 - `POST https://api.groq.com/openai/v1/chat/completions` con `fetch`: es una sola llamada y no justifica una librería.
 - **Salida estructurada estricta** (`response_format` con `strict: true`): la API garantiza un JSON con la forma pedida. Reemplaza la "herramienta forzada" del plan. La forma se vuelve a revisar con `zod`.
-- `reasoning_effort: 'low'`, `include_reasoning: false` y `max_completion_tokens: 1024`.
+- `temperature: 0`, `reasoning_effort: 'low'`, `include_reasoning: false` y `max_completion_tokens: 1024`.
 - Límite de 8 segundos, sin reintento automático: gastaría cupo, y el barbero puede reintentar con un toque.
 - Si `finish_reason` no es `stop`, la respuesta no se usa.
 - Solo `interpret.ts` conoce a Groq. Cambiar de proveedor es cambiar ese archivo y la clave.
@@ -116,6 +116,10 @@ frontend/src/features/voice/
 1. Fecha u hora que no existe, fecha pasada o a más de un año, y servicio fuera de la lista → faltante, y `confidence: 'low'`.
 2. Hora sin día → hoy, si todavía no ha pasado.
 3. Un solo servicio activo y ninguno dicho → ese.
+4. Mañana o tarde: lo deciden las palabras de la frase ("de la tarde", "p. m.", "en una hora"). Si no se dijo, de 8 a 11 es en la mañana y de 12 a 7, desde el mediodía.
+5. "El miércoles a las 10", dicho un miércoles a las 2 p. m. → el de la próxima semana.
+
+Las reglas 4 y 5 empezaron como instrucciones para la IA. En la primera prueba dio 19 de 25, con 4 horas o fechas equivocadas y confianza alta: confundía "mañana a las 4" con "las 4 de la mañana". Con las reglas en código dio 30 de 30, y ninguna equivocada.
 
 ### 5. Reconocer al cliente
 
@@ -168,7 +172,7 @@ El botón va donde lo pone el mockup: abajo a la derecha, 64 px, sobre la barra.
 
 - **Función (`deno test`), sin llamar a la IA:** `draft.ts`, el calendario del prompt y el `handler` con piezas falsas, incluidos sesión, errores, tiempo límite y que el registro no lleve la frase.
 - **Front (Vitest):** `check-slot`, `match-clients`, el micrófono con una API falsa y todos los estados del panel.
-- **Frases reales (`phrases.eval.ts`):** unas 25 frases, con todas las del spec, contra Groq. No corre con los demás tests porque necesita la clave y gasta cerca de un cuarto del cupo diario. Meta: al menos 23 de 25 bien, y que ninguna fecha u hora equivocada salga con confianza alta.
+- **Frases reales (`phrases.eval.ts`):** 30 frases, con las del spec, contra Groq. No corre con los demás tests porque necesita la clave y gasta casi un tercio del cupo diario. Meta: al menos 9 de cada 10 bien, y que ninguna fecha u hora equivocada salga con confianza alta.
 - **Navegador, a 390 px:** recorrido completo con la función local y un reconocimiento de voz simulado.
 - **A mano:** hablarle de verdad, en Chrome y en el celular del barbero. No lo puedo probar yo.
 
