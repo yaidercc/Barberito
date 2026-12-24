@@ -33,6 +33,7 @@ const PHRASES: [phrase: string, expected: Expected | 'UNKNOWN'][] = [
   ['Felipe el viernes a las 3 y media motilada y barba', ['Felipe', 'combo', FRI, '15:30']],
   ['Ana mañana al mediodía para corte', ['Ana', 'corte', THU, '12:00']],
   ['Carlos a las 4', ['Carlos', null, WED, '16:00']],
+  ['Carlos a las 8', ['Carlos', null, WED, '20:00']],
   ['Carlos a las 11', ['Carlos', null, null, '11:00']],
   ['anota a don Jaime Restrepo pasado mañana a las 9 de la mañana barba', [
     'Jaime Restrepo',

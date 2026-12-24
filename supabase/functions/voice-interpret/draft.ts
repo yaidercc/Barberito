@@ -76,7 +76,11 @@ export function toInterpretation(
   const { services } = context;
   const today = toLocal(context.now, context.timezone);
 
-  const time = isTime(answer.time) ? toClock(answer.time, transcript) : null;
+  // Sin decir el día, o diciendo "hoy".
+  const isForToday = answer.date === null || (answer.date === today.date && !answer.is_weekday);
+  const time = isTime(answer.time)
+    ? toClock(answer.time, transcript, isForToday ? today.time : null)
+    : null;
   let date = isDate(answer.date) && isBookable(answer.date, today.date) ? answer.date : null;
   let serviceId = answer.service === null ? null : services[answer.service - 1]?.id ?? null;
 
@@ -117,14 +121,17 @@ const FROM_NOW = /\b(en|dentro de) (\S+ ){1,2}(hora|minuto)s?\b/i;
  * Pasa la hora dicha a 24 horas. Se decide con las palabras de la frase y no con la IA, que confunde
  * "mañana a las 4" con "las 4 de la mañana". Si no se dijo la parte del día, se usa el horario de una
  * barbería: de 8 a 11 es en la mañana y de 12 a 7, desde el mediodía.
+ * `now` es la hora actual si la cita es para hoy: las 8 o las 9 que ya pasaron son de la noche.
  */
-function toClock(time: string, transcript: string): string | null {
+function toClock(time: string, transcript: string, now: string | null): string | null {
   const hour = Number(time.slice(0, 2));
   if (hour === 0 || hour > 12 || FROM_NOW.test(transcript) || MORNING.test(transcript)) return time;
   const afternoon = `${hour % 12 + 12}${time.slice(2)}`;
   // Las 12 de la noche son de otro día: que lo decida el barbero.
   if (NIGHT.test(transcript)) return hour === 12 ? null : afternoon;
-  return AFTERNOON.test(transcript) || hour <= 7 ? afternoon : time;
+  if (AFTERNOON.test(transcript) || hour <= 7) return afternoon;
+  const isTonight = now !== null && hour <= 9 && time <= now && afternoon > now;
+  return isTonight ? afternoon : time;
 }
 
 function clean(text: string | null, maxLength: number): string | null {

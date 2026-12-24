@@ -71,6 +71,25 @@ Deno.test('hora sin día: es hoy solo si no ha pasado', () => {
   assertEquals(draftOf({ date: '2026-11-17', time: '04:00' }).date, null);
 });
 
+Deno.test('para hoy, las 8 o las 9 que ya pasaron son de la noche', () => {
+  const when = (answer: Partial<ModelAnswer>, transcript = 'Carlos a las 8', now = CONTEXT.now) => {
+    const { date, time } = draftOf(answer, { transcript, now });
+    return [date, time];
+  };
+  assertEquals(when({ date: null, time: '08:00' }), ['2026-11-18', '20:00']);
+  assertEquals(when({ date: null, time: '09:30' }), ['2026-11-18', '21:30']);
+  assertEquals(when({ date: '2026-11-18', time: '08:00' }), ['2026-11-18', '20:00']);
+  // A las 7 a. m. todavía no han llegado las 8 de la mañana.
+  const early = new Date('2026-11-18T12:00:00Z');
+  assertEquals(when({ date: null, time: '08:00' }, undefined, early), ['2026-11-18', '08:00']);
+  // Otro día, dicho "de la mañana", las 11, o pasadas también las 8 de la noche: no cambia.
+  assertEquals(when({ time: '08:00' }), ['2026-11-19', '08:00']);
+  assertEquals(when({ date: null, time: '08:00' }, 'a las 8 de la mañana'), [null, '08:00']);
+  assertEquals(when({ date: null, time: '11:00' }), [null, '11:00']);
+  const late = new Date('2026-11-19T02:00:00Z');
+  assertEquals(when({ date: null, time: '08:00' }, undefined, late), [null, '08:00']);
+});
+
 Deno.test('hoy es el día del barbero, aunque en UTC ya sea mañana', () => {
   const now = new Date('2026-11-19T01:00:00Z'); // 8:00 p. m. del 18 en Bogotá
   assertEquals(

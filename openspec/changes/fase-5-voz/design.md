@@ -116,7 +116,7 @@ frontend/src/features/voice/
 1. Fecha u hora que no existe, fecha pasada o a más de un año, y servicio fuera de la lista → faltante, y `confidence: 'low'`.
 2. Hora sin día → hoy, si todavía no ha pasado.
 3. Un solo servicio activo y ninguno dicho → ese.
-4. Mañana o tarde: lo deciden las palabras de la frase ("de la tarde", "p. m.", "en una hora"). Si no se dijo, de 8 a 11 es en la mañana y de 12 a 7, desde el mediodía.
+4. Mañana o tarde: lo deciden las palabras de la frase ("de la tarde", "p. m.", "en una hora"). Si no se dijo, de 8 a 11 es en la mañana y de 12 a 7, desde el mediodía. Si es para hoy y las 8 o las 9 de la mañana ya pasaron, es de la noche. Las 10 y las 11 no: a esa hora de la noche no se trabaja.
 5. "El miércoles a las 10", dicho un miércoles a las 2 p. m. → el de la próxima semana.
 
 Las reglas 4 y 5 empezaron como instrucciones para la IA. En la primera prueba dio 19 de 25, con 4 horas o fechas equivocadas y confianza alta: confundía "mañana a las 4" con "las 4 de la mañana". Con las reglas en código dio 30 de 30, y ninguna equivocada.

@@ -84,6 +84,14 @@ El sistema SHALL sacar de la frase el cliente, el servicio, la fecha, la hora y 
 - **WHEN** dice "Carlos a las 4" sin decir el día
 - **THEN** entiende hoy, porque las 4:00 p. m. no han pasado; si ya hubieran pasado, la fecha queda como faltante
 
+#### Scenario: Las 8 o las 9 cuando ya pasó la mañana
+- **WHEN** a las 2:00 p. m. dice "Carlos a las 8" o "hoy a las 8", sin decir si es de la mañana
+- **THEN** entiende hoy a las 8:00 p. m., porque esa hora no ha llegado
+
+#### Scenario: Las 10 o las 11 cuando ya pasaron
+- **WHEN** a las 2:00 p. m. dice "Carlos a las 11" sin decir el día
+- **THEN** entiende 11:00 a. m. y la fecha queda como faltante
+
 #### Scenario: Servicio con otras palabras
 - **WHEN** dice "una motilada" o "corte y barba", y tiene los servicios Corte y Corte + barba
 - **THEN** entiende Corte y Corte + barba
