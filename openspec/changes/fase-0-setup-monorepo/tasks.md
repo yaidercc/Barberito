@@ -1,6 +1,6 @@
 ## 1. Supabase local
 
-- [ ] 1.1 Crear `package.json` en la raíz con Supabase CLI y los scripts `db:*`. Verificar que `npx supabase --version` responde. Commit: `chore: add supabase cli`
+- [x] 1.1 Crear `package.json` en la raíz con Supabase CLI y los scripts `db:*`. Verificar que `npx supabase --version` responde. Commit: `chore: add supabase cli`
 - [ ] 1.2 Ejecutar `supabase init` y ajustar `config.toml` según la decisión 2 del diseño. Verificar que `npm run db:start` levanta sin errores. Commit: `chore(supabase): init local project`
 - [ ] 1.3 Probar los escenarios del spec `cuentas` contra la API local: 7 caracteres se rechaza, 8 crea la cuenta y devuelve sesión, y se puede volver a entrar. Verificar las cuatro respuestas y borrar la cuenta de prueba
 
