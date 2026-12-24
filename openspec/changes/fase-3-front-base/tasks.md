@@ -1,7 +1,7 @@
 ## 1. Base
 
 - [x] 1.1 Crear `errors.ts` y `dates.ts`. Verificar con tests cada fila de la tabla de errores y las fechas en la zona del barbero, incluido el caso del celular en otra zona. Commit: `feat(frontend): add error and date helpers`
-- [ ] 1.2 Crear `Button`, `TextField`, `Spinner`, `ErrorState`, `EmptyState` y `PageHeader`. Verificar con tests que el error de un campo queda asociado a él y que un botón en espera no se puede tocar. Commit: `feat(ui): add shared components`
+- [x] 1.2 Crear `Button`, `TextField`, `Spinner`, `ErrorState`, `EmptyState` y `PageHeader`. Verificar con tests que el error de un campo queda asociado a él y que un botón en espera no se puede tocar. Commit: `feat(ui): add shared components`
 
 ## 2. Sesión
 

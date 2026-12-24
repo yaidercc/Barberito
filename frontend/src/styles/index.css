@@ -41,6 +41,11 @@
   body {
     @apply min-h-dvh bg-bg font-sans text-cream antialiased;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
 }
 
 /* Franja de poste de barbero */
