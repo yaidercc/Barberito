@@ -57,6 +57,8 @@ En `config.toml`:
 | `[auth] minimum_password_length` | `8` | Spec `cuentas` |
 | `[auth.email] enable_confirmations` | `false` | Spec `cuentas` |
 
+Servicios locales apagados para ahorrar memoria (cerca de 900 MB): `analytics` (incluye `vector`), `realtime`, `storage` y `local_smtp`, que el MVP no usa, y `edge_runtime`, que se prende en la fase 5. Solo afecta al entorno local.
+
 ### 3. Versiones
 
 | Uso | Paquete | Versión |
