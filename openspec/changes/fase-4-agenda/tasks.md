@@ -6,7 +6,7 @@
 
 ## 2. Agenda
 
-- [ ] 2.1 Crear `buildAgenda`. Verificar con tests todos los escenarios de "Línea de tiempo de un día", el hueco en curso, el resumen y un rango de 7 días. Commit: `feat(agenda): build free/busy timeline`
+- [x] 2.1 Crear `buildAgenda`. Verificar con tests todos los escenarios de "Línea de tiempo de un día", el hueco en curso, el resumen y un rango de 7 días. Commit: `feat(agenda): build free/busy timeline`
 - [ ] 2.2 Crear los archivos de `api/` y `useAgenda`. Verificar con tests que el rango local se pide en UTC y que un cambio actualiza la agenda. Commit: `feat(agenda): load agenda data`
 - [ ] 2.3 Crear `DayTimeline` con sus filas y la pantalla Hoy completa. Verificar con tests los escenarios de "Contenido de la línea de tiempo", "Resumen de hoy" y "Agenda al día". Commit: `feat(today): show next client and day timeline`
 
