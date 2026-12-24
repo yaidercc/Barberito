@@ -14,14 +14,14 @@
 
 ## 3. Panel de voz
 
-- [ ] 3.1 Crear `VoiceButton` y `VoiceSheet` con escuchar, escribir, interpretar y errores. Verificar con tests los escenarios de "Escuchar", "Escribir en vez de hablar" y "Cuando la voz falla". Commit: `feat(voice): add voice sheet`
-- [ ] 3.2 Crear `DraftCard` con cliente, servicio, fecha, hora, estado y alternativas. Verificar con tests los escenarios de "Tarjeta de confirmación" y "Reconocer al cliente". Commit: `feat(voice): add draft card`
-- [ ] 3.3 Conectar confirmar, "Agendar igual", editar, agendar a mano y el aviso con "Deshacer". Verificar con tests el doble toque, la hora que se ocupa al confirmar y deshacer. Commit: `feat(voice): confirm and undo voice bookings`
+- [x] 3.1 Crear `VoiceButton` y `VoiceSheet` con escuchar, escribir, interpretar y errores. Verificar con tests los escenarios de "Escuchar", "Escribir en vez de hablar" y "Cuando la voz falla". Commit: `feat(voice): add voice sheet`
+- [x] 3.2 Crear `DraftCard` con cliente, servicio, fecha, hora, estado y alternativas. Verificar con tests los escenarios de "Tarjeta de confirmación" y "Reconocer al cliente". Commit: `feat(voice): add draft card`
+- [x] 3.3 Conectar confirmar, "Agendar igual", editar, agendar a mano y el aviso con "Deshacer". Verificar con tests el doble toque, la hora que se ocupa al confirmar y deshacer. Commit: `feat(voice): confirm and undo voice bookings`
 - [ ] 3.4 Poner el botón en `AppLayout` y ajustar el espacio del final y el aviso. Verificar los escenarios de "Micrófono siempre a la mano". Commit: `feat(voice): show mic button in every screen`
 
 ## 4. Cierre de la fase
 
-- [ ] 4.1 Verificar que `npm run db:reset`, `npm run db:test`, `npm run fn:test`, y en `frontend/` `npm run lint`, `npm run format:check`, `npm run build` y `npm test` pasan, y que la clave no aparece en `frontend/dist`
-- [ ] 4.2 Verificar en el navegador a 390 px, con la versión de producción, la función local y la voz simulada: "Agéndame a Andrés mañana a las 4 para barba" se confirma y queda con origen `VOICE`; "Carlos a las 11" pide escoger entre los dos y marca que falta el servicio; una hora ocupada dice con quién y da 3 alternativas; deshacer; editar; sin clave ofrece agendar a mano; y sin reconocimiento de voz sale el campo de texto
-- [ ] 4.3 Medir tamaños para tocar, contraste, foco con teclado y desplazamiento horizontal en cada estado del panel, y que el botón y el aviso no tapan nada. Recargar los datos demo al final
+- [x] 4.1 Verificar que `npm run db:reset`, `npm run db:test`, `npm run fn:test`, y en `frontend/` `npm run lint`, `npm run format:check`, `npm run build` y `npm test` pasan, y que la clave no aparece en `frontend/dist`
+- [x] 4.2 Verificar en el navegador a 390 px, con la versión de producción, la función local y la voz simulada: "Agéndame a Andrés mañana a las 4 para barba" se confirma y queda con origen `VOICE`; "Carlos a las 11" pide escoger entre los dos y marca que falta el servicio; una hora ocupada dice con quién y da 3 alternativas; deshacer; editar; sin clave ofrece agendar a mano; y sin reconocimiento de voz sale el campo de texto
+- [x] 4.3 Medir tamaños para tocar, contraste, foco con teclado y desplazamiento horizontal en cada estado del panel, y que el botón y el aviso no tapan nada. Recargar los datos demo al final
 - [ ] 4.4 Prueba de Yaider hablando de verdad, en Chrome del computador, con frases propias y ruido de fondo. La prueba en el Android del barbero necesita HTTPS y queda para la fase 9

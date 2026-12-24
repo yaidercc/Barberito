@@ -152,7 +152,7 @@ Que la función exista no garantiza que sirva, así que manda el error:
 |---|---|
 | `not-allowed` | Falta el permiso, y el campo de texto |
 | `service-not-allowed`, `audio-capture`, `language-not-supported` | Campo de texto, con la opción de dictar desde el teclado |
-| `network` | Sin conexión para reconocer la voz, y el campo de texto |
+| `network` | No se pudo conectar para reconocer la voz (sin internet, o un navegador que lo bloquea, como Brave): abrir en Chrome o escribir |
 | `no-speech` u 8 segundos sin palabras | "No te oí", con "Hablar otra vez" y "Escribir" |
 
 ### 8. Panel y botón
