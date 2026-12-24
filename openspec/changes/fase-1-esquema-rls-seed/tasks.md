@@ -10,7 +10,7 @@
 
 ## 3. Permisos
 
-- [ ] 3.1 Crear la migración `rls` con los permisos y políticas de la decisión 6. Verificar que `npm run db:reset` la aplica. Commit: `feat(db): add row level security`
+- [x] 3.1 Crear la migración `rls` con los permisos y políticas de la decisión 6. Verificar que `npm run db:reset` la aplica. Commit: `feat(db): add row level security`
 - [ ] 3.2 Escribir `rls.test.sql` con los escenarios de `privacidad`, la edición del perfil y la revisión del catálogo. Verificar que `npm run db:test` pasa y que falla si se desactiva RLS en una tabla. Commit: `test(db): cover data isolation`
 
 ## 4. Datos demo y tipos
