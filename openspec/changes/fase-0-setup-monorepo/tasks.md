@@ -19,7 +19,7 @@
 ## 4. Conexión con Supabase
 
 - [x] 4.1 Generar `database.ts` con `npm run db:types`. Verificar que exporta `Database` y que el build pasa. Commit: `chore(frontend): generate database types`
-- [ ] 4.2 Crear `env.ts`, `supabase.ts` y `.env.example`. Verificar con tests: variables válidas, URL faltante, clave faltante y URL inválida. Commit: `feat(frontend): add typed supabase client`
+- [x] 4.2 Crear `env.ts`, `supabase.ts` y `.env.example`. Verificar con tests: variables válidas, URL faltante, clave faltante y URL inválida. Commit: `feat(frontend): add typed supabase client`
 
 ## 5. Documentación
 
