@@ -15,6 +15,6 @@
 
 ## 4. Cierre de la fase
 
-- [ ] 4.1 Verificar que `npm run lint`, `npm run format:check`, `npm run build` y `npm test` pasan en `frontend/`, y que `npm run db:test` sigue pasando
-- [ ] 4.2 Verificar en el navegador a 390 px con la cuenta demo: entrar, recargar sin perder la sesión, recorrer las cuatro pantallas, cerrar sesión y usar el botón atrás; y sin red: entrar, abrir con la sesión vencida y cerrar sesión
-- [ ] 4.3 Medir en el navegador, en Login y en el panel, que los controles tienen al menos 48 px de alto, que los textos cumplen el contraste, que el foco se ve al usar el teclado y que no hay desplazamiento horizontal
+- [x] 4.1 Verificar que `npm run lint`, `npm run format:check`, `npm run build` y `npm test` pasan en `frontend/`, y que `npm run db:test` sigue pasando
+- [x] 4.2 Verificar en el navegador a 390 px con la cuenta demo: entrar, recargar sin perder la sesión, recorrer las cuatro pantallas, cerrar sesión y usar el botón atrás; y sin red: entrar, abrir con la sesión vencida y cerrar sesión
+- [x] 4.3 Medir en el navegador, en Login y en el panel, que los controles tienen al menos 48 px de alto, que los textos cumplen el contraste, que el foco se ve al usar el teclado y que no hay desplazamiento horizontal
