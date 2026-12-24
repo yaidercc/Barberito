@@ -23,7 +23,7 @@
 
 ## 5. Documentación
 
-- [ ] 5.1 Agregar al `README.md` los requisitos, la instalación desde cero y los comandos. Verificar siguiendo los pasos en un clon limpio. Commit: `docs: add setup guide`
+- [x] 5.1 Agregar al `README.md` los requisitos, la instalación desde cero y los comandos. Verificar siguiendo los pasos en un clon limpio. Commit: `docs: add setup guide`
 
 ## 6. Cierre de la fase
 

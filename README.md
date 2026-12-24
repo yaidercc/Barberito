@@ -13,7 +13,7 @@
 
 **App web instalable para que un barbero agende por voz, vea sus huecos libres y sepa cuánto ganó.**
 
-[El problema](#el-problema) · [Funciones](#funciones) · [Arquitectura](#arquitectura) · [Hecho con IA](#hecho-con-ia-dirigido-por-una-persona) · [Roadmap](#roadmap)
+[El problema](#el-problema) · [Funciones](#funciones) · [Arquitectura](#arquitectura) · [Hecho con IA](#hecho-con-ia-dirigido-por-una-persona) · [Instalación](#instalación) · [Roadmap](#roadmap)
 
 </div>
 
@@ -97,6 +97,42 @@ flowchart LR
 
 Las reglas que sigue la IA son públicas y están en [`CLAUDE.md`](CLAUDE.md).
 
+## Instalación
+
+**Necesitas** Node 22.13 o superior y Docker corriendo. Deno solo hará falta para los tests de la función de voz (Fase 5).
+
+```bash
+# 1. Instalar Supabase CLI (queda dentro del proyecto) y levantar la base de datos local
+npm ci
+npm run db:start
+
+# 2. Instalar el front y crear el archivo de variables
+cd frontend
+npm ci
+cp .env.example .env.local
+```
+
+La primera vez, `db:start` descarga varias imágenes de Docker y puede tardar unos minutos.
+
+**3.** Copia la clave `PUBLISHABLE_KEY` que muestra `npx supabase status` y pégala en `VITE_SUPABASE_ANON_KEY`, dentro de `frontend/.env.local`. Nunca uses ahí la clave secreta.
+
+**4.** Desde `frontend/`, ejecuta `npm run dev` y abre <http://localhost:5173>.
+
+### Comandos
+
+| Dónde | Comando | Qué hace |
+|---|---|---|
+| Raíz | `npm run db:start` / `db:stop` | Prende o apaga Supabase local |
+| Raíz | `npm run db:reset` | Recrea la base de datos desde las migraciones |
+| Raíz | `npm run db:test` | Tests de la base de datos (desde la Fase 1) |
+| Raíz | `npm run db:types` | Regenera los tipos de TypeScript |
+| `frontend/` | `npm run dev` | App en modo desarrollo |
+| `frontend/` | `npm run build` | Revisa los tipos y compila |
+| `frontend/` | `npm test` | Tests del front |
+| `frontend/` | `npm run lint` / `format` | Revisa o da formato al código |
+
+El panel de la base de datos (Studio) queda en <http://127.0.0.1:54323>.
+
 ## Roadmap
 
 - [ ] **Fase 0:** setup del monorepo
@@ -114,15 +150,13 @@ Las reglas que sigue la IA son públicas y están en [`CLAUDE.md`](CLAUDE.md).
 
 ```
 barber-app/
-├── frontend/     App React (desde la Fase 0)
-├── supabase/     Migraciones, funciones y tests (desde la Fase 0)
+├── frontend/     App React
+├── supabase/     Configuración, migraciones, funciones y tests
 ├── openspec/     Specs y cambios: la fuente de verdad
 ├── design/       Mockups de las pantallas
 ├── docs/         Material de partida para los specs
 └── CLAUDE.md     Reglas de trabajo para la IA
 ```
-
-La guía de instalación llega con la Fase 0. Se necesitará Node 20+, Docker, Supabase CLI y Deno.
 
 ---
 
