@@ -149,7 +149,7 @@ El panel de la base de datos (Studio) queda en <http://127.0.0.1:54323>.
 - [x] **Fase 1:** esquema, RLS y datos demo
 - [x] **Fase 2:** lógica de agenda en SQL
 - [x] **Fase 3:** base del front y login
-- [ ] **Fase 4:** agenda, Hoy y Calendario
+- [x] **Fase 4:** agenda, Hoy y Calendario
 - [ ] **Fase 5:** reserva por voz
 - [ ] **Fase 6:** ajustes
 - [ ] **Fase 7:** confirmación por WhatsApp
