@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { flushSync } from 'react-dom';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as authApi from '@/features/auth/api';
@@ -168,6 +169,21 @@ describe('perfil', () => {
     act(() => emit('a'));
     expect(await screen.findByRole('heading', { name: 'Hoy' })).toBeInTheDocument();
     expect(url(router)).toBe('/app/hoy');
+  });
+
+  it('volver atrás antes de que se dibuje el inicio de sesión no deja la pantalla en blanco', async () => {
+    vi.mocked(authApi.signOut).mockImplementation(async () => flushSync(() => emit(null)));
+    const router = renderApp('/app/hoy');
+    fireEvent.click(await screen.findByRole('link', { name: 'Ajustes' }));
+    await screen.findByText('Juan Pérez');
+    // Dentro de act, React deja pendiente el dibujo del inicio de sesión.
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
+      await vi.waitFor(() => expect(router.state.location.pathname).toBe('/login'));
+      await router.navigate(-1);
+    });
+    expect(await screen.findByRole('button', { name: 'Entrar' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/login');
   });
 
   it('se puede cerrar sesión aunque el perfil no cargue', async () => {

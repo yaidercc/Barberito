@@ -11,5 +11,14 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   const location = useLocation();
 
   if (isSignedIn) return children;
-  return <Navigate to="/login" replace state={signedOutByUser ? null : { from: location }} />;
+  return (
+    <Navigate
+      // Navigate redirige una sola vez. Con la key vuelve a hacerlo si el barbero toca "atrás"
+      // antes de que se dibuje el inicio de sesión; sin ella la pantalla quedaría en blanco.
+      key={location.key}
+      to="/login"
+      replace
+      state={signedOutByUser ? null : { from: location }}
+    />
+  );
 }
