@@ -118,13 +118,23 @@ La primera vez, `db:start` descarga varias imágenes de Docker y puede tardar un
 
 **4.** Desde `frontend/`, ejecuta `npm run dev` y abre <http://localhost:5173>.
 
+### Datos demo
+
+`npm run db:reset`, en la raíz, recrea la base local y la llena con servicios, horario, clientes y citas alrededor de la fecha actual. Borra lo que hayas agregado.
+
+| Correo | Contraseña |
+|---|---|
+| `demo@barber.app` | `demo12345` |
+
+La cuenta solo existe en la base local. Los nombres y teléfonos son inventados.
+
 ### Comandos
 
 | Dónde | Comando | Qué hace |
 |---|---|---|
 | Raíz | `npm run db:start` / `db:stop` | Prende o apaga Supabase local |
-| Raíz | `npm run db:reset` | Recrea la base de datos desde las migraciones |
-| Raíz | `npm run db:test` | Tests de la base de datos (desde la Fase 1) |
+| Raíz | `npm run db:reset` | Recrea la base de datos y carga los datos demo |
+| Raíz | `npm run db:test` | Tests de la base de datos |
 | Raíz | `npm run db:types` | Regenera los tipos de TypeScript |
 | `frontend/` | `npm run dev` | App en modo desarrollo |
 | `frontend/` | `npm run build` | Revisa los tipos y compila |
