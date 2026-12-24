@@ -139,3 +139,160 @@ revoke execute on function
   public.available_slots(uuid, date, uuid)
 from public, anon, authenticated;
 grant execute on function public.available_slots(uuid, date, uuid) to authenticated;
+
+-- ============================================================================
+-- Citas
+-- ============================================================================
+
+-- Motivo por el que una cita no cabe en un horario, o null si se puede.
+-- Devuelve el primero que encuentre: IN_THE_PAST, OUTSIDE_WORKING_HOURS, TIME_OFF_CONFLICT, SLOT_TAKEN.
+-- p_allow_outside_hours solo se salta el horario laboral; lo demás se revisa siempre.
+create function public._slot_rejection(
+  p_barber_id uuid,
+  p_starts_at timestamptz,
+  p_ends_at timestamptz,
+  p_not_before timestamptz,
+  p_allow_outside_hours boolean default false,
+  p_exclude_appointment uuid default null
+)
+returns text
+language plpgsql
+stable
+set search_path = ''
+as $$
+declare
+  v_local_date date;
+begin
+  if p_starts_at < p_not_before then
+    return 'IN_THE_PAST';
+  end if;
+
+  if not coalesce(p_allow_outside_hours, false) then
+    select (p_starts_at at time zone b.timezone)::date into v_local_date
+    from public.barbers b where b.id = p_barber_id;
+
+    if not exists (
+      select 1 from public._working_ranges(p_barber_id, v_local_date) r
+      where r @> tstzrange(p_starts_at, p_ends_at, '[)')
+    ) then
+      return 'OUTSIDE_WORKING_HOURS';
+    end if;
+  end if;
+
+  if exists (
+    select 1 from public.time_off t
+    where t.barber_id = p_barber_id
+      and t.starts_at < p_ends_at and t.ends_at > p_starts_at
+  ) then
+    return 'TIME_OFF_CONFLICT';
+  end if;
+
+  if exists (
+    select 1 from public.appointments a
+    where a.barber_id = p_barber_id
+      and a.status in ('BOOKED', 'DONE')
+      and a.id is distinct from p_exclude_appointment
+      and a.starts_at < p_ends_at and a.ends_at > p_starts_at
+  ) then
+    return 'SLOT_TAKEN';
+  end if;
+
+  return null;
+end;
+$$;
+
+-- Agenda una cita para el barbero de la sesión.
+--   * La hora final y el precio salen del servicio, nunca de quien llama.
+--   * Cliente: p_client_id, o p_client_name con teléfono opcional. Si el teléfono ya es de un
+--     cliente, se usa ese y se actualiza su nombre.
+--   * Se puede agendar hasta 5 minutos tarde, para el cliente que acaba de llegar.
+--   * Todo corre en una transacción: si falla, tampoco queda el cliente nuevo.
+-- Errores: VALIDATION_ERROR, SERVICE_INACTIVE, CLIENT_REQUIRED, NOT_FOUND, INVALID_PHONE
+-- y los de _slot_rejection.
+create function public.create_appointment(
+  p_service_id uuid,
+  p_starts_at timestamptz,
+  p_client_id uuid default null,
+  p_client_name text default null,
+  p_client_phone text default null,
+  p_notes text default null,
+  p_source public.appointment_source default 'PANEL',
+  p_allow_outside_hours boolean default false
+)
+returns public.appointments
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_barber_id   uuid := auth.uid();
+  v_starts_at   timestamptz := date_trunc('minute', p_starts_at);
+  v_ends_at     timestamptz;
+  v_service     public.services;
+  v_client_id   uuid;
+  v_client_name text := trim(p_client_name);
+  v_phone       text;
+  v_rejection   text;
+  v_appointment public.appointments;
+begin
+  if v_starts_at is null or p_source is null or p_source not in ('PANEL', 'VOICE') then
+    perform public._raise_app_error('VALIDATION_ERROR');
+  end if;
+
+  -- Servicio
+  select * into v_service from public.services s
+  where s.id = p_service_id and s.barber_id = v_barber_id and s.is_active;
+  if not found then
+    perform public._raise_app_error('SERVICE_INACTIVE');
+  end if;
+  v_ends_at := v_starts_at + make_interval(mins => v_service.duration_min);
+
+  -- Cliente
+  if p_client_id is not null then
+    select c.id into v_client_id from public.clients c
+    where c.id = p_client_id and c.barber_id = v_barber_id;
+    if not found then
+      perform public._raise_app_error('NOT_FOUND');
+    end if;
+  elsif coalesce(v_client_name, '') = '' then
+    perform public._raise_app_error('CLIENT_REQUIRED');
+  else
+    v_phone := public.normalize_phone(p_client_phone);
+    -- Sin teléfono nunca hay conflicto: siempre crea un cliente nuevo.
+    insert into public.clients as c (barber_id, name, phone)
+    values (v_barber_id, v_client_name, v_phone)
+    on conflict (barber_id, phone) where phone is not null
+      do update set name = excluded.name
+    returning c.id into v_client_id;
+  end if;
+
+  -- Horario
+  v_rejection := public._slot_rejection(
+    v_barber_id, v_starts_at, v_ends_at, now() - interval '5 minutes', p_allow_outside_hours);
+  if v_rejection is not null then
+    perform public._raise_app_error(v_rejection);
+  end if;
+
+  insert into public.appointments
+    (barber_id, client_id, service_id, starts_at, ends_at, price, source, notes)
+  values
+    (v_barber_id, v_client_id, v_service.id, v_starts_at, v_ends_at, v_service.price, p_source,
+     nullif(trim(p_notes), ''))
+  returning * into v_appointment;
+
+  return v_appointment;
+exception
+  when exclusion_violation then -- otra cita ocupó el hueco después de revisarlo
+    perform public._raise_app_error('SLOT_TAKEN');
+  when check_violation then     -- notas o nombre demasiado largos
+    perform public._raise_app_error('VALIDATION_ERROR');
+end;
+$$;
+
+revoke execute on function
+  public._slot_rejection(uuid, timestamptz, timestamptz, timestamptz, boolean, uuid),
+  public.create_appointment(uuid, timestamptz, uuid, text, text, text, public.appointment_source, boolean)
+from public, anon, authenticated;
+grant execute on function
+  public.create_appointment(uuid, timestamptz, uuid, text, text, text, public.appointment_source, boolean)
+to authenticated;
