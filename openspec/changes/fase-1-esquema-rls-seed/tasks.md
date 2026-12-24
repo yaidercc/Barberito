@@ -6,12 +6,12 @@
 ## 2. Registro y teléfono
 
 - [x] 2.1 Crear la migración `auth_trigger` con `normalize_phone` y el trigger de teléfono. Verificar con `phone.test.sql` todos los escenarios de `clientes`. Commit: `feat(db): normalize client phones`
-- [ ] 2.2 Agregar a esa migración el trigger de registro. Verificar con tests: perfil creado, valores iniciales y rechazo si falta el nombre o la barbería. Commit: `feat(db): create barber profile on sign up`
+- [x] 2.2 Agregar a esa migración el trigger de registro. Verificar con tests: perfil creado, valores iniciales y rechazo si falta el nombre o la barbería. Commit: `feat(db): create barber profile on sign up`
 
 ## 3. Permisos
 
 - [x] 3.1 Crear la migración `rls` con los permisos y políticas de la decisión 6. Verificar que `npm run db:reset` la aplica. Commit: `feat(db): add row level security`
-- [ ] 3.2 Escribir `rls.test.sql` con los escenarios de `privacidad`, la edición del perfil y la revisión del catálogo. Verificar que `npm run db:test` pasa y que falla si se desactiva RLS en una tabla. Commit: `test(db): cover data isolation`
+- [x] 3.2 Escribir `rls.test.sql` con los escenarios de `privacidad`, la edición del perfil y la revisión del catálogo. Verificar que `npm run db:test` pasa y que falla si se desactiva RLS en una tabla. Commit: `test(db): cover data isolation`
 
 ## 4. Datos demo y tipos
 
