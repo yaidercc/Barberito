@@ -5,7 +5,7 @@
 
 ## 2. Sesión
 
-- [ ] 2.1 Crear `features/auth/api.ts`, `AuthProvider`, `useAuth`, la configuración de React Query y el `.env` falso de los tests. Verificar con tests los cuatro estados, el reintento, y que la caché se vacía al salir o cambiar de usuario. Commit: `feat(auth): add session provider`
+- [x] 2.1 Crear `features/auth/api.ts`, `AuthProvider`, `useAuth`, la configuración de React Query y el `.env` falso de los tests. Verificar con tests los cuatro estados, el reintento, y que la caché se vacía al salir o cambiar de usuario. Commit: `feat(auth): add session provider`
 - [ ] 2.2 Crear `LoginPage`. Verificar con tests todos los escenarios de "Pantalla de inicio de sesión". Commit: `feat(auth): add login page`
 
 ## 3. Panel
