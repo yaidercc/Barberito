@@ -27,6 +27,6 @@
 
 ## 6. Cierre de la fase
 
-- [ ] 6.1 Verificar que pasan `npm run lint`, `npm run format:check`, `npm run build` y `npm test` en `frontend/`, y `npm run db:start` en la raíz
-- [ ] 6.2 Abrir `npm run dev` en un navegador a 390 px y verificar los escenarios de `identidad-visual`: franja, tema oscuro, título en Bebas Neue y sin desplazamiento horizontal
-- [ ] 6.3 Verificar que git no incluye `.env.local`, `node_modules/` ni claves
+- [x] 6.1 Verificar que pasan `npm run lint`, `npm run format:check`, `npm run build` y `npm test` en `frontend/`, y `npm run db:start` en la raíz
+- [x] 6.2 Abrir `npm run dev` en un navegador a 390 px y verificar los escenarios de `identidad-visual`: franja, tema oscuro, título en Bebas Neue y sin desplazamiento horizontal
+- [x] 6.3 Verificar que git no incluye `.env.local`, `node_modules/` ni claves
