@@ -19,6 +19,6 @@
 
 ## 5. Cierre de la fase
 
-- [ ] 5.1 Verificar que `npm run db:reset` y `npm run db:test` pasan completos, y también `npm run lint`, `npm run build` y `npm test` en `frontend/`
-- [ ] 5.2 Verificar por la API con la cuenta demo: horas libres, agendar, mover, cancelar, deshacer y buscar; que los errores llegan con código y mensaje; que la cita creada se puede pedir con su cliente y servicio; y que sin sesión ninguna función se ejecuta
-- [ ] 5.3 Verificar con dos solicitudes simultáneas para el mismo hueco que una queda agendada y la otra recibe `SLOT_TAKEN`. Recargar los datos demo al final
+- [x] 5.1 Verificar que `npm run db:reset` y `npm run db:test` pasan completos, y también `npm run lint`, `npm run build` y `npm test` en `frontend/`
+- [x] 5.2 Verificar por la API con la cuenta demo: horas libres, agendar, mover, cancelar, deshacer y buscar; que los errores llegan con código y mensaje; que la cita creada se puede pedir con su cliente y servicio; y que sin sesión ninguna función se ejecuta
+- [x] 5.3 Verificar con dos solicitudes simultáneas para el mismo hueco que una queda agendada y la otra recibe `SLOT_TAKEN`. Recargar los datos demo al final
