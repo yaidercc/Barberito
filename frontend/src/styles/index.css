@@ -42,6 +42,11 @@
     @apply min-h-dvh bg-bg font-sans text-cream antialiased;
   }
 
+  /* Con un panel abierto, lo de atrás no se desplaza. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
