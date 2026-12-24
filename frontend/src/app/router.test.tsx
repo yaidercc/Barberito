@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { flushSync } from 'react-dom';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fetchAgenda } from '@/features/agenda/api/agenda.api';
 import * as authApi from '@/features/auth/api/auth.api';
 import { fetchBarber } from '@/features/barber/api/barber.api';
 import { CalendarPage } from '@/features/calendar/pages/CalendarPage';
@@ -9,6 +10,7 @@ import { AppError } from '@/shared/lib/errors';
 import { AppProviders } from './providers';
 import { routes } from './router';
 
+vi.mock('@/features/agenda/api/agenda.api');
 vi.mock('@/features/auth/api/auth.api');
 vi.mock('@/features/barber/api/barber.api');
 vi.mock('@/features/calendar/pages/CalendarPage', { spy: true });
@@ -39,6 +41,7 @@ const url = (router: ReturnType<typeof renderApp>) =>
 
 beforeEach(() => {
   vi.mocked(fetchBarber).mockReset().mockResolvedValue(barber);
+  vi.mocked(fetchAgenda).mockResolvedValue({ workingHours: [], appointments: [], timeOff: [] });
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.mocked(authApi.onSessionChange).mockImplementation((listener) => {
     emit = listener;
@@ -142,7 +145,7 @@ describe('perfil', () => {
     vi.mocked(fetchBarber).mockReturnValue(new Promise(() => {}));
     renderApp('/app/hoy');
     await screen.findByRole('navigation');
-    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+    expect(screen.getByText('Cargando…')).toBeInTheDocument();
   });
 
   it('si falla la carga dice por qué, deja reintentar y la barra sigue funcionando', async () => {

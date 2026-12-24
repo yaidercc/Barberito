@@ -63,3 +63,12 @@
     var(--color-cream) 36px 48px
   );
 }
+
+/* Rayas tenues para el tiempo bloqueado */
+@utility bg-time-off {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-card) 0 8px,
+    var(--color-card-2) 8px 16px
+  );
+}
