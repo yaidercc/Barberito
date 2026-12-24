@@ -1,4 +1,4 @@
--- Teléfonos normalizados y perfil automático al registrarse.
+-- Teléfonos normalizados y perfil automático al crear la cuenta.
 
 -- normalize_phone: deja un teléfono en formato internacional (+573001234567).
 --   * Ignora espacios, guiones, puntos y paréntesis.
@@ -52,9 +52,9 @@ create trigger clients_normalize_phone
 revoke execute on function public.normalize_phone(text) from public, anon, authenticated;
 revoke execute on function public.set_client_phone() from public, anon, authenticated;
 
--- Crea el perfil del barbero al registrarse, con los datos que manda el formulario
--- (name y shop_name). Si falta alguno, falla y el registro completo se deshace.
--- security definer: quien se registra todavía no tiene permisos sobre barbers.
+-- Crea el perfil del barbero junto con su cuenta, con los datos que trae
+-- (name y shop_name). Si falta alguno, falla y la cuenta no se crea.
+-- security definer: quien crea la cuenta (Auth) no tiene permisos sobre barbers.
 create function public.handle_new_user()
 returns trigger
 language plpgsql

@@ -19,8 +19,12 @@
 - [x] 4.2 Regenerar los tipos con `npm run db:types`. Verificar que incluyen las seis tablas y que `npm run build` pasa. Commit: `chore(frontend): regenerate database types`
 - [x] 4.3 Agregar la cuenta demo al `README.md`. Verificar que los datos coinciden con el seed. Commit: `docs: add demo account`
 
-## 5. Cierre de la fase
+## 5. Registro cerrado (ajuste pedido por Yaider)
 
-- [x] 5.1 Verificar que `npm run db:reset` y `npm run db:test` pasan completos, y también `npm run lint`, `npm run build` y `npm test` en `frontend/`
-- [x] 5.2 Verificar por la API: la cuenta demo inicia sesión y lee sus citas con cliente y servicio; sin sesión no se lee nada; un registro nuevo crea su perfil y no ve los datos demo; un registro sin nombre se rechaza. Borrar la cuenta de prueba
-- [x] 5.3 Verificar que Studio abre y muestra el barbero demo, sus servicios, su horario y sus citas
+- [x] 5.1 Cerrar el registro en `config.toml` y actualizar el alcance en `CLAUDE.md`. Verificar por la API los escenarios de `cuentas`: registro rechazado, inicio de sesión correcto e incorrecto, y cambio de contraseña con 7 y 8 caracteres. Commit: `feat(auth): disable public sign up`
+
+## 6. Cierre de la fase
+
+- [x] 6.1 Verificar que `npm run db:reset` y `npm run db:test` pasan completos, y también `npm run lint`, `npm run build` y `npm test` en `frontend/`
+- [x] 6.2 Verificar por la API: la cuenta demo inicia sesión y lee sus citas con cliente y servicio; sin sesión no se lee nada; una cuenta nueva tiene su perfil y no ve los datos demo; una cuenta sin nombre se rechaza. Borrar la cuenta de prueba
+- [x] 6.3 Verificar que Studio abre y muestra el barbero demo, sus servicios, su horario y sus citas

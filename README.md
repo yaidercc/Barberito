@@ -148,13 +148,13 @@ El panel de la base de datos (Studio) queda en <http://127.0.0.1:54323>.
 - [x] **Fase 0:** setup del monorepo
 - [ ] **Fase 1:** esquema, RLS y datos demo
 - [ ] **Fase 2:** lógica de agenda en SQL
-- [ ] **Fase 3:** base del front y login
+- [ ] **Fase 3:** base del front
 - [ ] **Fase 4:** agenda, Hoy y Calendario
 - [ ] **Fase 5:** reserva por voz
 - [ ] **Fase 6:** ajustes
 - [ ] **Fase 7:** confirmación por WhatsApp
 - [ ] **Fase 8:** ganancias
-- [ ] **Fase 9:** PWA y despliegue
+- [ ] **Fase 9:** login, PWA y despliegue
 
 ## Estructura
 

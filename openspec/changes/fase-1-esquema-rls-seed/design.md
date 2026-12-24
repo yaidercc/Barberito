@@ -60,11 +60,18 @@ El rango `[)` incluye el inicio y no el fin, así que dos citas seguidas no se c
 
 Al borrar se usa `no action` en vez de `restrict`: igual impide borrar un cliente con citas, pero espera al final de la operación. Eso permite borrar la cuenta completa sin depender del orden en que se borran las tablas.
 
-### 4. Perfil automático
+### 4. Una sola cuenta, sin registro
 
-El trigger `on_auth_user_created` corre después de insertar en `auth.users` y crea la fila en `barbers` con `name` y `shop_name`, tomados de los datos del registro. Usa `security definer` (corre con permisos de su dueño) y `search_path` vacío.
+Yaider decidió que por ahora no hay registro. En `config.toml`, `[auth] enable_signup = false` lo cierra en el servidor: no basta con quitar la pantalla, porque la API seguiría aceptando registros. El inicio de sesión sigue igual.
 
-Si faltan datos, el registro falla completo. Alternativa: poner un nombre genérico, como "Mi barbería". Se descarta porque ese nombre saldría en la confirmación que recibe el cliente. Supabase responde con un error genérico, así que el formulario de la fase 3 debe validar antes de enviar. Tampoco se podrán crear usuarios desde Studio sin esos datos.
+Se conserva el trigger `on_auth_user_created`, que corre después de insertar en `auth.users` y crea la fila en `barbers` con `name` y `shop_name`. Así ninguna cuenta queda sin perfil. Usa `security definer` (corre con permisos de su dueño) y `search_path` vacío. Si faltan datos, la cuenta no se crea.
+
+- **En local**, la cuenta la crea el seed.
+- **En producción** se crea una vez, en la fase 9, con la API de administración o SQL. El formulario de Studio no sirve porque no pide el nombre ni la barbería. Allá también hay que cerrar el registro.
+
+**Tampoco hay pantalla de login por ahora.** En desarrollo, la app entrará sola con la cuenta demo (se hace en la fase 3), y las reglas de privacidad siguen activas desde el principio. Esa entrada automática no puede ir a producción: la contraseña quedaría a la vista en el navegador y cualquiera con el enlace vería los datos de los clientes. Por eso el login se hace en la fase 9, antes de publicar.
+
+Las tablas siguen separadas por barbero. Eso no agrega trabajo y permite abrir el registro después sin migrar datos.
 
 ### 5. Teléfono normalizado por la base
 
@@ -137,12 +144,13 @@ Para que Yaider las apruebe o las cambie:
 5. **"Hoy" en hora de Bogotá**, en vez de `current_date` (decisión 8).
 6. **El seed suma una cita cancelada y un bloqueo**, porque la fase 4 los necesita para probar el calendario.
 7. **Duración de 30 minutos por defecto** en los servicios, pedida por Yaider. El documento la dejaba obligatoria y sin valor inicial.
+8. **Sin registro, y login para la fase 9**, por decisión de Yaider (decisión 4). El documento incluía ambas pantallas en la fase 3.
 
 ## Risks / Trade-offs
 
 - [El seed escribe en tablas internas de Auth, que pueden cambiar con la CLI] → La verificación incluye iniciar sesión de verdad con la cuenta demo.
 - [La contraseña demo es pública] → El seed no se sube a producción: `supabase db push` no lo incluye si no se pide.
-- [Un error en el trigger de registro impide crear cuentas] → Tiene tests, y se prueba también con un registro real por la API.
+- [Un error en el trigger impide crear la cuenta] → Tiene tests, y se prueba también creando una cuenta por la API de administración.
 - [Olvidar los permisos en una función futura] → El test que recorre el catálogo lo detecta.
 
 ## Migration Plan
