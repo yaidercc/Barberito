@@ -92,6 +92,12 @@ export function formatShortDate(day: DateKey): string {
   return formatDay(day, 'EEE d MMM');
 }
 
+/** "16 – 22 nov", o "30 nov – 6 dic" si cambia el mes. */
+export function formatDayRange(from: DateKey, to: DateKey): string {
+  const sameMonth = from.slice(0, 7) === to.slice(0, 7);
+  return `${formatDay(from, sameMonth ? 'd' : 'd MMM')} – ${formatDay(to, 'd MMM')}`;
+}
+
 /** "Noviembre 2026" */
 export function formatMonth(day: DateKey): string {
   return capitalize(formatDay(day, 'MMMM yyyy'));
