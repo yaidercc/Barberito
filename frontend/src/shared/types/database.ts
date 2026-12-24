@@ -155,9 +155,107 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "normalize_phone":
+            "_compute_slots":
+{ Args: { "p_barber_id": string,"p_date": string,"p_duration": number,"p_exclude_appointment"?: string,"p_not_before": string }; Returns: {
+              "ends_at": string,"starts_at": string
+            }[]
+                           },
+"_raise_app_error":
+{ Args: { "p_code": string,"p_detail"?: string }; Returns: undefined
+                           },
+"_slot_rejection":
+{ Args: { "p_allow_outside_hours"?: boolean,"p_barber_id": string,"p_ends_at": string,"p_exclude_appointment"?: string,"p_not_before": string,"p_starts_at": string }; Returns: string
+                           },
+"_working_ranges":
+{ Args: { "p_barber_id": string,"p_date": string }; Returns: unknown[]
+                           },
+"available_slots":
+{ Args: { "p_date": string,"p_exclude_appointment"?: string,"p_service_id": string }; Returns: {
+              "ends_at": string,"starts_at": string
+            }[]
+                           },
+"create_appointment":
+{ Args: { "p_allow_outside_hours"?: boolean,"p_client_id"?: string,"p_client_name"?: string,"p_client_phone"?: string,"p_notes"?: string,"p_service_id": string,"p_source"?: Database["public"]['Enums']["appointment_source"],"p_starts_at": string }; Returns: {
+              "barber_id": string,
+"client_id": string,
+"created_at": string,
+"ends_at": string,
+"id": string,
+"notes": string | null,
+"price": number,
+"service_id": string,
+"source": Database["public"]['Enums']["appointment_source"],
+"starts_at": string,
+"status": Database["public"]['Enums']["appointment_status"]
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appointments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"normalize_phone":
 { Args: { "p_phone": string }; Returns: string
-                           }
+                           },
+"replace_working_hours":
+{ Args: { "p_blocks": Json }; Returns: {
+              "barber_id": string,
+"end_time": string,
+"id": string,
+"start_time": string,
+"weekday": number
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "working_hours"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"reschedule_appointment":
+{ Args: { "p_allow_outside_hours"?: boolean,"p_id": string,"p_notes"?: string,"p_service_id"?: string,"p_starts_at": string }; Returns: {
+              "barber_id": string,
+"client_id": string,
+"created_at": string,
+"ends_at": string,
+"id": string,
+"notes": string | null,
+"price": number,
+"service_id": string,
+"source": Database["public"]['Enums']["appointment_source"],
+"starts_at": string,
+"status": Database["public"]['Enums']["appointment_status"]
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appointments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"search_clients":
+{ Args: { "p_query": string }; Returns: {
+              "appointments_count": number,"id": string,"last_visit_at": string,"name": string,"phone": string
+            }[]
+                           },
+"set_appointment_status":
+{ Args: { "p_id": string,"p_status": Database["public"]['Enums']["appointment_status"] }; Returns: {
+              "barber_id": string,
+"client_id": string,
+"created_at": string,
+"ends_at": string,
+"id": string,
+"notes": string | null,
+"price": number,
+"service_id": string,
+"source": Database["public"]['Enums']["appointment_source"],
+"starts_at": string,
+"status": Database["public"]['Enums']["appointment_status"]
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appointments"
+        isOneToOne: true
+        isSetofReturn: false
+      } }
           }
           Enums: {
             "appointment_source": "PANEL"|"VOICE"|"LINK"|"WHATSAPP","appointment_status": "BOOKED"|"DONE"|"NO_SHOW"|"CANCELLED","service_color": "red"|"blue"|"gold"|"green"|"purple"

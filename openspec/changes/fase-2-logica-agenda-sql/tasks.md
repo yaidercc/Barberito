@@ -15,7 +15,7 @@
 
 ## 4. Tipos
 
-- [ ] 4.1 Regenerar los tipos con `npm run db:types`. Verificar que incluyen las seis funciones públicas y que `npm run build` pasa. Commit: `chore(frontend): regenerate database types`
+- [x] 4.1 Regenerar los tipos con `npm run db:types`. Verificar que incluyen las seis funciones públicas y que `npm run build` pasa. Commit: `chore(frontend): regenerate database types`
 
 ## 5. Cierre de la fase
 
