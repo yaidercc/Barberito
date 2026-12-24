@@ -3,7 +3,7 @@ import { ToastContext, type ToastOptions } from '@/shared/hooks/useToast';
 
 const DURATION_MS = 8_000;
 
-/** Avisos breves encima de la barra, uno a la vez. */
+/** Avisos breves encima de la barra, uno a la vez. A la derecha dejan libre el micrófono. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastOptions | null>(null);
 
@@ -20,7 +20,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {/* La región existe siempre: así los lectores de pantalla anuncian el texto al aparecer. */}
       <div
         role="status"
-        className="pointer-events-none fixed inset-x-0 bottom-20 z-20 mx-auto max-w-3xl px-4"
+        className="pointer-events-none fixed inset-x-0 bottom-20 z-20 mx-auto max-w-3xl pr-24 pl-4"
       >
         {toast && (
           <div className="pointer-events-auto flex min-h-14 items-center justify-between gap-3 rounded-xl bg-cream py-1 pr-1 pl-4 text-ink shadow-lg">

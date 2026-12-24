@@ -41,6 +41,7 @@ const url = (router: ReturnType<typeof renderApp>) =>
 
 beforeEach(() => {
   vi.mocked(fetchBarber).mockReset().mockResolvedValue(barber);
+  vi.mocked(CalendarPage).mockReset();
   vi.mocked(fetchAgenda).mockResolvedValue({ workingHours: [], appointments: [], timeOff: [] });
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.mocked(authApi.onSessionChange).mockImplementation((listener) => {
@@ -214,3 +215,12 @@ describe('franja de poste', () => {
     expect(screen.getByTestId('barber-stripe')).toHaveAttribute('aria-hidden', 'true');
   });
 });
+
+it.each(['hoy', 'calendario', 'ganancias', 'ajustes'])(
+  'el micrófono está en la pantalla %s y abre el panel de voz',
+  async (screenName) => {
+    renderApp(`/app/${screenName}`);
+    fireEvent.click(await screen.findByRole('button', { name: 'Agendar por voz' }));
+    expect(await screen.findByRole('dialog', { name: 'Agendar por voz' })).toBeInTheDocument();
+  },
+);

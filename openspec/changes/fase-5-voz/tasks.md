@@ -17,7 +17,7 @@
 - [x] 3.1 Crear `VoiceButton` y `VoiceSheet` con escuchar, escribir, interpretar y errores. Verificar con tests los escenarios de "Escuchar", "Escribir en vez de hablar" y "Cuando la voz falla". Commit: `feat(voice): add voice sheet`
 - [x] 3.2 Crear `DraftCard` con cliente, servicio, fecha, hora, estado y alternativas. Verificar con tests los escenarios de "Tarjeta de confirmación" y "Reconocer al cliente". Commit: `feat(voice): add draft card`
 - [x] 3.3 Conectar confirmar, "Agendar igual", editar, agendar a mano y el aviso con "Deshacer". Verificar con tests el doble toque, la hora que se ocupa al confirmar y deshacer. Commit: `feat(voice): confirm and undo voice bookings`
-- [ ] 3.4 Poner el botón en `AppLayout` y ajustar el espacio del final y el aviso. Verificar los escenarios de "Micrófono siempre a la mano". Commit: `feat(voice): show mic button in every screen`
+- [x] 3.4 Poner el botón en `AppLayout` y ajustar el espacio del final y el aviso. Verificar los escenarios de "Micrófono siempre a la mano". Commit: `feat(voice): show mic button in every screen`
 
 ## 4. Cierre de la fase
 
