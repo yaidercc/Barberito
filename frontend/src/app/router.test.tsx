@@ -2,12 +2,23 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as authApi from '@/features/auth/api';
+import { fetchBarber } from '@/features/barber/api';
 import { CalendarPage } from '@/features/calendar/CalendarPage';
+import { AppError } from '@/shared/lib/errors';
 import { AppProviders } from './providers';
 import { routes } from './router';
 
 vi.mock('@/features/auth/api');
+vi.mock('@/features/barber/api');
 vi.mock('@/features/calendar/CalendarPage', { spy: true });
+
+const barber = {
+  id: 'a',
+  name: 'Juan Pérez',
+  shop_name: 'Barbería Cabrera',
+  timezone: 'America/Bogota',
+  slot_interval_min: 15,
+};
 
 let emit: (userId: string | null) => void;
 
@@ -26,6 +37,7 @@ const url = (router: ReturnType<typeof renderApp>) =>
   router.state.location.pathname + router.state.location.search;
 
 beforeEach(() => {
+  vi.mocked(fetchBarber).mockReset().mockResolvedValue(barber);
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.mocked(authApi.onSessionChange).mockImplementation((listener) => {
     emit = listener;
@@ -109,6 +121,70 @@ describe('fallos', () => {
     renderApp('/app/calendario');
     expect(await screen.findByRole('heading', { name: 'Algo salió mal' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Recargar' })).toBeInTheDocument();
+  });
+});
+
+describe('perfil', () => {
+  const offline = new AppError('NETWORK', 'Sin conexión. Revisa tu internet e intenta de nuevo');
+
+  it('Hoy muestra la fecha del barbero, no la del celular', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-25T01:00:00Z') });
+    try {
+      renderApp('/app/hoy');
+      expect(await screen.findByText('Jueves, 24 de diciembre')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('muestra que está cargando', async () => {
+    vi.mocked(fetchBarber).mockReturnValue(new Promise(() => {}));
+    renderApp('/app/hoy');
+    await screen.findByRole('navigation');
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
+  it('si falla la carga dice por qué, deja reintentar y la barra sigue funcionando', async () => {
+    vi.mocked(fetchBarber).mockRejectedValueOnce(offline);
+    renderApp('/app/hoy');
+    expect(await screen.findByRole('alert')).toHaveTextContent(offline.message);
+    expect(screen.getByRole('navigation')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    expect(await screen.findByRole('heading', { name: 'Hoy' })).toBeInTheDocument();
+  });
+
+  it('Ajustes muestra el nombre y la barbería', async () => {
+    renderApp('/app/ajustes');
+    expect(await screen.findByText('Juan Pérez')).toBeInTheDocument();
+    expect(screen.getByText('Barbería Cabrera')).toBeInTheDocument();
+  });
+
+  it('cerrar sesión lleva al inicio de sesión, y al volver a entrar se llega a Hoy', async () => {
+    vi.mocked(authApi.signOut).mockImplementation(async () => emit(null));
+    const router = renderApp('/app/ajustes');
+    fireEvent.click(await screen.findByRole('button', { name: 'Cerrar sesión' }));
+    expect(await screen.findByRole('button', { name: 'Entrar' })).toBeInTheDocument();
+    expect(screen.queryByText('Juan Pérez')).not.toBeInTheDocument();
+    act(() => emit('a'));
+    expect(await screen.findByRole('heading', { name: 'Hoy' })).toBeInTheDocument();
+    expect(url(router)).toBe('/app/hoy');
+  });
+
+  it('se puede cerrar sesión aunque el perfil no cargue', async () => {
+    vi.mocked(fetchBarber).mockRejectedValue(offline);
+    renderApp('/app/ajustes');
+    await screen.findByRole('alert');
+    expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeEnabled();
+  });
+
+  it('otra cuenta no ve los datos de la anterior', async () => {
+    renderApp('/app/ajustes');
+    await screen.findByText('Juan Pérez');
+    vi.mocked(fetchBarber).mockResolvedValue({ ...barber, id: 'b', name: 'Luis Díaz' });
+    act(() => emit(null));
+    act(() => emit('b'));
+    expect(await screen.findByText('Luis Díaz')).toBeInTheDocument();
+    expect(screen.queryByText('Juan Pérez')).not.toBeInTheDocument();
   });
 });
 
