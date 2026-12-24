@@ -13,9 +13,9 @@
 ## 3. Citas
 
 - [x] 3.1 Crear `useServices`, `useClientSearch` y `ClientPicker`. Verificar con tests los escenarios de "Escoger el cliente en el formulario". Commit: `feat(clients): add client picker`
-- [ ] 3.2 Crear `SlotPicker` y `AppointmentFormSheet` para agendar, y abrirlo desde los huecos. Verificar con tests los escenarios de "Formulario para agendar". Commit: `feat(agenda): add booking form`
+- [x] 3.2 Crear `SlotPicker` y `AppointmentFormSheet` para agendar, y abrirlo desde los huecos. Verificar con tests los escenarios de "Formulario para agendar". Commit: `feat(agenda): add booking form`
 - [ ] 3.3 Crear `AppointmentSheet` con sus acciones, el botón ✓ y "Deshacer". Verificar con tests los escenarios de "Detalle y acciones de una cita" y "Deshacer un cambio de estado". Commit: `feat(agenda): add appointment actions with undo`
-- [ ] 3.4 Agregar "Mover" al formulario. Verificar con tests que envía el servicio solo si cambió y que ofrece la hora actual de la cita. Commit: `feat(agenda): reschedule appointments`
+- [x] 3.4 Agregar "Mover" al formulario. Verificar con tests que envía el servicio solo si cambió y que ofrece la hora actual de la cita. Commit: `feat(agenda): reschedule appointments`
 
 ## 4. Calendario
 
