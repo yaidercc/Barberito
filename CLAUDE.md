@@ -1,8 +1,8 @@
 # Barber App — instrucciones para Claude Code
 
 App web (PWA) para que un barbero deje de agendar citas a mano en las notas del celular. La barbería se llama **Barbería Cabrera**.
-- **Solo la usa el barbero**: agenda con huecos libres y ocupados, calendario, **agendar por voz**, **confirmación de la cita para mandar por WhatsApp**, ganancias y ajustes.
-- **Sin registro ni login por ahora**: existe una sola cuenta, la del barbero, creada de antemano. En desarrollo la app abre directo con la cuenta demo. La pantalla de login se hace en la fase 9, **antes de publicar**, porque la app guarda nombres y teléfonos de clientes.
+- **Solo la usa el barbero** (con login): agenda con huecos libres y ocupados, calendario, **agendar por voz**, **confirmación de la cita para mandar por WhatsApp**, ganancias y ajustes.
+- **No hay registro**: existe una sola cuenta, la del barbero, creada de antemano en la base de datos con la clave encriptada. La app solo tiene inicio de sesión.
 - En el MVP **no hay página pública** para que el cliente reserve solo.
 
 **Stack del MVP:** Supabase (Postgres + Auth + RLS + funciones SQL + una Edge Function) y React + Vite + TypeScript + Tailwind. **No hay backend propio** (decisión consciente, para validar rápido con el barbero).
@@ -32,13 +32,13 @@ El detalle de cada fase está en `docs/07-plan-de-implementacion.md`. Lee solo l
 | [x] | `fase-0-setup-monorepo` | `02`, `06` (tokens) |
 | [ ] | `fase-1-esquema-rls-seed` | `03`, `04` §1–2 |
 | [ ] | `fase-2-logica-agenda-sql` | `05` §A, `04` §2 y §5 |
-| [ ] | `fase-3-front-base` | `02` (frontend), `04` §2–3, `06` (tokens, rutas, principios); **sin login ni registro** |
+| [ ] | `fase-3-front-base` | `02` (frontend), `04` §2–3, `06` (tokens, rutas, principios, Login; **sin registro**) |
 | [ ] | `fase-4-agenda` | `05` §B, `04` §4–5 y §7, `06` (Hoy, Calendario, NewAppointmentSheet) |
 | [ ] | `fase-5-voz` | `08`, `04` §8 |
 | [ ] | `fase-6-ajustes` | `04` §4–5, `06` (Ajustes) |
 | [ ] | `fase-7-confirmacion-whatsapp` | `09`, `04` §6 |
 | [ ] | `fase-8-ganancias` | `04` §7, `06` (Ganancias) |
-| [ ] | `fase-9-pwa-despliegue` | `02` (despliegue), `06` (PWA, Login) |
+| [ ] | `fase-9-pwa-despliegue` | `02` (despliegue), `06` (PWA) |
 
 ## Cómo trabajar
 

@@ -17,7 +17,7 @@ La base de datos está vacía. Antes de calcular horas libres o construir pantal
 
 - Calcular horas libres, crear, mover o cambiar el estado de citas, buscar clientes y guardar el horario (fase 2). Hasta entonces, la app puede leer citas y horario, pero no escribirlos.
 - Traducir los errores a mensajes para el usuario: los de citas en la fase 2 y los del front en la 3.
-- Pantallas (fases 3 a 8). No habrá registro, y la pantalla de login se deja para la fase 9.
+- Pantallas (fases 3 a 8). La fase 3 tendrá inicio de sesión, sin pantalla de registro.
 - Crear la cuenta real del barbero en producción (fase 9).
 - Aplicar las migraciones en producción (fase 9).
 

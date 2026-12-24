@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Barber App: PWA que usa solo el barbero de Barbería Cabrera (sin registro; el login se deja para la fase 9). Celular primero.
+  Barber App: PWA que usa solo el barbero de Barbería Cabrera (con login, sin registro). Celular primero.
   P0: agendar por voz y agenda con huecos libres y ocupados. P1: confirmación por WhatsApp y ganancias.
   Stack: Supabase (Postgres, Auth, RLS, RPC y una Edge Function en Deno) + React, Vite, TypeScript strict y Tailwind v4.
   Sin backend propio en el MVP. La lógica SQL debe quedar comentada y fácil de portar a NestJS o Spring Boot.

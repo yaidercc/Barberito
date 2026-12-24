@@ -1,7 +1,8 @@
 -- Datos demo. Solo para la base local: se cargan con `npm run db:reset`.
--- Login: demo@barber.app / demo12345
+-- Los datos para entrar están en el README.
 
--- Cuenta. El trigger on_auth_user_created crea el perfil.
+-- Cuenta del barbero. El trigger on_auth_user_created crea el perfil.
+-- La clave va encriptada con bcrypt: no se puede leer, solo comprobar.
 insert into auth.users (
   instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
   raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
@@ -9,7 +10,7 @@ insert into auth.users (
 ) values (
   '00000000-0000-0000-0000-000000000000', 'de300000-0000-4000-8000-000000000001',
   'authenticated', 'authenticated', 'demo@barber.app',
-  extensions.crypt('demo12345', extensions.gen_salt('bf')), now(),
+  '$2a$10$HkeTnRLO7Nb.ex.OivbPkuRlxrSp.wCBGHQ4KzJTIkoUpUG0/WHkO', now(),
   '{"provider":"email","providers":["email"]}',
   '{"name":"Barbero Demo","shop_name":"Barbería Cabrera"}', now(), now(),
   '', '', '', ''

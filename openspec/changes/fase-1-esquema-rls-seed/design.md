@@ -66,10 +66,8 @@ Yaider decidió que por ahora no hay registro. En `config.toml`, `[auth] enable_
 
 Se conserva el trigger `on_auth_user_created`, que corre después de insertar en `auth.users` y crea la fila en `barbers` con `name` y `shop_name`. Así ninguna cuenta queda sin perfil. Usa `security definer` (corre con permisos de su dueño) y `search_path` vacío. Si faltan datos, la cuenta no se crea.
 
-- **En local**, la cuenta la crea el seed.
-- **En producción** se crea una vez, en la fase 9, con la API de administración o SQL. El formulario de Studio no sirve porque no pide el nombre ni la barbería. Allá también hay que cerrar el registro.
-
-**Tampoco hay pantalla de login por ahora.** En desarrollo, la app entrará sola con la cuenta demo (se hace en la fase 3), y las reglas de privacidad siguen activas desde el principio. Esa entrada automática no puede ir a producción: la contraseña quedaría a la vista en el navegador y cualquiera con el enlace vería los datos de los clientes. Por eso el login se hace en la fase 9, antes de publicar.
+- **En local**, la cuenta la crea el seed. La clave se escribe ya encriptada con bcrypt, igual que la guarda Supabase.
+- **En producción** se crea una vez, con una clave propia que nunca va al repo, en la fase 9, con la API de administración o SQL. El formulario de Studio no sirve porque no pide el nombre ni la barbería. Allá también hay que cerrar el registro.
 
 Las tablas siguen separadas por barbero. Eso no agrega trabajo y permite abrir el registro después sin migrar datos.
 
@@ -144,7 +142,7 @@ Para que Yaider las apruebe o las cambie:
 5. **"Hoy" en hora de Bogotá**, en vez de `current_date` (decisión 8).
 6. **El seed suma una cita cancelada y un bloqueo**, porque la fase 4 los necesita para probar el calendario.
 7. **Duración de 30 minutos por defecto** en los servicios, pedida por Yaider. El documento la dejaba obligatoria y sin valor inicial.
-8. **Sin registro, y login para la fase 9**, por decisión de Yaider (decisión 4). El documento incluía ambas pantallas en la fase 3.
+8. **Sin registro**, por decisión de Yaider (decisión 4). El documento incluía registro y pantalla de registro.
 
 ## Risks / Trade-offs
 
