@@ -13,7 +13,7 @@
 
 ## 3. Identidad visual
 
-- [ ] 3.1 Agregar Tailwind v4 con todos los tokens del diseño, y las fuentes y `lang="es"` en `index.html`. Verificar que el build incluye los colores usados. Commit: `feat(frontend): add design tokens`
+- [x] 3.1 Agregar Tailwind v4 con todos los tokens del diseño, y las fuentes y `lang="es"` en `index.html`. Verificar que el build incluye los colores usados. Commit: `feat(frontend): add design tokens`
 - [ ] 3.2 Crear `BarberStripe` y la página provisional con el título "Barber App". Verificar con un test que el título aparece y que la franja está oculta para lectores de pantalla. Commit: `feat(frontend): add placeholder home page`
 
 ## 4. Conexión con Supabase

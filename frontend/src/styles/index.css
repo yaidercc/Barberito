@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+/* Tokens de la marca. Tailwind los convierte en clases: bg-card, text-gold, font-display... */
+@theme {
+  /* Fondos y líneas */
+  --color-ink: #121110;
+  --color-bg: #1a1918;
+  --color-card: #24221f;
+  --color-card-2: #2e2b27;
+  --color-line: #3a3631;
+
+  /* Texto */
+  --color-cream: #f3ebdd;
+  --color-muted: #b5ab9c;
+  --color-faint: #8f877b;
+
+  /* Marca y servicios */
+  --color-red: #d93a2b;
+  --color-red-ink: #b3261e;
+  --color-blue: #3d7cc9;
+  --color-gold: #d4a83a;
+  --color-green: #2e8b57;
+  --color-purple: #8e6cc9;
+
+  /* Estados */
+  --color-ok: #6fc48f;
+  --color-warn: #e0a030;
+  --color-bad: #f08a7e;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-logo: 'Rye', serif;
+}
+
+@layer base {
+  /* La app siempre es oscura, sin importar el tema del dispositivo. */
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-dvh bg-bg font-sans text-cream antialiased;
+  }
+}
+
+/* Franja de poste de barbero */
+@utility bg-barber-stripe {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-red) 0 12px,
+    var(--color-cream) 12px 24px,
+    var(--color-blue) 24px 36px,
+    var(--color-cream) 36px 48px
+  );
+}
