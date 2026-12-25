@@ -1,8 +1,9 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppError } from '@/shared/lib/errors';
-import { makeAppointment, TIMEZONE } from '@/test/agenda';
+import { barber, makeAppointment } from '@/test/agenda';
+import { installClipboard } from '@/test/clipboard';
 import { renderWithProviders } from '@/test/render';
 import { setAppointmentStatus } from '../api/appointments.api';
 import type { Appointment } from '../lib/agenda-types';
@@ -18,8 +19,8 @@ function Host({ appointment }: { appointment: Appointment }) {
   if (!open) return null;
   return (
     <AppointmentSheet
+      barber={barber}
       appointment={appointment}
-      timezone={TIMEZONE}
       onMove={onMove}
       onClose={() => setOpen(false)}
     />
@@ -34,6 +35,8 @@ beforeEach(() => {
   onMove.mockReset();
   vi.mocked(setAppointmentStatus).mockReset().mockResolvedValue();
 });
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe('AppointmentSheet', () => {
   it('muestra los datos de la cita', () => {
@@ -81,9 +84,26 @@ describe('AppointmentSheet', () => {
   it('una cita hecha solo puede volver a agendada', async () => {
     open({ status: 'DONE' });
     expect(screen.queryByRole('button', { name: 'Mover' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Copiar confirmación' })).not.toBeInTheDocument();
     click('Volver a agendada');
     expect(await screen.findByText('La cita volvió a la agenda')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Deshacer' })).not.toBeInTheDocument();
+  });
+
+  it('copia la confirmación con el precio de la cita, sin teléfono ni notas', async () => {
+    const writeText = installClipboard();
+    open({ price: 20000, notes: 'Degradado bajo' });
+    click('Copiar confirmación');
+    expect(await screen.findByText('Copiado')).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(`¡Hola Juan! 💈
+Tu cita en *Barbería Cabrera* quedó agendada:
+
+📅 *Lunes 16 de noviembre*
+🕓 *4:00 p. m.*
+✂️ Corte · $20.000
+
+Llega 5 minutos antes.`);
   });
 
   it('abre el formulario para mover', () => {

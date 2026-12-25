@@ -1,3 +1,5 @@
+import type { Barber } from '@/features/barber/api/barber.api';
+import { CopyConfirmationButton } from '@/features/confirmation/components/CopyConfirmationButton';
 import { formatLongDate, formatTimeRange, toDateKey } from '@/shared/lib/dates';
 import { formatMoney } from '@/shared/lib/money';
 import { Button } from '@/shared/ui/Button';
@@ -6,19 +8,15 @@ import { useAppointmentStatus } from '../hooks/useAppointmentStatus';
 import type { Appointment, AppointmentStatus } from '../lib/agenda-types';
 
 interface AppointmentSheetProps {
+  barber: Barber;
   appointment: Appointment;
-  timezone: string;
   onMove: () => void;
   onClose: () => void;
 }
 
 /** Detalle de una cita y lo que se puede hacer con ella. */
-export function AppointmentSheet({
-  appointment,
-  timezone,
-  onMove,
-  onClose,
-}: AppointmentSheetProps) {
+export function AppointmentSheet({ barber, appointment, onMove, onClose }: AppointmentSheetProps) {
+  const { timezone } = barber;
   const { changeStatus } = useAppointmentStatus();
   const { client, service, price, notes, status } = appointment;
   const range = { start: new Date(appointment.starts_at), end: new Date(appointment.ends_at) };
@@ -46,6 +44,20 @@ export function AppointmentSheet({
           <Button className="col-span-2" onClick={() => changeTo('DONE')}>
             Hecho
           </Button>
+          <div className="col-span-2">
+            <CopyConfirmationButton
+              variant="secondary"
+              data={{
+                shopName: barber.shop_name,
+                note: barber.confirmation_note,
+                clientName: client.name,
+                serviceName: service.name,
+                price,
+                startsAt: range.start,
+                timezone,
+              }}
+            />
+          </div>
           <Button variant="secondary" className="col-span-2" onClick={onMove}>
             Mover
           </Button>

@@ -31,8 +31,8 @@ export function AgendaSheets({ barber, sheet, onChange }: AgendaSheetsProps) {
     case 'appointment':
       return (
         <AppointmentSheet
+          barber={barber}
           appointment={sheet.appointment}
-          timezone={barber.timezone}
           onMove={() => onChange({ type: 'move', appointment: sheet.appointment })}
           onClose={close}
         />
