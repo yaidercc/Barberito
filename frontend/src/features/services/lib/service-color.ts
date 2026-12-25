@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
-import type { Appointment } from './agenda-types';
+import type { Enums } from '@/shared/types/database';
 
-type ServiceColor = Appointment['service']['color'];
+export type ServiceColor = Enums<'service_color'>;
 
 /** Color del servicio, para franjas y puntos. */
 export function serviceColor(color: ServiceColor): CSSProperties {

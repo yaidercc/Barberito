@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 import type { AgendaDay, AgendaItem, FreeItem } from '@/features/agenda/lib/agenda-types';
-import { serviceColor, serviceTint } from '@/features/agenda/lib/service-color';
+import { serviceColor, serviceTint } from '@/features/services/lib/service-color';
 import type { OpenSheet } from '@/features/agenda/lib/sheet-types';
 import {
   formatLongDate,

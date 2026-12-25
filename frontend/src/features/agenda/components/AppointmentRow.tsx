@@ -3,7 +3,7 @@ import { formatClock, formatTimeRange } from '@/shared/lib/dates';
 import { formatMoney } from '@/shared/lib/money';
 import { IconButton } from '@/shared/ui/IconButton';
 import type { AppointmentItem } from '../lib/agenda-types';
-import { serviceColor } from '../lib/service-color';
+import { serviceColor } from '@/features/services/lib/service-color';
 
 interface AppointmentRowProps {
   item: AppointmentItem;
