@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setAppointmentStatus } from '@/features/agenda/api/appointments.api';
@@ -55,6 +55,9 @@ function open(search = '') {
 const click = async (name: string) => fireEvent.click(await screen.findByRole('button', { name }));
 const total = async () => (await screen.findByText('Total ganado')).nextElementSibling?.textContent;
 const stat = (label: string) => screen.getByText(label).nextElementSibling?.textContent;
+const bars = async () => within(await screen.findByRole('list')).getAllByRole('listitem');
+/** Lo que oye un lector de pantalla. */
+const barNames = async () => (await bars()).map((bar) => bar.firstElementChild?.textContent);
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -160,6 +163,61 @@ describe('comparación', () => {
     expect(await total()).toBe('$100.000');
     expect(comparison()).not.toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+});
+
+describe('barras', () => {
+  it('la semana tiene una por día, con su valor completo, y sin domingo si no se ganó', async () => {
+    open();
+    expect(await barNames()).toEqual([
+      'Lunes, 16 de noviembre: $52.500',
+      'Martes, 17 de noviembre: $47.500',
+      'Miércoles, 18 de noviembre: $0',
+      'Jueves, 19 de noviembre: $0',
+      'Viernes, 20 de noviembre: $0',
+      'Sábado, 21 de noviembre: $0',
+    ]);
+    const [monday, tuesday, wednesday] = await bars();
+    expect(monday).toHaveTextContent('52,5klun');
+    expect(within(monday!).getByTestId('bar')).toHaveClass('bg-gold');
+    expect(tuesday).toHaveAttribute('aria-current', 'date');
+    expect(within(tuesday!).getByTestId('bar')).toHaveClass('bg-red');
+    expect(within(wednesday!).queryByTestId('bar')).not.toBeInTheDocument();
+  });
+
+  it('el domingo sale si se ganó algo', async () => {
+    rows.push(done('2026-11-15', '10:00', 25000));
+    open('?vista=semana&fecha=2026-11-10');
+    expect((await barNames()).at(-1)).toBe('Domingo, 15 de noviembre: $25.000');
+  });
+
+  it('el alto es proporcional a lo ganado', async () => {
+    rows = [done(MONDAY, '10:00', 100000), done(TUESDAY, '10:00', 25000)];
+    open();
+    const heights = (await screen.findAllByTestId('bar')).map((bar) => bar.style.height);
+    expect(heights).toEqual([
+      expect.stringContaining('calc(1 * '),
+      expect.stringContaining('calc(0.25 * '),
+    ]);
+  });
+
+  it('el mes tiene una por semana', async () => {
+    open('?vista=mes');
+    expect(await barNames()).toEqual([
+      'Domingo, 1 de noviembre: $0',
+      '2 – 8 nov: $0',
+      '9 – 15 nov: $500.000',
+      '16 – 22 nov: $100.000',
+      '23 – 29 nov: $0',
+      'Lunes, 30 de noviembre: $0',
+    ]);
+  });
+
+  it('el día no lleva barras ni día más fuerte', async () => {
+    open('?vista=dia');
+    await total();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.queryByText('Día más fuerte')).not.toBeInTheDocument();
   });
 });
 

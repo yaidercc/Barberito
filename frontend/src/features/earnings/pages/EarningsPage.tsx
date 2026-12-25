@@ -6,6 +6,7 @@ import { toDateKey } from '@/shared/lib/dates';
 import { getPeriod } from '@/shared/lib/period';
 import { PeriodHeader } from '@/shared/ui/PeriodHeader';
 import { QueryGate } from '@/shared/ui/QueryGate';
+import { EarningsBars } from '../components/EarningsBars';
 import { EarningsStats } from '../components/EarningsStats';
 import { EarningsTotal } from '../components/EarningsTotal';
 import { useEarnings } from '../hooks/useEarnings';
@@ -42,10 +43,12 @@ function Earnings({ barber: { timezone } }: { barber: Barber }) {
               view={view}
               ongoing={isOngoing(period, now, timezone)}
             />
-            {data.services === 0 && (
+            {data.services === 0 ? (
               <p className="rounded-2xl bg-card p-5 text-muted">
                 No hay citas hechas en este periodo. Aquí suman las que marcas como “Hecho”.
               </p>
+            ) : (
+              view !== 'dia' && <EarningsBars days={data.days} view={view} today={today} />
             )}
             <EarningsStats summary={data} view={view} />
           </>
