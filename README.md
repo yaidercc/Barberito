@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="design/banner.svg" alt="Barber App: la agenda del barbero, sin soltar la máquina" width="100%">
+<img src="design/banner.svg" alt="El barberito: la agenda del barbero, sin soltar la máquina" width="100%">
 
 <br>
 
@@ -23,7 +23,7 @@
 
 Un barbero de barrio recibe las reservas por WhatsApp y las anota en las notas del celular. Cada mensaje lo obliga a parar, y un corte de 20 minutos termina durando 40.
 
-Con Barber App toca el micrófono y dice:
+Con El barberito toca el micrófono y dice:
 
 > *"Agéndame a Carlos mañana a las 4 para corte y barba"*
 
@@ -241,7 +241,7 @@ Trae nombres y teléfonos de clientes: guárdala en un lugar privado, nunca en e
 ## Estructura
 
 ```
-barber-app/
+Barberito/
 ├── frontend/     App React
 ├── supabase/     Configuración, migraciones, funciones y tests
 ├── openspec/     Specs y cambios: la fuente de verdad

@@ -48,7 +48,7 @@ frontend/
 | `theme_color` y `background_color` | `#1A1918` |
 | `lang` | `es-CO` |
 
-- **Nombre:** cambia donde la app se nombra a sí misma: manifest, `<title>` y título del inicio de sesión. El texto de confirmación no tiene pie ni nombra la app (ese pie solo estaba en el mockup), así que no cambia. El repositorio y los documentos internos siguen como "Barber App".
+- **Nombre:** cambia donde la app se nombra a sí misma: manifest, `<title>` y título del inicio de sesión. El texto de confirmación no tiene pie ni nombra la app (ese pie solo estaba en el mockup), así que no cambia. También cambia en el `README.md` y su banner. Los documentos internos siguen como "Barber App".
 - **Ícono:** tijeras crema sobre fondo oscuro, con la franja de poste arriba. Reemplaza también al favicon, que hoy es un micrófono rojo. Los PNG se generan una vez desde el SVG y se guardan en el repo, sin agregar otra dependencia.
 - **Service worker** (el programa del navegador que permite abrir sin internet): guarda solo los archivos compilados (HTML, JS, CSS e íconos). No se define ninguna regla de caché para otras direcciones (`runtimeCaching`), así que las respuestas de Supabase (datos, sesión y función `voice-interpret`) siempre van directo a la red y nunca se guardan.
 - No funciona en `npm run dev`, para que en desarrollo no aparezcan versiones viejas. Se prueba con `npm run build` y `npm run preview`.
