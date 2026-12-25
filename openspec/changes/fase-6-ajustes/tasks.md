@@ -1,6 +1,6 @@
 ## 1. Base
 
-- [ ] 1.1 Ampliar `Barber` con `address` y `confirmation_note`, y crear `updateBarber` y `useUpdateBarber`. Verificar con un test que al guardar cambia el perfil en la caché y se vuelven a pedir las horas libres. Commit: `feat(barber): update profile`
+- [x] 1.1 Ampliar `Barber` con `address` y `confirmation_note`, y crear `updateBarber` y `useUpdateBarber`. Verificar con un test que al guardar cambia el perfil en la caché y se vuelven a pedir las horas libres. Commit: `feat(barber): update profile`
 - [ ] 1.2 Crear `SettingsCard`, `Switch` y `TextArea`. Verificar con tests su nombre accesible, su error asociado y el uso con teclado. Commit: `feat(ui): add switch, text area and settings card`
 
 ## 2. Servicios
