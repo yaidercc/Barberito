@@ -1,7 +1,7 @@
 -- Specs clientes y horario: búsqueda y guardar el horario semanal.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(32);
 
 -- Dos barberos. A trabaja los lunes de 10:00 a 12:30 y de 13:30 a 19:00.
 insert into auth.users (id, email, raw_user_meta_data) values
@@ -71,6 +71,8 @@ select results_eq($$select weekday::int, start_time from public.replace_working_
     select jsonb_agg(jsonb_build_object('weekday', d, 'start_time', '09:00', 'end_time', '18:00') order by d desc) from generate_series(1, 5) d))$$,
   $$select d, '09:00'::time from generate_series(1, 5) d$$, 'guarda lunes a viernes y lo devuelve en orden');
 select is(pg_temp.hours(), '1 09:00-18:00, 2 09:00-18:00, 3 09:00-18:00, 4 09:00-18:00, 5 09:00-18:00', 'reemplaza todo lo anterior');
+select results_eq($$select end_time from public.replace_working_hours('[{"weekday":1,"start_time":"14:00","end_time":"24:00"}]')$$,
+  $$values ('24:00'::time)$$, 'acepta cerrar a medianoche');
 select is_empty($$select * from public.replace_working_hours('[]')$$, 'sin bloques cierra toda la semana');
 select is((select count(*)::int from public.appointments), 5, 'las citas no cambian');
 
