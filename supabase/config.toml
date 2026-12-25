@@ -441,3 +441,15 @@ enabled = true
 # formatted with uppercase keywords, indent 2, max width 180, trailing commas,
 # and column/key alignment. Set to "null" to emit raw, unformatted SQL.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
+
+# Producción: solo lo que cambia frente a local. Se envía con `supabase config push`.
+# Está comentado hasta crear el proyecto, porque el CLI exige un identificador real en project_id.
+# No es secreto: es parte de la dirección del proyecto.
+# [remotes.production]
+# project_id = ""
+#
+# [remotes.production.auth]
+# # Nadie se registra solo: la cuenta del barbero la crea `npm run account:create`.
+# enable_signup = false
+# site_url = "https://elbarberito.netlify.app"
+# additional_redirect_urls = ["https://elbarberito.netlify.app"]
