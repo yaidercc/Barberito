@@ -6,10 +6,13 @@ import { BarberGate } from '@/features/barber/components/BarberGate';
 import { AppError } from '@/shared/lib/errors';
 import { barber } from '@/test/agenda';
 import { renderWithProviders } from '@/test/render';
+import { ConfirmationSection } from './ConfirmationSection';
 import { SlotIntervalSection } from './SlotIntervalSection';
 
 vi.mock('@/features/barber/api/barber.api');
 
+const type = (label: string, value: string) =>
+  fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
 
 /** Con BarberGate, para comprobar que lo guardado se ve sin recargar. */
@@ -42,5 +45,49 @@ describe('intervalo de agenda', () => {
     click('60 min');
     expect(await screen.findByText('Sin conexión')).toBeInTheDocument();
     expect(pressed()).toBe('15 min');
+  });
+});
+
+describe('confirmación para clientes', () => {
+  it('cambia la dirección y la nota', async () => {
+    await open(ConfirmationSection);
+    click(/Calle 10/);
+    type('Dirección (opcional)', ' Carrera 5 # 1-2 ');
+    type('Nota (opcional)', 'Trae la gorra.');
+    click('Guardar');
+    expect(await screen.findByText('Confirmación guardada')).toBeInTheDocument();
+    expect(updateBarber).toHaveBeenCalledWith('barber-1', {
+      address: 'Carrera 5 # 1-2',
+      confirmation_note: 'Trae la gorra.',
+    });
+    expect(screen.getByText('Carrera 5 # 1-2')).toBeInTheDocument();
+    expect(screen.getByText('Trae la gorra.')).toBeInTheDocument();
+  });
+
+  it('se pueden dejar vacías', async () => {
+    await open(ConfirmationSection);
+    click(/Calle 10/);
+    type('Dirección (opcional)', '');
+    type('Nota (opcional)', ' ');
+    click('Guardar');
+    expect(await screen.findByText('Sin dirección')).toBeInTheDocument();
+    expect(screen.getByText('Sin nota')).toBeInTheDocument();
+    expect(updateBarber).toHaveBeenCalledWith('barber-1', {
+      address: null,
+      confirmation_note: '',
+    });
+  });
+
+  it('no acepta más de 200 letras', async () => {
+    await open(ConfirmationSection);
+    click(/Calle 10/);
+    type('Nota (opcional)', 'a'.repeat(201));
+    click('Guardar');
+    await vi.waitFor(() =>
+      expect(screen.getByLabelText('Nota (opcional)')).toHaveAccessibleDescription(
+        'Escribe máximo 200 letras',
+      ),
+    );
+    expect(updateBarber).not.toHaveBeenCalled();
   });
 });
