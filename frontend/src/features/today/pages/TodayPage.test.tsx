@@ -70,15 +70,12 @@ describe('TodayPage', () => {
     expect(fetchAgenda).toHaveBeenCalledWith({ start: at('00:00'), end: at('24:00') });
   });
 
-  it('muestra citas, huecos y bloqueos en orden', async () => {
+  it('muestra en orden citas, bloqueos y solo los huecos que quedan', async () => {
     mockAgenda({ timeOff: [makeTimeOff('18:00', '19:00')] });
     open();
     const texts = await rows();
     expect(texts).toEqual([
-      expect.stringMatching(/^Libre · 10:00 a\. m\. – 12:30 p\. m\. · 2 h 30 min$/),
-      expect.stringMatching(/^Libre · 1:30 – 2:00 p\. m\. · 30 min$/),
       expect.stringMatching(/Carlos Gómez.*Corte · \$25\.000.*Hecho/),
-      expect.stringMatching(/^Libre · 2:30 – 3:48 p\. m\. · 1 h 18 min$/),
       expect.stringMatching(/^Libre · 3:48 – 4:00 p\. m\. · 12 min\+ Agendar$/),
       expect.stringMatching(/Juan Pérez.*Corte \+ barba · \$35\.000/),
       expect.stringMatching(/^Libre · 4:45 – 6:00 p\. m\. · 1 h 15 min\+ Agendar$/),
@@ -88,7 +85,7 @@ describe('TodayPage', () => {
 
   it('no cuenta los segundos: la duración cuadra con las horas que se ven', async () => {
     open(new Date(at('15:48').getTime() + 36_000));
-    expect(await rows()).toContain('Libre · 2:30 – 3:48 p. m. · 1 h 18 min');
+    expect(await rows()).toContain('Libre · 3:48 – 4:00 p. m. · 12 min+ Agendar');
     expect(screen.getByText('en 12 min')).toBeInTheDocument();
   });
 
@@ -148,6 +145,23 @@ describe('TodayPage', () => {
     mockAgenda({ appointments: [] });
     act(() => void window.dispatchEvent(new Event('visibilitychange')));
     expect(await screen.findByText('No tienes más citas hoy')).toBeInTheDocument();
+  });
+
+  it('un bloqueo que ya pasó se sigue viendo', async () => {
+    mockAgenda({ appointments: [], timeOff: [makeTimeOff('10:00', '11:00')] });
+    open();
+    expect(await rows()).toEqual([
+      expect.stringMatching(/^Bloqueado · 10:00 – 11:00 a\. m\./),
+      expect.stringMatching(/^Libre · 3:48 – 7:00 p\. m\. · 3 h 12 min/),
+    ]);
+  });
+
+  it('después de cerrar, un día sin citas no dice que no trabaja', async () => {
+    mockAgenda({ appointments: [] });
+    open(at('19:30'));
+    expect(await screen.findByText('No hay citas ni horas libres')).toBeInTheDocument();
+    expect(screen.queryByText('Hoy no trabajas')).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Libre/)).not.toBeInTheDocument();
   });
 
   it('un día cerrado lo dice y lleva al calendario', async () => {

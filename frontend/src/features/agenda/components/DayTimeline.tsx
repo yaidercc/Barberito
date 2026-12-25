@@ -1,3 +1,5 @@
+import { CalendarCheck } from 'lucide-react';
+import { EmptyState } from '@/shared/ui/EmptyState';
 import { useAppointmentStatus } from '../hooks/useAppointmentStatus';
 import type { AgendaDay, AgendaItem } from '../lib/agenda-types';
 import { findCurrentAppointment } from '../lib/build-agenda';
@@ -13,9 +15,10 @@ interface DayTimelineProps {
   onOpenSheet: OpenSheet;
 }
 
-/** Un día como lista: citas, huecos libres y bloqueos, en orden. */
+/** Un día como lista: citas, huecos libres y bloqueos, en orden. El tiempo libre que ya pasó no sale. */
 export function DayTimeline({ day, timezone, now, onOpenSheet }: DayTimelineProps) {
   const { changeStatus, isPending } = useAppointmentStatus();
+  const visible = day.items.filter((item) => item.type !== 'free' || !item.isPast);
   const current = findCurrentAppointment(day.items, now);
 
   function renderItem(item: AgendaItem) {
@@ -50,9 +53,13 @@ export function DayTimeline({ day, timezone, now, onOpenSheet }: DayTimelineProp
     }
   }
 
+  if (visible.length === 0) {
+    return <EmptyState icon={CalendarCheck} message="No hay citas ni horas libres" />;
+  }
+
   return (
     <ul aria-label="Agenda del día" className="flex flex-col gap-2.5">
-      {day.items.map((item) => (
+      {visible.map((item) => (
         <li key={`${item.type}-${item.start.getTime()}`}>{renderItem(item)}</li>
       ))}
     </ul>
