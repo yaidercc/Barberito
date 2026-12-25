@@ -174,6 +174,17 @@ describe('TodayPage', () => {
     );
   });
 
+  it('sin ningún horario dice que falta y lleva a Ajustes', async () => {
+    mockAgenda({ appointments: [], workingHours: [] });
+    open();
+    expect(await screen.findByText(/^Todavía no tienes horario/)).toBeInTheDocument();
+    expect(screen.queryByText('Hoy no trabajas')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ir a Ajustes' })).toHaveAttribute(
+      'href',
+      '/app/ajustes',
+    );
+  });
+
   it('si no carga la agenda dice por qué y deja reintentar', async () => {
     vi.mocked(fetchAgenda).mockRejectedValueOnce(new AppError('NETWORK', 'Sin conexión'));
     open();

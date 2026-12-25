@@ -2,6 +2,7 @@ import { Ban, Calendar, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { AgendaSheets } from '@/features/agenda/components/AgendaSheets';
 import { DayTimeline } from '@/features/agenda/components/DayTimeline';
+import { NoSchedule } from '@/features/agenda/components/NoSchedule';
 import { useAgenda } from '@/features/agenda/hooks/useAgenda';
 import type { AgendaDay } from '@/features/agenda/lib/agenda-types';
 import type { AgendaSheet } from '@/features/agenda/lib/sheet-types';
@@ -47,6 +48,8 @@ function CalendarContent({ barber }: { barber: Barber }) {
               now={now}
               onOpenSheet={setSheet}
             />
+          ) : !day.hasSchedule ? (
+            <NoSchedule key={day.date} />
           ) : (
             <EmptyState key={day.date} icon={Calendar} message="Este día no trabajas" />
           ),

@@ -8,7 +8,7 @@
 ## 2. Pulido
 
 - [ ] 2.1 Revisar todas las pantallas y paneles a 390 px: foco con teclado, nombres para lectores de pantalla, contraste, tamaños para tocar y errores sin conexión. Corregir lo que no cumpla `identidad-visual`, con un commit `fix(<feature>): …` por corrección. Si algo exige cambiar un comportamiento, preguntar antes
-- [ ] 2.2 Recorrer la app con una cuenta local recién creada, sin servicios, horario ni citas, y borrarla al final. Verificar el escenario "Cuenta recién creada" y corregir lo que falle, con su test
+- [x] 2.2 Recorrer la app con una cuenta local recién creada, sin servicios, horario ni citas, y borrarla al final. Verificar el escenario "Cuenta recién creada" y corregir lo que falle, con su test
 
 ## 3. Preparar la publicación
 

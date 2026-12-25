@@ -89,6 +89,7 @@ export function buildAgenda({
 
     return {
       date,
+      hasSchedule: workingHours.length > 0,
       workingBlocks,
       items,
       summary: {

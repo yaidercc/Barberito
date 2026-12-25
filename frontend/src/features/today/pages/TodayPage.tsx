@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { AgendaSheets } from '@/features/agenda/components/AgendaSheets';
 import { DayTimeline } from '@/features/agenda/components/DayTimeline';
+import { NoSchedule } from '@/features/agenda/components/NoSchedule';
 import { useAgenda } from '@/features/agenda/hooks/useAgenda';
 import type { AgendaDay } from '@/features/agenda/lib/agenda-types';
 import { findNextAppointment } from '@/features/agenda/lib/build-agenda';
@@ -70,6 +71,7 @@ interface TodayAgendaProps {
 
 function TodayAgenda({ day, now, timezone, onOpenSheet }: TodayAgendaProps) {
   if (day.items.length === 0) {
+    if (!day.hasSchedule) return <NoSchedule />;
     return (
       <>
         <EmptyState icon={Scissors} message="Hoy no trabajas" />

@@ -207,6 +207,13 @@ describe('día', () => {
     expect(screen.getByLabelText('Fecha')).toHaveValue('2026-11-22');
   });
 
+  it('sin ningún horario dice que falta configurarlo', async () => {
+    vi.mocked(fetchAgenda).mockResolvedValue({ workingHours: [], appointments: [], timeOff: [] });
+    open('?vista=dia');
+    expect(await screen.findByText(/^Todavía no tienes horario/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ir a Ajustes' })).toBeInTheDocument();
+  });
+
   it('bloquear tiempo abre el formulario con el día que se ve', async () => {
     open('?vista=dia&fecha=2026-11-20');
     await click('Bloquear tiempo');

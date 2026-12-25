@@ -24,6 +24,8 @@ export type AgendaItem = AppointmentItem | FreeItem | TimeOffItem;
 
 export interface AgendaDay {
   date: DateKey;
+  /** Hay horario al menos un día de la semana. Una cuenta nueva no lo tiene. */
+  hasSchedule: boolean;
   /** Horario laboral del día. Vacío si está cerrado. */
   workingBlocks: Range[];
   /** Ordenados por hora y sin cruzarse. */
