@@ -1,6 +1,6 @@
 ## 1. Texto
 
-- [ ] 1.1 Crear `confirmation-text.ts` y el formato de fecha sin coma en `dates.ts`. Verificar con tests los escenarios de "Contenido del texto". Commit: `feat(confirmation): build confirmation text`
+- [x] 1.1 Crear `confirmation-text.ts` y el formato de fecha sin coma en `dates.ts`. Verificar con tests los escenarios de "Contenido del texto". Commit: `feat(confirmation): build confirmation text`
 
 ## 2. Dónde se copia
 

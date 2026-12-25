@@ -7,6 +7,7 @@ import {
   endOfMonth,
   formatDayRange,
   formatDuration,
+  formatFullDate,
   formatLongDate,
   formatMonth,
   formatShortDate,
@@ -75,6 +76,7 @@ describe('textos', () => {
 
   it('escribe las fechas en español', () => {
     expect(formatLongDate('2026-12-22')).toBe('Martes, 22 de diciembre');
+    expect(formatFullDate('2026-12-26')).toBe('Sábado 26 de diciembre');
     expect(formatShortDate('2026-11-18')).toBe('mié 18 nov');
     expect(formatMonth('2026-11-18')).toBe('Noviembre 2026');
     expect(formatDayRange('2026-11-16', '2026-11-22')).toBe('16 – 22 nov');

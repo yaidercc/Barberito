@@ -87,6 +87,11 @@ export function formatLongDate(day: DateKey): string {
   return capitalize(formatDay(day, "EEEE, d 'de' MMMM"));
 }
 
+/** Para un mensaje: "Martes 22 de diciembre". */
+export function formatFullDate(day: DateKey): string {
+  return capitalize(formatDay(day, "EEEE d 'de' MMMM"));
+}
+
 /** Dentro de un texto: "mié 18 nov". */
 export function formatShortDate(day: DateKey): string {
   return formatDay(day, 'EEE d MMM');
