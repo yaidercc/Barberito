@@ -45,3 +45,7 @@ El barbero SHALL poder desactivar un servicio, deshacerlo desde el aviso y volve
 #### Scenario: Volver a activar
 - **WHEN** abre un servicio desactivado y toca "Activar"
 - **THEN** vuelve a la lista principal y se puede agendar
+
+#### Scenario: Cambios sin guardar
+- **WHEN** cambia un dato del servicio y todavía no lo guarda
+- **THEN** no se ofrece desactivarlo ni activarlo, para no perder lo escrito
