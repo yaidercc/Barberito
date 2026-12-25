@@ -1,27 +1,25 @@
 import { useSearchParams } from 'react-router';
 import { isDateKey, type DateKey } from '@/shared/lib/dates';
+import { PERIOD_VIEWS, type PeriodView } from '@/shared/lib/period';
 
-export const CALENDAR_VIEWS = ['dia', 'semana', 'mes'] as const;
-export type CalendarView = (typeof CALENDAR_VIEWS)[number];
-
-interface CalendarParams {
-  view: CalendarView;
+interface PeriodParams {
+  view: PeriodView;
   date: DateKey;
 }
 
-const isView = (value: string): value is CalendarView =>
-  (CALENDAR_VIEWS as readonly string[]).includes(value);
+const isView = (value: string): value is PeriodView =>
+  (PERIOD_VIEWS as readonly string[]).includes(value);
 
-/** Vista y fecha del calendario. Viven en la dirección: `?vista=semana&fecha=2026-11-16`. */
-export function useCalendarParams(today: DateKey) {
+/** Vista y fecha del periodo que se ve. Viven en la dirección: `?vista=semana&fecha=2026-11-16`. */
+export function usePeriodParams(today: DateKey) {
   const [params, setParams] = useSearchParams();
   const view = params.get('vista') ?? 'semana';
   const date = params.get('fecha') ?? today;
-  const current: CalendarParams =
+  const current: PeriodParams =
     isView(view) && isDateKey(date) ? { view, date } : { view: 'semana', date: today };
 
-  /** Cambia de periodo o de vista. No llena el historial: "atrás" sale del calendario. */
-  function show(next: Partial<CalendarParams>, { keepHistory = false } = {}) {
+  /** Cambia de periodo o de vista. No llena el historial: "atrás" sale de la pantalla. */
+  function show(next: Partial<PeriodParams>, { keepHistory = false } = {}) {
     const { view: vista, date: fecha } = { ...current, ...next };
     setParams({ vista, fecha }, { replace: !keepHistory });
   }

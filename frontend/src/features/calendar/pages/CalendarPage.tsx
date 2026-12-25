@@ -1,4 +1,4 @@
-import { Ban, Calendar, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { Ban, Calendar, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { AgendaSheets } from '@/features/agenda/components/AgendaSheets';
 import { DayTimeline } from '@/features/agenda/components/DayTimeline';
@@ -8,22 +8,15 @@ import type { AgendaSheet } from '@/features/agenda/lib/sheet-types';
 import type { Barber } from '@/features/barber/api/barber.api';
 import { BarberGate } from '@/features/barber/components/BarberGate';
 import { useNow } from '@/shared/hooks/useNow';
+import { usePeriodParams } from '@/shared/hooks/usePeriodParams';
 import { toDateKey } from '@/shared/lib/dates';
+import { getPeriod } from '@/shared/lib/period';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
-import { IconButton } from '@/shared/ui/IconButton';
+import { PeriodHeader } from '@/shared/ui/PeriodHeader';
 import { QueryGate } from '@/shared/ui/QueryGate';
-import { Tabs } from '@/shared/ui/Tabs';
 import { MonthView } from '../components/MonthView';
 import { WeekView } from '../components/WeekView';
-import { useCalendarParams, type CalendarView } from '../hooks/useCalendarParams';
-import { getPeriod } from '../lib/calendar-period';
-
-const VIEW_OPTIONS: { value: CalendarView; label: string }[] = [
-  { value: 'dia', label: 'Día' },
-  { value: 'semana', label: 'Semana' },
-  { value: 'mes', label: 'Mes' },
-];
 
 export function CalendarPage() {
   return <BarberGate>{(barber) => <CalendarContent barber={barber} />}</BarberGate>;
@@ -33,8 +26,9 @@ function CalendarContent({ barber }: { barber: Barber }) {
   const { timezone } = barber;
   const now = useNow();
   const today = toDateKey(now, timezone);
-  const { view, date, show, openDay } = useCalendarParams(today);
-  const { title, from, to, previous, next } = getPeriod(view, date);
+  const { view, date, show, openDay } = usePeriodParams(today);
+  const period = getPeriod(view, date);
+  const { from, to } = period;
   const agenda = useAgenda({ from, to, timezone, now });
   const [sheet, setSheet] = useState<AgendaSheet | null>(null);
 
@@ -75,31 +69,12 @@ function CalendarContent({ barber }: { barber: Barber }) {
 
   return (
     <>
-      <header className="mb-4 flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h1 className="text-muted">Calendario</h1>
-          <p aria-live="polite" className="font-display text-3xl tracking-wide">
-            {title}
-          </p>
-        </div>
-        <div className="flex shrink-0 gap-1.5">
-          <IconButton
-            icon={ChevronLeft}
-            label="Anterior"
-            onClick={() => show({ date: previous })}
-          />
-          <Button variant="secondary" onClick={() => show({ date: today })}>
-            Hoy
-          </Button>
-          <IconButton icon={ChevronRight} label="Siguiente" onClick={() => show({ date: next })} />
-        </div>
-      </header>
-
-      <Tabs
-        label="Vista"
-        options={VIEW_OPTIONS}
-        value={view}
-        onChange={(value) => show({ view: value })}
+      <PeriodHeader
+        heading="Calendario"
+        period={period}
+        view={view}
+        today={today}
+        onChange={show}
       />
       <div className="my-4 grid grid-cols-[auto_1fr] gap-2">
         <Button variant="secondary" onClick={() => setSheet({ type: 'book', date: defaultDate })}>

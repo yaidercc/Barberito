@@ -1,6 +1,6 @@
 ## 1. Piezas compartidas
 
-- [ ] 1.1 Mover `getPeriod` a `shared/lib/period.ts` y los parámetros de la dirección a `usePeriodParams`, y sacar `PeriodHeader` de `CalendarPage`. Verificar que los tests del Calendario pasan sin cambiar lo que comprueban. Commit: `refactor(calendar): share period navigation`
+- [x] 1.1 Mover `getPeriod` a `shared/lib/period.ts` y los parámetros de la dirección a `usePeriodParams`, y sacar `PeriodHeader` de `CalendarPage`. Verificar que los tests del Calendario pasan sin cambiar lo que comprueban. Commit: `refactor(calendar): share period navigation`
 - [ ] 1.2 Agregar `formatShortMoney` a `money.ts`. Verificar con tests los valores del escenario "Valores abreviados" y el paso de `k` a `M`. Commit: `feat(money): add short format`
 
 ## 2. Cuentas

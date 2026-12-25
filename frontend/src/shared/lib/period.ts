@@ -7,10 +7,12 @@ import {
   formatMonth,
   startOfWeek,
   type DateKey,
-} from '@/shared/lib/dates';
-import type { CalendarView } from '../hooks/useCalendarParams';
+} from './dates';
 
-export interface CalendarPeriod {
+export const PERIOD_VIEWS = ['dia', 'semana', 'mes'] as const;
+export type PeriodView = (typeof PERIOD_VIEWS)[number];
+
+export interface Period {
   title: string;
   from: DateKey;
   to: DateKey;
@@ -19,7 +21,7 @@ export interface CalendarPeriod {
 }
 
 /** Los días que cubre una vista, su título y a qué fecha llevan las flechas. */
-export function getPeriod(view: CalendarView, date: DateKey): CalendarPeriod {
+export function getPeriod(view: PeriodView, date: DateKey): Period {
   switch (view) {
     case 'dia':
       return {
