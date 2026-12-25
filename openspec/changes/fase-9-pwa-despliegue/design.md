@@ -27,7 +27,8 @@ Las fases 0 a 8 están hechas y todo corre en local. No hay proyecto en la nube 
 
 ```
 netlify.toml                      compilación, rutas y cabeceras
-supabase/config.toml              + [remotes.production]
+supabase/config.toml              + [remotes.production], comentado hasta tener el proyecto
+supabase/scripts/account.mjs      crear la cuenta y cambiar la contraseña
 frontend/
   vite.config.ts                  + vite-plugin-pwa (manifest y service worker)
   index.html                      título "El barberito", ícono y barra de estado de iPhone
@@ -62,7 +63,7 @@ Se usa el modo `prompt` del plugin: la versión nueva espera hasta que el barber
 
 1. Yaider crea el proyecto en la región **East US**, cercana a Colombia, y guarda la contraseña de la base en su gestor de contraseñas.
 2. `supabase login` y `supabase link`, en la terminal de Yaider.
-3. `supabase db push --dry-run`, revisar y luego `supabase db push`. **Nunca** con `--include-seed`.
+3. `supabase db push --remote --dry-run`, revisar y luego sin `--dry-run`. Sin `--remote`, el CLI usa la base local. **Nunca** con `--include-seed`.
 4. `supabase config diff`, revisar y luego `supabase config push`. El resto es igual que en local, salvo este bloque:
 
    ```toml
@@ -83,11 +84,11 @@ Se usa el modo `prompt` del plugin: la versión nueva espera hasta que el barber
 
 ### 5. Cuenta del barbero
 
-La crea Yaider con la API de administración, desde su terminal. El `README.md` trae el comando, que pide la clave secreta y la contraseña sin mostrarlas ni guardarlas en el historial. Envía `name` y `shop_name`, para que se cree el perfil.
+La crea Yaider con la API de administración, desde su terminal, con `npm run account:create` (`supabase/scripts/account.mjs`). Pide la clave secreta y la contraseña sin mostrarlas ni guardarlas en el historial. Envía `name` y `shop_name`, para que se cree el perfil.
 
 **Registro cerrado:** los registros se desactivan con la configuración, antes de crear la cuenta, y se comprueba de nuevo después de crearla. No hace falta abrirlos: la API de administración crea cuentas aunque el registro esté cerrado. Así nunca hay un momento en que un extraño pueda registrarse.
 
-El barbero agrega sus servicios y su horario en Ajustes. Si olvida la contraseña, Yaider le pone otra con la misma API.
+El barbero agrega sus servicios y su horario en Ajustes. Si olvida la contraseña, Yaider le pone otra con `npm run account:password`.
 
 ### 6. App en Netlify
 
@@ -107,7 +108,7 @@ Las claves secretas y las contraseñas no se pegan en la conversación.
 
 ### 8. Copias de los datos
 
-`supabase db dump --data-only` guarda los datos en un archivo. La guía recomienda hacerlo cada semana y antes de cada migración, en una carpeta **fuera del repo**, porque trae nombres y teléfonos de clientes.
+`supabase db dump --remote --data-only` guarda los datos en un archivo. La guía recomienda hacerlo cada semana y antes de cada migración, en una carpeta **fuera del repo**, porque trae nombres y teléfonos de clientes.
 
 ### 9. Tests
 

@@ -7,6 +7,8 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > frontend/src/shared/types/database.ts",
+    "account:create": "node supabase/scripts/account.mjs create",
+    "account:password": "node supabase/scripts/account.mjs password",
     "fn:test": "deno test --config supabase/functions/voice-interpret/deno.json supabase/functions/voice-interpret",
     "fn:check": "deno fmt --check --config supabase/functions/voice-interpret/deno.json supabase/functions/voice-interpret && deno lint --config supabase/functions/voice-interpret/deno.json supabase/functions/voice-interpret",
     "fn:eval": "deno run --config supabase/functions/voice-interpret/deno.json --env-file=supabase/functions/.env --allow-env --allow-net supabase/functions/voice-interpret/phrases.eval.ts"

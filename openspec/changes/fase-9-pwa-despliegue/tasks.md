@@ -13,8 +13,8 @@
 ## 3. Preparar la publicación
 
 - [x] 3.1 Crear `netlify.toml` y agregar `[remotes.production]` a `config.toml`, con el registro cerrado, y `site_url` y `additional_redirect_urls` en `https://elbarberito.netlify.app`. Verificar que la configuración local sigue igual. Commit: `chore(deploy): add production config`
-- [ ] 3.2 Escribir en el `README.md` la guía de publicación: primera vez, publicar cambios, crear la cuenta, cambiar la contraseña, copia de los datos, volver a una versión anterior e instalar en Android y iPhone. Verificar en local los comandos de crear la cuenta y cambiar la contraseña. Commit: `docs: add deployment guide`
-- [ ] 3.3 Verificar que pasan `npm run lint`, `npm run format:check`, `npm run build` y `npm test` en `frontend/`, y `npm run db:test`, `npm run fn:test` y `npm run fn:check` en la raíz
+- [x] 3.2 Escribir en el `README.md` la guía de publicación: primera vez, publicar cambios, crear la cuenta, cambiar la contraseña, copia de los datos, volver a una versión anterior e instalar en Android y iPhone. Verificar en local los comandos de crear la cuenta y cambiar la contraseña. Commit: `docs: add deployment guide`
+- [x] 3.3 Verificar que pasan `npm run lint`, `npm run format:check`, `npm run build` y `npm test` en `frontend/`, y `npm run db:test`, `npm run fn:test` y `npm run fn:check` en la raíz
 
 ## 4. Publicar (cada paso con el OK de Yaider)
 

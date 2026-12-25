@@ -13,7 +13,7 @@
 
 **App web instalable para que un barbero agende por voz, vea sus huecos libres y sepa cuánto ganó.**
 
-[El problema](#el-problema) · [Funciones](#funciones) · [Arquitectura](#arquitectura) · [Hecho con IA](#hecho-con-ia-dirigido-por-una-persona) · [Instalación](#instalación) · [Roadmap](#roadmap)
+[El problema](#el-problema) · [Funciones](#funciones) · [Arquitectura](#arquitectura) · [Hecho con IA](#hecho-con-ia-dirigido-por-una-persona) · [Instalación](#instalación) · [Publicación](#publicación) · [Roadmap](#roadmap)
 
 </div>
 
@@ -137,6 +137,7 @@ La cuenta solo existe en la base local. Los nombres y teléfonos son inventados.
 | Raíz | `npm run db:reset` | Recrea la base de datos y carga los datos demo |
 | Raíz | `npm run db:test` | Tests de la base de datos |
 | Raíz | `npm run db:types` | Regenera los tipos de TypeScript |
+| Raíz | `npm run account:create` / `account:password` | Crea la cuenta del barbero o le cambia la contraseña |
 | Raíz | `npm run fn:test` / `fn:check` | Tests, o formato y reglas, de la función de voz |
 | Raíz | `npm run fn:eval` | Mide la IA con frases reales. Gasta un tercio del cupo diario de Groq |
 | `frontend/` | `npm run dev` | App en modo desarrollo |
@@ -145,6 +146,84 @@ La cuenta solo existe en la base local. Los nombres y teléfonos son inventados.
 | `frontend/` | `npm run lint` / `format` | Revisa o da formato al código |
 
 El panel de la base de datos (Studio) queda en <http://127.0.0.1:54323>.
+
+## Publicación
+
+La app se publica en <https://elbarberito.netlify.app> y los datos viven en un proyecto de Supabase. Los comandos se ejecutan desde la raíz.
+
+> **Cuidado:** `db push` y `db dump` usan la base **local** si no llevan `--remote`. Nunca uses `db reset` ni `--include-seed` contra producción: borran datos o cargan los de ejemplo.
+
+### Primera vez
+
+1. Crea un sitio vacío llamado `elbarberito` en [Netlify](https://app.netlify.com) y un proyecto en [Supabase](https://supabase.com/dashboard), región East US. Guarda la contraseña de la base en un gestor de contraseñas.
+2. Entra a las dos cuentas y enlaza el proyecto. El identificador (`ref`) está en la dirección del panel de Supabase.
+
+   ```bash
+   npx netlify-cli login
+   npx supabase login
+   npx supabase link --project-ref <ref>
+   ```
+
+3. Quita los `#` del bloque `[remotes.production]` de `supabase/config.toml` y pon el `ref` en `project_id`. Ahí están el registro cerrado y la dirección de la app.
+4. Crea la base y envía la configuración. Revisa lo que muestran el primero y el tercero antes de seguir.
+
+   ```bash
+   npx supabase db push --remote --dry-run
+   npx supabase db push --remote
+   npx supabase config diff
+   npx supabase config push
+   ```
+
+5. Publica la voz. Copia `supabase/functions/.env.example` como `supabase/functions/.env.production` y pega ahí una clave de Groq distinta de la local.
+
+   ```bash
+   npx supabase secrets set --env-file supabase/functions/.env.production
+   npx supabase functions deploy voice-interpret
+   ```
+
+6. Crea la cuenta del barbero. Pide la dirección del proyecto (`https://<ref>.supabase.co`) y la clave secreta, que están en **Project Settings → API Keys**.
+
+   ```bash
+   npm run account:create
+   ```
+
+7. Copia `frontend/.env.example` como `frontend/.env.production.local`, con la dirección del proyecto y la clave **pública** (`sb_publishable_…`). Publica la app:
+
+   ```bash
+   npx netlify-cli deploy --prod --site elbarberito
+   ```
+
+### Publicar cambios
+
+| Qué cambió | Comando |
+|---|---|
+| La app | `npx netlify-cli deploy --prod --site elbarberito` |
+| La base de datos | Una copia de los datos, `npx supabase db push --remote --dry-run` y luego sin `--dry-run` |
+| La función de voz | `npx supabase functions deploy voice-interpret` |
+
+Si hay cambios en la base y en la app, primero la base. Al barbero le sale el aviso "Hay una versión nueva" cuando vuelve a la app.
+
+### Si algo sale mal
+
+- **Versión con errores:** en Netlify, **Deploys**, abre la anterior y toca **Publish deploy**. No devuelve los cambios de la base.
+- **El barbero olvidó la contraseña:** `npm run account:password`.
+- **La app dice que no hay conexión, pero sí hay internet:** el plan gratis de Supabase se pausa tras una semana sin uso. Se reactiva desde su panel, sin perder datos.
+
+### Copia de los datos
+
+El plan gratis no hace copias. Saca una cada semana y antes de cambiar la base:
+
+```bash
+mkdir -p ~/respaldos-barberito
+npx supabase db dump --remote --data-only -f ~/respaldos-barberito/$(date +%F).sql
+```
+
+Trae nombres y teléfonos de clientes: guárdala en un lugar privado, nunca en el repo.
+
+### Instalar en el celular
+
+- **Android:** abre la dirección en Chrome, toca el menú **⋮** y luego **Instalar app** o **Agregar a la pantalla principal**.
+- **iPhone:** ábrela en Safari, toca **Compartir** y luego **Agregar a inicio**. Si el micrófono no funciona en la app instalada, se puede dictar con el teclado.
 
 ## Roadmap
 
