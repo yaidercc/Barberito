@@ -6,7 +6,7 @@ import { fetchActiveServices, type Service } from '../api/services.api';
 /** Servicios que se pueden agendar. */
 export function useServices(): UseQueryResult<Service[], AppError> {
   return useQuery<Service[], AppError>({
-    queryKey: queryKeys.services,
+    queryKey: queryKeys.services.active,
     queryFn: fetchActiveServices,
   });
 }

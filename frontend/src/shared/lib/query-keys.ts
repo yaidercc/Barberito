@@ -3,7 +3,13 @@ import type { DateKey } from './dates';
 /** Claves de la caché de React Query, en un solo lugar para poder invalidarlas. */
 export const queryKeys = {
   barber: ['barber'] as const,
-  services: ['services'] as const,
+  /** `active` son los que se pueden agendar. Invalidar `all` actualiza las dos listas. */
+  services: {
+    all: ['services'] as const,
+    active: ['services', 'active'] as const,
+    withInactive: ['services', 'with-inactive'] as const,
+  },
+  workingHours: ['working-hours'] as const,
   agenda: {
     all: ['agenda'] as const,
     range: (from: DateKey, to: DateKey) => ['agenda', from, to] as const,
