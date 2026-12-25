@@ -16,6 +16,6 @@
 
 ## 4. Cierre de la fase
 
-- [ ] 4.1 Verificar que en `frontend/` pasan `npm run lint`, `npm run format:check`, `npm run build` y `npm test`
-- [ ] 4.2 Verificar que los totales de día, semana y mes coinciden con una consulta SQL directa en la base local. Pedir permiso a Yaider antes de recargar los datos demo, porque borra lo que haya
-- [ ] 4.3 Verificar en el navegador a 390 px: las tres vistas, periodos anteriores, uno vacío, marcar y deshacer una cita, y que el Calendario sigue igual. Revisar tamaños para tocar, contraste, foco con teclado y que no hay desplazamiento horizontal
+- [x] 4.1 Verificar que en `frontend/` pasan `npm run lint`, `npm run format:check`, `npm run build` y `npm test`
+- [x] 4.2 Verificar que los totales de día, semana y mes coinciden con una consulta SQL directa en la base local. Pedir permiso a Yaider antes de recargar los datos demo, porque borra lo que haya
+- [x] 4.3 Verificar en el navegador a 390 px: las tres vistas, periodos anteriores, uno vacío, marcar y deshacer una cita, y que el Calendario sigue igual. Revisar tamaños para tocar, contraste, foco con teclado y que no hay desplazamiento horizontal
