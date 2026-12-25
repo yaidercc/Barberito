@@ -35,7 +35,7 @@ La app entiende la frase, revisa si la hora está libre y le muestra la cita lis
 |:-:|---|---|
 | 🎙️ | **Agendar por voz** | Crear una cita sin soltar la máquina. Siempre se confirma con un toque |
 | 📅 | **Agenda con huecos** | Ver qué horas están libres y cuáles ocupadas, con qué cliente y servicio |
-| 💬 | **Confirmación por WhatsApp** | Mandarle al cliente una imagen y un texto con los datos de su cita |
+| 💬 | **Confirmación por WhatsApp** | Copiar un texto con los datos de la cita y pegárselo al cliente en su chat |
 | 💰 | **Ganancias** | Saber cuánto hizo en el día, la semana y el mes |
 
 Estas son las funciones del MVP. El avance de cada una está en el [roadmap](#roadmap).
@@ -47,7 +47,6 @@ Estas son las funciones del MVP. El avance de cada una está en el [roadmap](#ro
     <td align="center"><img src="design/screens/01-hoy.png" alt="Pantalla Hoy, con el siguiente cliente y la agenda del día" width="200"><br><sub><b>Hoy</b></sub></td>
     <td align="center"><img src="design/screens/02-calendario.png" alt="Pantalla Calendario en vista de semana" width="200"><br><sub><b>Calendario</b></sub></td>
     <td align="center"><img src="design/screens/03-ganancias.png" alt="Pantalla Ganancias" width="200"><br><sub><b>Ganancias</b></sub></td>
-    <td align="center"><img src="design/screens/06-confirmacion.png" alt="Imagen de confirmación que recibe el cliente" width="200"><br><sub><b>Confirmación</b></sub></td>
   </tr>
 </table>
 

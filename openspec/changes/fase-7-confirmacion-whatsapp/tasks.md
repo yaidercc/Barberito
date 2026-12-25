@@ -15,7 +15,7 @@
 
 ## 4. Cierre de la fase
 
-- [ ] 4.1 Corregir en `CLAUDE.md` y `README.md` las menciones a la imagen y quitar su mockup del `README.md`. Verificar que los dos describen un texto que se copia. Commit: `docs: describe text-only confirmation`
+- [x] 4.1 Corregir en `CLAUDE.md` y `README.md` las menciones a la imagen y quitar su mockup del `README.md`. Verificar que los dos describen un texto que se copia. Commit: `docs: describe text-only confirmation`
 - [ ] 4.2 Verificar que en `frontend/` pasan `npm run lint`, `npm run format:check`, `npm run build` y `npm test`
 - [ ] 4.3 Verificar en el navegador a 390 px, con la cuenta demo: copiar desde los tres lugares y pegar el resultado, una cita movida, la vista previa, el texto para copiar a mano con el portapapeles bloqueado, y "Deshacer" en los cuatro avisos que ya existían. Revisar tamaños para tocar, contraste, foco con teclado y que no hay desplazamiento horizontal
 - [ ] 4.4 Prueba de Yaider en un celular: copiar la confirmación y pegarla en un chat de WhatsApp, con emojis y negritas

@@ -13,7 +13,7 @@ El dueño del proyecto es Yaider, desarrollador full stack con foco en backend (
 
 1. **P0: agendar con el micrófono** (con confirmación de un toque).
 2. **P0: agenda con visibilidad**: ver qué horas están libres y cuáles ocupadas, con qué cliente y qué servicio (día y semana).
-3. P1: confirmación para compartir por WhatsApp (imagen + texto) y ganancias.
+3. P1: confirmación para mandar por WhatsApp (un texto que se copia y se pega) y ganancias.
 4. P2: pulido (PWA instalable, bloqueos, búsqueda de clientes).
 
 ## Fuente de verdad: OpenSpec
