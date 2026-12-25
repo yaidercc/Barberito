@@ -25,7 +25,6 @@ const barber = {
   shop_name: 'Barbería Cabrera',
   timezone: 'America/Bogota',
   slot_interval_min: 15,
-  address: null,
   confirmation_note: '',
 };
 

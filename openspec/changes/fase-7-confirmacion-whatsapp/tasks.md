@@ -11,7 +11,7 @@
 
 ## 3. Ajustes
 
-- [ ] 3.1 Quitar la dirección de Ajustes y de `Barber`, y mostrar `ConfirmationPreview` con una cita de ejemplo. Verificar con tests los escenarios de `cuentas`. Commit: `feat(settings): preview confirmation text`
+- [x] 3.1 Quitar la dirección de Ajustes y de `Barber`, y mostrar `ConfirmationPreview` con una cita de ejemplo. Verificar con tests los escenarios de `cuentas`. Commit: `feat(settings): preview confirmation text`
 
 ## 4. Cierre de la fase
 

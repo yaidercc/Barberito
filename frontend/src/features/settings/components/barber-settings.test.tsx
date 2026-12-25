@@ -50,38 +50,45 @@ describe('intervalo de agenda', () => {
 });
 
 describe('confirmación para clientes', () => {
-  it('cambia la dirección y la nota', async () => {
+  it('cambia la nota y no pide la dirección', async () => {
     await open(ConfirmationSection);
-    click(/Calle 10/);
-    type('Dirección (opcional)', ' Carrera 5 # 1-2 ');
-    type('Nota (opcional)', 'Trae la gorra.');
+    expect(screen.queryByText(/direcci/i)).not.toBeInTheDocument();
+    click(/Llega 5 minutos/);
+    expect(screen.queryByLabelText(/direcci/i)).not.toBeInTheDocument();
+    type('Nota (opcional)', ' Trae la gorra. ');
     click('Guardar');
     expect(await screen.findByText('Confirmación guardada')).toBeInTheDocument();
-    expect(updateBarber).toHaveBeenCalledWith('barber-1', {
-      address: 'Carrera 5 # 1-2',
-      confirmation_note: 'Trae la gorra.',
-    });
-    expect(screen.getByText('Carrera 5 # 1-2')).toBeInTheDocument();
+    // Solo va la nota: una dirección guardada antes no se toca.
+    expect(updateBarber).toHaveBeenCalledWith('barber-1', { confirmation_note: 'Trae la gorra.' });
     expect(screen.getByText('Trae la gorra.')).toBeInTheDocument();
   });
 
-  it('se pueden dejar vacías', async () => {
+  it('se puede dejar vacía', async () => {
     await open(ConfirmationSection);
-    click(/Calle 10/);
-    type('Dirección (opcional)', '');
+    click(/Llega 5 minutos/);
     type('Nota (opcional)', ' ');
     click('Guardar');
-    expect(await screen.findByText('Sin dirección')).toBeInTheDocument();
-    expect(screen.getByText('Sin nota')).toBeInTheDocument();
-    expect(updateBarber).toHaveBeenCalledWith('barber-1', {
-      address: null,
-      confirmation_note: '',
-    });
+    expect(await screen.findByText('Sin nota')).toBeInTheDocument();
+    expect(updateBarber).toHaveBeenCalledWith('barber-1', { confirmation_note: '' });
+  });
+
+  it('muestra un ejemplo del texto con la nota que se está escribiendo', async () => {
+    await open(ConfirmationSection);
+    click(/Llega 5 minutos/);
+    const preview = screen.getByRole('figure', { name: 'Ejemplo de lo que recibe el cliente' });
+    expect(preview).toHaveTextContent(
+      '¡Hola Carlos! 💈 Tu cita en Barbería Cabrera quedó agendada:',
+    );
+    expect(preview).toHaveTextContent('Llega 5 minutos antes.');
+    type('Nota (opcional)', 'Trae la gorra.');
+    await vi.waitFor(() => expect(preview).toHaveTextContent('Trae la gorra.'));
+    expect(preview).not.toHaveTextContent('Llega 5 minutos antes.');
+    expect(updateBarber).not.toHaveBeenCalled();
   });
 
   it('no acepta más de 200 letras', async () => {
     await open(ConfirmationSection);
-    click(/Calle 10/);
+    click(/Llega 5 minutos/);
     type('Nota (opcional)', 'a'.repeat(201));
     click('Guardar');
     await vi.waitFor(() =>

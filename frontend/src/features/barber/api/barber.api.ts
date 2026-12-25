@@ -4,17 +4,16 @@ import type { Tables, TablesUpdate } from '@/shared/types/database';
 
 export type Barber = Pick<
   Tables<'barbers'>,
-  'id' | 'name' | 'shop_name' | 'timezone' | 'slot_interval_min' | 'address' | 'confirmation_note'
+  'id' | 'name' | 'shop_name' | 'timezone' | 'slot_interval_min' | 'confirmation_note'
 >;
 
 /** Lo que el barbero puede cambiar de su perfil. La base rechaza cualquier otra columna. */
 export type BarberChanges = Pick<
   TablesUpdate<'barbers'>,
-  'name' | 'shop_name' | 'slot_interval_min' | 'address' | 'confirmation_note'
+  'name' | 'shop_name' | 'slot_interval_min' | 'confirmation_note'
 >;
 
-const BARBER_SELECT =
-  'id, name, shop_name, timezone, slot_interval_min, address, confirmation_note';
+const BARBER_SELECT = 'id, name, shop_name, timezone, slot_interval_min, confirmation_note';
 
 /** Perfil del barbero de la sesión. RLS solo deja ver el propio, por eso no hace falta filtrar. */
 export async function fetchBarber(): Promise<Barber> {

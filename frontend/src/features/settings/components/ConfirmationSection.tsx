@@ -11,9 +11,7 @@ export function ConfirmationSection({ barber }: { barber: Barber }) {
     <SettingsCard title="Confirmación para clientes">
       <SettingsRow onClick={() => setEditing(true)}>
         <span className="min-w-0 break-words">
-          <span className="block text-sm text-muted">Dirección</span>
-          <span className="block">{barber.address || 'Sin dirección'}</span>{' '}
-          <span className="mt-3 block text-sm text-muted">Nota</span>
+          <span className="block text-sm text-muted">Nota</span>
           <span className="block">{barber.confirmation_note || 'Sin nota'}</span>
         </span>
       </SettingsRow>

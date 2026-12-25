@@ -13,7 +13,6 @@ export const barber: Barber = {
   shop_name: 'Barbería Cabrera',
   timezone: TIMEZONE,
   slot_interval_min: 15,
-  address: 'Calle 10 # 43-20, Medellín',
   confirmation_note: 'Llega 5 minutos antes.',
 };
 
