@@ -1,7 +1,7 @@
 ## 1. App instalable
 
 - [x] 1.1 Cambiar "Barber App" por "El barberito" en el título de la página y en el inicio de sesión. Verificar con un test el título del inicio de sesión, y que "Barber App" ya no aparece en `frontend/index.html` ni en `frontend/src/`. Commit: `feat(brand): rename app to El barberito`
-- [ ] 1.2 Dibujar el ícono en SVG, generar los PNG y reemplazar el favicon. Verificar a la vista el ícono a 48 px, y el recortado en círculo sin perder el dibujo. Commit: `feat(pwa): add app icons`
+- [x] 1.2 Dibujar el ícono en SVG, generar los PNG y reemplazar el favicon. Verificar a la vista el ícono a 48 px, y el recortado en círculo sin perder el dibujo. Commit: `feat(pwa): add app icons`
 - [ ] 1.3 Agregar `vite-plugin-pwa` con el manifest (`name` y `short_name`: "El barberito") y el service worker, y las etiquetas de iPhone en `index.html`. Verificar sobre la versión compilada que Chrome la reconoce como instalable, que abre sin internet con el aviso y "Reintentar", y que, después de ver la agenda y agendar por voz, en la caché solo hay archivos de la app: ninguna respuesta de Supabase ni de la función de voz. Commit: `feat(pwa): make app installable`
 - [ ] 1.4 Crear `UpdateNotice`. Verificar con tests los escenarios de "Versión nueva", y en el navegador el paso real de una versión a otra con un formulario a medio llenar. Commit: `feat(pwa): notify new version`
 
