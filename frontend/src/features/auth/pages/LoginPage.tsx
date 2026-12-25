@@ -42,7 +42,7 @@ export function LoginPage() {
 
   return (
     <main className="mx-auto max-w-md px-5 py-16">
-      <h1 className="font-display text-6xl tracking-wide">Barber App</h1>
+      <h1 className="font-display text-6xl tracking-wide">El barberito</h1>
       <p className="mt-2 mb-10 text-muted">Entra para ver tu agenda.</p>
       <form onSubmit={(event) => void onSubmit(event)} noValidate className="flex flex-col gap-5">
         <TextField

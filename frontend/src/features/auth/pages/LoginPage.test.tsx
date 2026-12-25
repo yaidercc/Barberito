@@ -26,6 +26,10 @@ beforeEach(() => {
 });
 
 describe('LoginPage', () => {
+  it('muestra el nombre de la app', () => {
+    expect(screen.getByRole('heading', { name: 'El barberito' })).toBeInTheDocument();
+  });
+
   it('envía el correo y la contraseña una sola vez aunque se toque dos veces', async () => {
     vi.mocked(signIn).mockReturnValue(new Promise(() => {}));
     submit('demo@barber.app', 'demo12345');

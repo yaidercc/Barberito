@@ -5,11 +5,11 @@ Permite que el barbero tenga la app en su celular como cualquier otra: con su í
 ## ADDED Requirements
 
 ### Requirement: Instalar en el celular
-La app SHALL poder instalarse desde el navegador en Android y en iPhone, con nombre "Barberito" e ícono propio. Instalada, MUST abrir en Hoy, a pantalla completa y sin la barra del navegador.
+La app SHALL poder instalarse desde el navegador en Android y en iPhone, con nombre "El barberito" e ícono propio. Instalada, MUST abrir en Hoy, a pantalla completa y sin la barra del navegador.
 
 #### Scenario: Instalar en Android
 - **WHEN** el barbero abre la app en Chrome y escoge instalarla
-- **THEN** queda en su celular con el ícono y el nombre "Barberito"
+- **THEN** queda en su celular con el ícono y el nombre "El barberito"
 
 #### Scenario: Instalar en iPhone
 - **WHEN** la agrega a la pantalla de inicio desde Safari

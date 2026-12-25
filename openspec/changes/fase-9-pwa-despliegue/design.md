@@ -30,18 +30,18 @@ netlify.toml                      compilación, rutas y cabeceras
 supabase/config.toml              + [remotes.production]
 frontend/
   vite.config.ts                  + vite-plugin-pwa (manifest y service worker)
-  index.html                      título "Barberito", ícono y barra de estado de iPhone
+  index.html                      título "El barberito", ícono y barra de estado de iPhone
   public/                         favicon.svg, icon-192.png, icon-512.png,
                                   icon-maskable-512.png, apple-touch-icon.png
   src/app/UpdateNotice.tsx        aviso de versión nueva
-  src/features/auth/pages/LoginPage.tsx   título "Barberito"
+  src/features/auth/pages/LoginPage.tsx   título "El barberito"
 ```
 
 ### 2. App instalable
 
 | Campo | Valor |
 |---|---|
-| `name` y `short_name` | `Barberito` |
+| `name` y `short_name` | `El barberito` |
 | `start_url` | `/app/hoy` |
 | `display` | `standalone` |
 | `theme_color` y `background_color` | `#1A1918` |
@@ -123,7 +123,7 @@ Para que Yaider las apruebe o las cambie:
 1. **Netlify en vez de Vercel.** El plan permitía cualquiera de los dos, pero el gratis de Vercel no admite uso comercial.
 2. **La actualización se avisa**, no se aplica sola.
 3. **El favicon cambia** del micrófono a las tijeras, para que sea el mismo ícono en todas partes.
-4. **La app se llama "Barberito"**, no "Barber App".
+4. **La app se llama "El barberito"**, no "Barber App".
 5. **La clave de la IA es `GROQ_API_KEY`.** Los docs todavía dicen `ANTHROPIC_API_KEY`, de antes de la fase 5.
 
 ## Risks / Trade-offs
