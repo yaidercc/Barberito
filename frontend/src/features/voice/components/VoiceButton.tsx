@@ -1,12 +1,15 @@
 import { Mic } from 'lucide-react';
 import { useState } from 'react';
 import { useBarber } from '@/features/barber/hooks/useBarber';
+import { ManualCopy } from '@/features/confirmation/components/ManualCopy';
+import { Sheet } from '@/shared/ui/Sheet';
 import { VoiceSheet } from './VoiceSheet';
 
 /** El micrófono, fijo encima de la barra en todas las pantallas. */
 export function VoiceButton() {
   const { data: barber } = useBarber();
   const [open, setOpen] = useState(false);
+  const [textToCopy, setTextToCopy] = useState<string | null>(null);
   // Sin el perfil no se conoce la zona horaria. La pantalla ya muestra la carga o el error.
   if (!barber) return null;
 
@@ -22,7 +25,14 @@ export function VoiceButton() {
           <Mic aria-hidden="true" className="size-7" />
         </button>
       </div>
-      {open && <VoiceSheet barber={barber} onClose={() => setOpen(false)} />}
+      {open && (
+        <VoiceSheet barber={barber} onClose={() => setOpen(false)} onCopyFailed={setTextToCopy} />
+      )}
+      {textToCopy !== null && (
+        <Sheet title="Confirmación" onClose={() => setTextToCopy(null)}>
+          <ManualCopy text={textToCopy} />
+        </Sheet>
+      )}
     </>
   );
 }

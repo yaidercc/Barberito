@@ -17,12 +17,13 @@ interface DraftCardProps {
   barber: Barber;
   result: VoiceResult;
   onBooked: () => void;
+  onCopyFailed: (text: string) => void;
   onEdit: (draft: BookingDraft, date: string | null) => void;
 }
 
 /** Lo que se entendió, para revisarlo y confirmarlo con un toque. */
-export function DraftCard({ barber, result, onBooked, onEdit }: DraftCardProps) {
-  const card = useVoiceDraft(barber, result, onBooked);
+export function DraftCard({ barber, result, onBooked, onCopyFailed, onEdit }: DraftCardProps) {
+  const card = useVoiceDraft(barber, result, { onBooked, onCopyFailed });
   const { client, service, startsAt, check, openFields, error } = card;
   const spokenName = result.draft.client_name ?? '';
   const phoneError = error?.code === 'INVALID_PHONE' ? error.message : undefined;

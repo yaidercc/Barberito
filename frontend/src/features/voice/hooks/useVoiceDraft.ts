@@ -6,9 +6,11 @@ import { useSaveAppointment } from '@/features/agenda/hooks/useSaveAppointment';
 import { useSlots } from '@/features/agenda/hooks/useSlots';
 import type { Barber } from '@/features/barber/api/barber.api';
 import type { ClientSelection } from '@/features/clients/components/ClientPicker';
+import { buildConfirmationText } from '@/features/confirmation/lib/confirmation-text';
+import { copyText } from '@/features/confirmation/lib/copy-text';
 import { useServices } from '@/features/services/hooks/useServices';
 import { useNow } from '@/shared/hooks/useNow';
-import { useToast } from '@/shared/hooks/useToast';
+import { useToast, type ToastAction } from '@/shared/hooks/useToast';
 import {
   formatShortDate,
   formatTime,
@@ -23,8 +25,18 @@ import type { VoiceResult } from '../lib/voice-types';
 
 export type DraftField = 'service' | 'date' | 'time';
 
+interface VoiceDraftEvents {
+  onBooked: () => void;
+  /** No se pudo copiar la confirmación desde el aviso: hay que mostrar el texto. */
+  onCopyFailed: (text: string) => void;
+}
+
 /** Los datos de la tarjeta: se pueden completar, se revisan contra la agenda y se confirman. */
-export function useVoiceDraft(barber: Barber, { draft, match }: VoiceResult, onBooked: () => void) {
+export function useVoiceDraft(
+  barber: Barber,
+  { draft, match }: VoiceResult,
+  { onBooked, onCopyFailed }: VoiceDraftEvents,
+) {
   const { timezone } = barber;
   const [client, setClient] = useState<ClientSelection | null>(match.selection);
   const [serviceId, setServiceId] = useState(draft.service_id);
@@ -73,7 +85,7 @@ export function useVoiceDraft(barber: Barber, { draft, match }: VoiceResult, onB
     setSaving(true);
     setError(null);
     try {
-      const { id } = await create({
+      const { id, price } = await create({
         client:
           client.kind === 'existing'
             ? { id: client.client.id }
@@ -85,9 +97,27 @@ export function useVoiceDraft(barber: Barber, { draft, match }: VoiceResult, onB
         source: 'VOICE',
       });
       const when = `${formatShortDate(toDateKey(startsAt, timezone))}, ${formatTime(startsAt, timezone)}`;
+      const confirmation = buildConfirmationText({
+        shopName: barber.shop_name,
+        note: barber.confirmation_note,
+        clientName,
+        serviceName: service.name,
+        price,
+        startsAt,
+        timezone,
+      });
+      const undo: ToastAction = {
+        label: 'Deshacer',
+        onClick: () => changeStatus(id, 'CANCELLED'),
+      };
+      // Para cuando se toque, la tarjeta ya no existe: solo usa lo que quedó guardado aquí.
+      const copy = async () => {
+        if (await copyText(confirmation)) showToast({ message: 'Copiado', actions: [undo] });
+        else onCopyFailed(confirmation);
+      };
       showToast({
         message: `${clientName}: ${when}`,
-        actions: [{ label: 'Deshacer', onClick: () => changeStatus(id, 'CANCELLED') }],
+        actions: [{ label: 'Copiar confirmación', onClick: () => void copy() }, undo],
       });
       onBooked();
     } catch (failure) {

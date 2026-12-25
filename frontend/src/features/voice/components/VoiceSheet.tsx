@@ -35,10 +35,12 @@ const NOTICES: Record<Exclude<ListenProblem, 'silence'>, string> = {
 interface VoiceSheetProps {
   barber: Barber;
   onClose: () => void;
+  /** La cita quedó, pero no se pudo copiar su confirmación. Llega con este panel ya cerrado. */
+  onCopyFailed: (text: string) => void;
 }
 
 /** Agendar hablando: escuchar o escribir, interpretar y confirmar. */
-export function VoiceSheet({ barber, onClose }: VoiceSheetProps) {
+export function VoiceSheet({ barber, onClose, onCopyFailed }: VoiceSheetProps) {
   const [step, setStep] = useState<Step>(() =>
     canListen() ? { name: 'listen' } : { name: 'write', text: '', notice: NOTICES.unavailable },
   );
@@ -134,6 +136,7 @@ export function VoiceSheet({ barber, onClose }: VoiceSheetProps) {
             barber={barber}
             result={current.result}
             onBooked={onClose}
+            onCopyFailed={onCopyFailed}
             onEdit={(draft, date) => setStep({ name: 'form', date, draft })}
           />
         );

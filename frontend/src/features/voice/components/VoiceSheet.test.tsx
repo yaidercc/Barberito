@@ -6,14 +6,17 @@ import {
   fetchSlots,
   setAppointmentStatus,
 } from '@/features/agenda/api/appointments.api';
+import { fetchBarber } from '@/features/barber/api/barber.api';
 import { searchClients } from '@/features/clients/api/clients.api';
 import { fetchActiveServices, type Service } from '@/features/services/api/services.api';
 import { AppError } from '@/shared/lib/errors';
 import { at, barber, makeAppointment, makeTimeOff, MONDAY, workingHours } from '@/test/agenda';
+import { installClipboard } from '@/test/clipboard';
 import { renderWithProviders } from '@/test/render';
 import { FakeRecognition, installSpeech } from '@/test/speech';
 import { interpretPhrase } from '../api/voice.api';
 import type { Interpretation, VoiceDraft } from '../lib/voice-types';
+import { VoiceButton } from './VoiceButton';
 import { VoiceSheet } from './VoiceSheet';
 
 vi.mock('../api/voice.api', async (original) => ({
@@ -22,6 +25,7 @@ vi.mock('../api/voice.api', async (original) => ({
 }));
 vi.mock('@/features/agenda/api/agenda.api');
 vi.mock('@/features/agenda/api/appointments.api');
+vi.mock('@/features/barber/api/barber.api');
 vi.mock('@/features/clients/api/clients.api');
 vi.mock('@/features/services/api/services.api');
 
@@ -61,6 +65,7 @@ beforeEach(() => {
   vi.useFakeTimers({ now: at('14:00'), toFake: ['Date'] });
   installSpeech();
   vi.mocked(interpretPhrase).mockResolvedValue(understood());
+  vi.mocked(fetchBarber).mockResolvedValue(barber);
   vi.mocked(searchClients).mockResolvedValue([ANDRES, CARLOS_G, CARLOS_R]);
   vi.mocked(fetchActiveServices).mockResolvedValue([BARBA, CORTE]);
   vi.mocked(fetchAgenda).mockResolvedValue({ workingHours, appointments: [], timeOff: [] });
@@ -74,7 +79,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const open = () => renderWithProviders(<VoiceSheet barber={barber} onClose={onClose} />);
+const open = () =>
+  renderWithProviders(<VoiceSheet barber={barber} onClose={onClose} onCopyFailed={vi.fn()} />);
 const say = (phrase = PHRASE) => {
   FakeRecognition.last.hear(phrase);
   FakeRecognition.last.end();
@@ -404,5 +410,50 @@ describe('hora en la tarjeta', () => {
     expect(await screen.findByText('Ocupado con Andrés Mejía (Barba)')).toBeInTheDocument();
     expect(await button('4:30 p. m.')).toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
+  });
+});
+
+describe('copiar la confirmación desde el aviso', () => {
+  const TEXT = `¡Hola Andrés! 💈
+Tu cita en *Barbería Cabrera* quedó agendada:
+
+📅 *Lunes 16 de noviembre*
+🕓 *4:00 p. m.*
+✂️ Barba · $15.000
+
+Llega 5 minutos antes.`;
+
+  /** Desde el micrófono, como en la app: la tarjeta ya no existe cuando se toca el aviso. */
+  async function bookFromButton() {
+    renderWithProviders(<VoiceButton />);
+    await click('Agendar por voz');
+    say();
+    await screen.findByText('Libre');
+    await click('Confirmar');
+    await button('Copiar confirmación');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  }
+
+  it('copia el texto, avisa y todavía deja deshacer', async () => {
+    const writeText = installClipboard();
+    await bookFromButton();
+    await click('Copiar confirmación');
+    expect(await screen.findByText('Copiado')).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(TEXT);
+    await click('Deshacer');
+    await waitFor(() =>
+      expect(setAppointmentStatus).toHaveBeenCalledWith('cita-nueva', 'CANCELLED'),
+    );
+  });
+
+  it('si no se puede copiar, abre un panel con el texto', async () => {
+    installClipboard().mockRejectedValue(new Error('denegado'));
+    await bookFromButton();
+    await click('Copiar confirmación');
+    expect(await screen.findByRole('dialog', { name: 'Confirmación' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Texto de la confirmación')).toHaveValue(TEXT);
+    expect(screen.queryByText('Copiado')).not.toBeInTheDocument();
+    await click('Cerrar');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
