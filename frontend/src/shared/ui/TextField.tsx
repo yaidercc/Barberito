@@ -1,32 +1,22 @@
-import { useId, type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
+import { Field } from './Field';
 
 interface TextFieldProps extends ComponentProps<'input'> {
   label: string;
   error?: string;
 }
 
-/** Campo de texto con su etiqueta y su error, asociados para lectores de pantalla. */
+/** Campo de texto de una línea, también para fechas, horas y números. */
 export function TextField({ label, error, ...props }: TextFieldProps) {
-  const id = useId();
-  const errorId = `${id}-error`;
-
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-muted">
-        {label}
-      </label>
-      <input
-        id={id}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : undefined}
-        className="min-h-12 w-full rounded-xl border border-faint bg-card px-4 text-base text-cream aria-invalid:border-bad"
-        {...props}
-      />
-      {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-bad">
-          {error}
-        </p>
+    <Field label={label} error={error}>
+      {(control) => (
+        <input
+          {...control}
+          className="min-h-12 w-full rounded-xl border border-faint bg-card px-4 text-base text-cream aria-invalid:border-bad"
+          {...props}
+        />
       )}
-    </div>
+    </Field>
   );
 }
