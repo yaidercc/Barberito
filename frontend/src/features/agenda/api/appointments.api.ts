@@ -21,6 +21,12 @@ export interface NewAppointment {
   source: 'PANEL' | 'VOICE';
 }
 
+/** El precio lo pone la base de datos, según el servicio. */
+export interface CreatedAppointment {
+  id: string;
+  price: number;
+}
+
 export interface AppointmentMove {
   id: string;
   startsAt: Date;
@@ -49,8 +55,7 @@ export async function fetchSlots({ serviceId, date, movingId }: SlotsQuery): Pro
   return slots.map((slot) => new Date(slot.starts_at));
 }
 
-/** Devuelve el id de la cita creada. */
-export async function createAppointment(input: NewAppointment): Promise<string> {
+export async function createAppointment(input: NewAppointment): Promise<CreatedAppointment> {
   const client =
     'id' in input.client
       ? { p_client_id: input.client.id }
@@ -66,7 +71,7 @@ export async function createAppointment(input: NewAppointment): Promise<string> 
       p_source: input.source,
     }),
   );
-  return appointment.id;
+  return { id: appointment.id, price: appointment.price };
 }
 
 export async function rescheduleAppointment(input: AppointmentMove): Promise<void> {

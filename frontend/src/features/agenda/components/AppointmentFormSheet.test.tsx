@@ -1,10 +1,11 @@
 import { fireEvent, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { searchClients } from '@/features/clients/api/clients.api';
 import { fetchActiveServices, type Service } from '@/features/services/api/services.api';
 import { AppError } from '@/shared/lib/errors';
 import type { Range } from '@/shared/lib/intervals';
 import { at, barber, makeAppointment, MONDAY } from '@/test/agenda';
+import { installClipboard } from '@/test/clipboard';
 import { renderWithProviders } from '@/test/render';
 import {
   createAppointment,
@@ -39,6 +40,7 @@ const onClose = vi.fn();
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.mocked(createAppointment).mockResolvedValue({ id: 'cita-nueva', price: 25000 });
   vi.mocked(searchClients).mockResolvedValue([CLIENT]);
   vi.mocked(fetchActiveServices).mockResolvedValue([CORTE, COMBO]);
   // El combo no cabe a las 3:30.
@@ -48,6 +50,8 @@ beforeEach(() => {
       .map((time) => at(time)),
   );
 });
+
+afterEach(() => vi.unstubAllGlobals());
 
 function open(props: { within?: Range; moving?: Appointment; draft?: BookingDraft } = {}) {
   renderWithProviders(
@@ -86,6 +90,25 @@ describe('agendar', () => {
     });
     await click('Listo');
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('al terminar copia la confirmación, con el precio que guardó la base', async () => {
+    const writeText = installClipboard();
+    vi.mocked(createAppointment).mockResolvedValue({ id: 'cita-nueva', price: 28000 });
+    open();
+    await fill();
+    await submit();
+    await click('Copiar confirmación');
+    expect(await screen.findByText('Copiado')).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(`¡Hola Carlos! 💈
+Tu cita en *Barbería Cabrera* quedó agendada:
+
+📅 *Lunes 16 de noviembre*
+🕓 *4:00 p. m.*
+✂️ Corte · $28.000
+
+Llega 5 minutos antes.`);
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('con los datos de la voz se abre lleno y se guarda con origen VOICE', async () => {

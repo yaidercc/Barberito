@@ -4,6 +4,7 @@ import {
   createAppointment,
   rescheduleAppointment,
   type AppointmentMove,
+  type CreatedAppointment,
   type NewAppointment,
 } from '../api/appointments.api';
 import { useAgendaRefresh } from './useAgendaRefresh';
@@ -13,11 +14,11 @@ export function useSaveAppointment() {
   const queryClient = useQueryClient();
   const refresh = useAgendaRefresh();
 
-  async function create(input: NewAppointment): Promise<string> {
+  async function create(input: NewAppointment): Promise<CreatedAppointment> {
     try {
-      const id = await createAppointment(input);
+      const created = await createAppointment(input);
       void queryClient.invalidateQueries({ queryKey: queryKeys.clients.all });
-      return id;
+      return created;
     } finally {
       refresh();
     }

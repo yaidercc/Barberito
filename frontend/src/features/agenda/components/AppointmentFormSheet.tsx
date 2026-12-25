@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import type { Barber } from '@/features/barber/api/barber.api';
 import { ClientPicker, type ClientSelection } from '@/features/clients/components/ClientPicker';
+import { CopyConfirmationButton } from '@/features/confirmation/components/CopyConfirmationButton';
+import type { ConfirmationData } from '@/features/confirmation/lib/confirmation-text';
 import type { Service } from '@/features/services/api/services.api';
 import { useServices } from '@/features/services/hooks/useServices';
 import { useToast } from '@/shared/hooks/useToast';
@@ -83,7 +85,7 @@ export function AppointmentFormSheet({
   const [confirmOutside, setConfirmOutside] = useState(false);
   const [saving, setSaving] = useState(false);
   const [changed, setChanged] = useState(draft !== undefined);
-  const [booked, setBooked] = useState<{ clientName: string; startsAt: Date } | null>(null);
+  const [booked, setBooked] = useState<ConfirmationData | null>(null);
 
   const services = useServices();
   const slots = useSlots(serviceId, date, moving?.id);
@@ -152,7 +154,7 @@ export function AppointmentFormSheet({
         showToast({ message: 'Cita actualizada' });
         onClose();
       } else if (client) {
-        await create({
+        const { price } = await create({
           client:
             client.kind === 'existing'
               ? { id: client.client.id }
@@ -164,8 +166,13 @@ export function AppointmentFormSheet({
           source: draft ? 'VOICE' : 'PANEL',
         });
         setBooked({
+          shopName: barber.shop_name,
+          note: barber.confirmation_note,
           clientName: client.kind === 'existing' ? client.client.name : client.name.trim(),
+          serviceName: services.data?.find(({ id }) => id === serviceId)?.name ?? '',
+          price,
           startsAt,
+          timezone,
         });
       }
     } catch (error) {
@@ -209,9 +216,12 @@ export function AppointmentFormSheet({
           {formatShortDate(toDateKey(booked.startsAt, timezone))},{' '}
           {formatTime(booked.startsAt, timezone)}
         </p>
-        <Button className="w-full" onClick={onClose} autoFocus>
-          Listo
-        </Button>
+        <div className="flex flex-col gap-2">
+          <CopyConfirmationButton data={booked} autoFocus />
+          <Button variant="secondary" onClick={onClose}>
+            Listo
+          </Button>
+        </div>
       </Sheet>
     );
   }

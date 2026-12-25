@@ -73,7 +73,7 @@ export function useVoiceDraft(barber: Barber, { draft, match }: VoiceResult, onB
     setSaving(true);
     setError(null);
     try {
-      const id = await create({
+      const { id } = await create({
         client:
           client.kind === 'existing'
             ? { id: client.client.id }

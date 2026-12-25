@@ -67,7 +67,7 @@ beforeEach(() => {
   vi.mocked(fetchSlots).mockResolvedValue(
     ['14:15', '15:00', '15:30', '16:30', '18:30'].map((time) => at(time)),
   );
-  vi.mocked(createAppointment).mockResolvedValue('cita-nueva');
+  vi.mocked(createAppointment).mockResolvedValue({ id: 'cita-nueva', price: 15000 });
 });
 afterEach(() => {
   vi.useRealTimers();
