@@ -16,7 +16,7 @@
 
 ## 4. Perfil y preferencias
 
-- [ ] 4.1 Crear `SlotIntervalSection`. Verificar con tests los escenarios "Cambiar a 30 minutos" y "Falla el cambio". Commit: `feat(settings): choose slot interval`
+- [x] 4.1 Crear `SlotIntervalSection`. Verificar con tests los escenarios "Cambiar a 30 minutos" y "Falla el cambio". Commit: `feat(settings): choose slot interval`
 - [ ] 4.2 Crear `ConfirmationSection` y `ConfirmationFormSheet`. Verificar con tests los escenarios de "Datos de la confirmación desde Ajustes". Commit: `feat(settings): edit address and confirmation note`
 - [ ] 4.3 Crear `ProfileSection` y `ProfileFormSheet`, y dejar `SettingsPage` con las secciones en el orden del diseño. Verificar con tests los escenarios de "Editar el perfil desde Ajustes" y que se puede cerrar sesión aunque todo falle. Commit: `feat(settings): edit profile`
 
