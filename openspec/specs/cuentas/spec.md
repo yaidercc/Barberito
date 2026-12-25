@@ -141,17 +141,6 @@ El barbero SHALL poder cambiar desde Ajustes su nombre y el de su barbería. Los
 - **WHEN** guarda un nombre de una letra o solo con espacios
 - **THEN** ve el error junto al campo y no se guarda nada
 
-### Requirement: Datos de la confirmación desde Ajustes
-El barbero SHALL poder cambiar la dirección y la nota que verán sus clientes en la confirmación. Las dos son opcionales y tienen hasta 200 caracteres.
-
-#### Scenario: Cambiar la dirección y la nota
-- **WHEN** escribe una dirección y una nota, y guarda
-- **THEN** Ajustes las muestra y siguen ahí al volver a abrir la app
-
-#### Scenario: Dejar vacíos
-- **WHEN** borra la dirección y la nota, y guarda
-- **THEN** quedan vacías y Ajustes indica que no hay dirección ni nota
-
 ### Requirement: Intervalo de agenda desde Ajustes
 El barbero SHALL poder escoger en Ajustes cada cuánto se ofrecen horas para agendar: 15, 30 o 60 minutos. El cambio se guarda al tocar la opción.
 
@@ -166,3 +155,26 @@ El barbero SHALL poder escoger en Ajustes cada cuánto se ofrecen horas para age
 #### Scenario: Citas ya agendadas
 - **WHEN** tiene una cita a las 10:15 y cambia el intervalo a 60 minutos
 - **THEN** la cita no cambia
+
+### Requirement: Nota de la confirmación desde Ajustes
+El barbero SHALL poder cambiar la nota que verán sus clientes en la confirmación. Es opcional y tiene hasta 200 caracteres. Mientras la edita, SHALL ver una vista previa del texto con una cita de ejemplo. Ajustes MUST NOT pedir la dirección, porque la confirmación no la incluye.
+
+#### Scenario: Cambiar la nota
+- **WHEN** escribe una nota y guarda
+- **THEN** Ajustes la muestra y sigue ahí al volver a abrir la app
+
+#### Scenario: Dejar vacía
+- **WHEN** borra la nota y guarda
+- **THEN** queda vacía y Ajustes indica que no hay nota
+
+#### Scenario: Vista previa
+- **WHEN** cambia la nota sin guardar
+- **THEN** la vista previa muestra la nota nueva y la guardada no cambia
+
+#### Scenario: Vista previa sin datos reales
+- **WHEN** ve la vista previa
+- **THEN** el cliente, la hora y el servicio son un ejemplo, identificado como tal, y no una cita real
+
+#### Scenario: Dirección ya guardada
+- **WHEN** el barbero tenía una dirección guardada y cambia la nota
+- **THEN** la dirección no aparece en Ajustes y su valor en la base de datos no cambia

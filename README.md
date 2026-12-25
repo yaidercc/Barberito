@@ -155,7 +155,7 @@ El panel de la base de datos (Studio) queda en <http://127.0.0.1:54323>.
 - [x] **Fase 4:** agenda, Hoy y Calendario
 - [x] **Fase 5:** reserva por voz
 - [x] **Fase 6:** ajustes
-- [ ] **Fase 7:** confirmación por WhatsApp
+- [x] **Fase 7:** confirmación por WhatsApp
 - [ ] **Fase 8:** ganancias
 - [ ] **Fase 9:** PWA y despliegue
 

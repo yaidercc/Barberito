@@ -36,7 +36,7 @@ El detalle de cada fase está en `docs/07-plan-de-implementacion.md`. Lee solo l
 | [x] | `fase-4-agenda` | `05` §B, `04` §4–5 y §7, `06` (Hoy, Calendario, NewAppointmentSheet) |
 | [x] | `fase-5-voz` | `08`, `04` §8 |
 | [x] | `fase-6-ajustes` | `04` §4–5, `06` (Ajustes) |
-| [ ] | `fase-7-confirmacion-whatsapp` | `09`, `04` §6 |
+| [x] | `fase-7-confirmacion-whatsapp` | `09`, `04` §6 |
 | [ ] | `fase-8-ganancias` | `04` §7, `06` (Ganancias) |
 | [ ] | `fase-9-pwa-despliegue` | `02` (despliegue), `06` (PWA) |
 

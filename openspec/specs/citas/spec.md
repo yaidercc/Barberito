@@ -193,6 +193,10 @@ El barbero SHALL poder agendar desde Hoy o el Calendario escogiendo cliente, ser
 - **WHEN** escoge cliente, servicio y hora, y guarda
 - **THEN** ve "Cita agendada" con el cliente, el día y la hora, y la cita aparece en la agenda
 
+#### Scenario: Copiar la confirmación al terminar
+- **WHEN** en "Cita agendada" toca "Copiar confirmación"
+- **THEN** el texto de esa cita queda copiado y ve "Copiado"
+
 #### Scenario: Cambiar el servicio o la fecha
 - **WHEN** ya escogió una hora y cambia a un servicio o una fecha en que esa hora no cabe
 - **THEN** la hora deja de estar escogida y ve las horas disponibles
@@ -222,7 +226,7 @@ El barbero SHALL poder agendar desde Hoy o el Calendario escogiendo cliente, ser
 - **THEN** ve "No tienes servicios activos" en vez de una lista vacía
 
 ### Requirement: Detalle y acciones de una cita
-Al tocar una cita, el barbero SHALL ver cliente, teléfono, servicio, fecha, hora, precio y notas. Una cita `BOOKED` se puede marcar como hecha o no asistió, mover o cancelar. Una cita `DONE` se puede devolver a agendada.
+Al tocar una cita, el barbero SHALL ver cliente, teléfono, servicio, fecha, hora, precio y notas. Una cita `BOOKED` se puede marcar como hecha o no asistió, mover o cancelar, y se puede copiar su confirmación. Una cita `DONE` se puede devolver a agendada.
 
 #### Scenario: Marcar como hecha desde la lista
 - **WHEN** toca el botón ✓ de una cita `BOOKED` en la línea de tiempo
@@ -235,6 +239,14 @@ Al tocar una cita, el barbero SHALL ver cliente, teléfono, servicio, fecha, hor
 #### Scenario: Una acción falla
 - **WHEN** no se puede cambiar el estado
 - **THEN** ve el motivo en español y la cita se muestra con su estado real
+
+#### Scenario: Copiar la confirmación desde el detalle
+- **WHEN** toca "Copiar confirmación" en una cita `BOOKED`
+- **THEN** el texto de esa cita queda copiado y ve "Copiado"
+
+#### Scenario: Cita ya hecha
+- **WHEN** abre el detalle de una cita `DONE`
+- **THEN** no ve "Copiar confirmación"
 
 ### Requirement: Deshacer un cambio de estado
 Después de marcar una cita como hecha, no asistió o cancelada, el barbero SHALL ver un aviso con el botón "Deshacer" durante al menos 6 segundos.
