@@ -5,7 +5,7 @@
 
 ## 2. Cuentas
 
-- [ ] 2.1 Crear `summarize.ts` con `summarize` y `groupByWeek`. Verificar con tests los escenarios de "Qué cuenta como ganancia", "Datos del periodo" y las semanas de un mes, con meses de 28, 29, 30 y 31 días. Commit: `feat(earnings): summarize done appointments`
+- [x] 2.1 Crear `summarize.ts` con `summarize` y `groupByWeek`. Verificar con tests los escenarios de "Qué cuenta como ganancia", "Datos del periodo" y las semanas de un mes, con meses de 28, 29, 30 y 31 días. Commit: `feat(earnings): summarize done appointments`
 - [ ] 2.2 Crear `compare.ts` con `comparableEnd` y `changePercent`. Verificar con tests los escenarios de "Comparación con el periodo anterior". Commit: `feat(earnings): compare with previous period`
 
 ## 3. Pantalla
