@@ -7,6 +7,8 @@ const DURATION_MS = 8_000;
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastOptions | null>(null);
 
+  const actions = toast?.actions ?? [];
+
   // Cada aviso es un objeto nuevo, así que el tiempo vuelve a empezar aunque el texto se repita.
   useEffect(() => {
     if (!toast) return;
@@ -23,19 +25,28 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         className="pointer-events-none fixed inset-x-0 bottom-20 z-20 mx-auto max-w-3xl pr-24 pl-4"
       >
         {toast && (
-          <div className="pointer-events-auto flex min-h-14 items-center justify-between gap-3 rounded-xl bg-cream py-1 pr-1 pl-4 text-ink shadow-lg">
+          <div
+            className={`pointer-events-auto flex min-h-14 justify-between rounded-xl bg-cream py-1 pr-1 pl-4 text-ink shadow-lg ${
+              actions.length > 1 ? 'flex-col' : 'items-center gap-3'
+            }`}
+          >
             <span className="py-2">{toast.message}</span>
-            {toast.action && (
-              <button
-                type="button"
-                className="min-h-12 shrink-0 px-3 font-semibold text-red-ink"
-                onClick={() => {
-                  setToast(null);
-                  toast.action?.onClick();
-                }}
-              >
-                {toast.action.label}
-              </button>
+            {actions.length > 0 && (
+              <div className="flex shrink-0 justify-end">
+                {actions.map(({ label, onClick }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    className="min-h-12 shrink-0 px-3 font-semibold text-red-ink"
+                    onClick={() => {
+                      setToast(null);
+                      onClick();
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
         )}

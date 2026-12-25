@@ -1,8 +1,14 @@
 import { createContext, use } from 'react';
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 export interface ToastOptions {
   message: string;
-  action?: { label: string; onClick: () => void };
+  /** Con más de una, van en una fila debajo del mensaje. */
+  actions?: ToastAction[];
 }
 
 /** Muestra un aviso; reemplaza el que haya. */

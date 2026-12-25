@@ -38,7 +38,7 @@ export function useSaveService(barberId: string) {
           ? { message: `${service.name} está activo` }
           : {
               message: `${service.name} quedó desactivado`,
-              action: { label: 'Deshacer', onClick: () => void setActive(service, true) },
+              actions: [{ label: 'Deshacer', onClick: () => void setActive(service, true) }],
             },
       );
     } catch (error) {

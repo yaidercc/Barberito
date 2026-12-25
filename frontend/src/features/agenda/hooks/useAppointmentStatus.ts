@@ -30,10 +30,10 @@ export function useAppointmentStatus() {
     onSuccess: (_data, { id, status }) =>
       showToast({
         message: MESSAGES[status],
-        action:
+        actions:
           status === 'BOOKED'
             ? undefined
-            : { label: 'Deshacer', onClick: () => changeStatus(id, 'BOOKED') },
+            : [{ label: 'Deshacer', onClick: () => changeStatus(id, 'BOOKED') }],
       }),
     onError: (error) => showToast({ message: error.message }),
     onSettled: () => {

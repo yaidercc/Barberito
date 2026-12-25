@@ -62,7 +62,10 @@ describe('avisos', () => {
     return (
       <button
         onClick={() =>
-          showToast({ message: 'Cita cancelada', action: { label: 'Deshacer', onClick: onUndo } })
+          showToast({
+            message: 'Cita cancelada',
+            actions: [{ label: 'Deshacer', onClick: onUndo }],
+          })
         }
       >
         Cancelar
@@ -95,6 +98,50 @@ describe('avisos', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Deshacer' }));
     expect(onUndo).toHaveBeenCalledOnce();
     expect(screen.queryByText('Cita cancelada')).not.toBeInTheDocument();
+  });
+
+  it('con dos acciones, cada una hace lo suyo y quita el aviso', () => {
+    const onCopy = vi.fn();
+    const onUndo = vi.fn();
+    function Two() {
+      const showToast = useToast();
+      const actions = [
+        { label: 'Copiar confirmación', onClick: onCopy },
+        { label: 'Deshacer', onClick: onUndo },
+      ];
+      return <button onClick={() => showToast({ message: 'Cita', actions })}>Agendar</button>;
+    }
+    render(
+      <ToastProvider>
+        <Two />
+      </ToastProvider>,
+    );
+    const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+    click('Agendar');
+    click('Copiar confirmación');
+    expect(onCopy).toHaveBeenCalledOnce();
+    expect(onUndo).not.toHaveBeenCalled();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    click('Agendar');
+    click('Deshacer');
+    expect(onUndo).toHaveBeenCalledOnce();
+    expect(onCopy).toHaveBeenCalledOnce();
+  });
+
+  it('sin acciones solo muestra el mensaje', () => {
+    function Plain() {
+      const showToast = useToast();
+      return <button onClick={() => showToast({ message: 'Guardado' })}>Guardar</button>;
+    }
+    render(
+      <ToastProvider>
+        <Plain />
+      </ToastProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+    const status = screen.getByRole('status');
+    expect(status).toHaveTextContent('Guardado');
+    expect(status.querySelector('button')).toBeNull();
   });
 
   it('un aviso nuevo reinicia el tiempo', () => {

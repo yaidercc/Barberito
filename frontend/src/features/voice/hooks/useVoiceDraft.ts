@@ -87,7 +87,7 @@ export function useVoiceDraft(barber: Barber, { draft, match }: VoiceResult, onB
       const when = `${formatShortDate(toDateKey(startsAt, timezone))}, ${formatTime(startsAt, timezone)}`;
       showToast({
         message: `${clientName}: ${when}`,
-        action: { label: 'Deshacer', onClick: () => changeStatus(id, 'CANCELLED') },
+        actions: [{ label: 'Deshacer', onClick: () => changeStatus(id, 'CANCELLED') }],
       });
       onBooked();
     } catch (failure) {

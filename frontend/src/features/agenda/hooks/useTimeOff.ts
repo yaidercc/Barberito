@@ -45,7 +45,7 @@ export function useTimeOff(barberId: string) {
       await deleteTimeOff(timeOff.id);
       showToast({
         message: 'Bloqueo quitado',
-        action: { label: 'Deshacer', onClick: () => void restore(timeOff) },
+        actions: [{ label: 'Deshacer', onClick: () => void restore(timeOff) }],
       });
     } catch (error) {
       showToast({ message: toAppError(error).message });
