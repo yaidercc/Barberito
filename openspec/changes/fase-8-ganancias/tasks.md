@@ -10,7 +10,7 @@
 
 ## 3. Pantalla
 
-- [ ] 3.1 Crear `earnings.api.ts` y `useEarnings`, e invalidar las ganancias desde `useAgendaRefresh`. Verificar con tests que se pide cada periodo por separado, que marcar una cita como hecha actualiza el total y que un fallo del periodo anterior no tapa el actual. Commit: `feat(earnings): load earnings`
+- [x] 3.1 Crear `earnings.api.ts` y `useEarnings`, e invalidar las ganancias desde `useAgendaRefresh`. Verificar con tests que se pide cada periodo por separado, que marcar una cita como hecha actualiza el total y que un fallo del periodo anterior no tapa el actual. Commit: `feat(earnings): load earnings`
 - [ ] 3.2 Armar `EarningsPage` con el encabezado, `EarningsTotal` y `EarningsStats`. Verificar con tests los escenarios de "Escoger el periodo", el periodo vacío y el error con "Reintentar". Commit: `feat(earnings): show totals by period`
 - [ ] 3.3 Crear `EarningsBars` para la semana y el mes. Verificar con tests los escenarios de "Barras del periodo". Commit: `feat(earnings): add period bars`
 

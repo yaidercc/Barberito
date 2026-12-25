@@ -14,6 +14,10 @@ export const queryKeys = {
     all: ['agenda'] as const,
     range: (from: DateKey, to: DateKey) => ['agenda', from, to] as const,
   },
+  earnings: {
+    all: ['earnings'] as const,
+    range: (from: DateKey, to: DateKey) => ['earnings', from, to] as const,
+  },
   slots: {
     all: ['slots'] as const,
     of: (serviceId: string, date: DateKey, movingId?: string) =>
