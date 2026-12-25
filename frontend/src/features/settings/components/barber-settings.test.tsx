@@ -7,6 +7,7 @@ import { AppError } from '@/shared/lib/errors';
 import { barber } from '@/test/agenda';
 import { renderWithProviders } from '@/test/render';
 import { ConfirmationSection } from './ConfirmationSection';
+import { ProfileSection } from './ProfileSection';
 import { SlotIntervalSection } from './SlotIntervalSection';
 
 vi.mock('@/features/barber/api/barber.api');
@@ -89,5 +90,42 @@ describe('confirmación para clientes', () => {
       ),
     );
     expect(updateBarber).not.toHaveBeenCalled();
+  });
+});
+
+describe('perfil', () => {
+  it('cambia el nombre de la barbería', async () => {
+    await open(ProfileSection);
+    click(/Juan Pérez/);
+    type('Nombre de la barbería', ' Barbería El Rey ');
+    click('Guardar');
+    expect(await screen.findByText('Barbería El Rey')).toBeInTheDocument();
+    expect(updateBarber).toHaveBeenCalledWith('barber-1', {
+      name: 'Juan Pérez',
+      shop_name: 'Barbería El Rey',
+    });
+  });
+
+  it.each(['J', '   '])('no acepta el nombre "%s"', async (value) => {
+    await open(ProfileSection);
+    click(/Juan Pérez/);
+    type('Tu nombre', value);
+    click('Guardar');
+    await vi.waitFor(() =>
+      expect(screen.getByLabelText('Tu nombre')).toHaveAccessibleDescription(
+        'Escribe al menos 2 letras',
+      ),
+    );
+    expect(updateBarber).not.toHaveBeenCalled();
+  });
+
+  it('si falla dice por qué y conserva lo escrito', async () => {
+    vi.mocked(updateBarber).mockRejectedValue(new AppError('NETWORK', 'Sin conexión'));
+    await open(ProfileSection);
+    click(/Juan Pérez/);
+    type('Tu nombre', 'Pedro');
+    click('Guardar');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Sin conexión');
+    expect(screen.getByLabelText('Tu nombre')).toHaveValue('Pedro');
   });
 });

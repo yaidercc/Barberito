@@ -1,40 +1,31 @@
 import { useState } from 'react';
 import { useAuth } from '@/features/auth/hooks/useAuth';
-import { useBarber } from '@/features/barber/hooks/useBarber';
+import { BarberGate } from '@/features/barber/components/BarberGate';
+import { ServicesSection } from '@/features/services/components/ServicesSection';
 import { Button } from '@/shared/ui/Button';
-import { ErrorState } from '@/shared/ui/ErrorState';
 import { PageHeader } from '@/shared/ui/PageHeader';
-import { Spinner } from '@/shared/ui/Spinner';
+import { ConfirmationSection } from '../components/ConfirmationSection';
+import { ProfileSection } from '../components/ProfileSection';
+import { SlotIntervalSection } from '../components/SlotIntervalSection';
+import { WorkingHoursSection } from '../components/WorkingHoursSection';
 
 export function SettingsPage() {
   return (
     <>
       <PageHeader title="Ajustes" />
-      <Profile />
+      <BarberGate>
+        {(barber) => (
+          <>
+            <ServicesSection barberId={barber.id} />
+            <WorkingHoursSection />
+            <SlotIntervalSection barber={barber} />
+            <ConfirmationSection barber={barber} />
+            <ProfileSection barber={barber} />
+          </>
+        )}
+      </BarberGate>
       <SignOutButton />
     </>
-  );
-}
-
-function Profile() {
-  const barber = useBarber();
-
-  if (barber.isPending) return <Spinner />;
-  if (barber.isError) {
-    return (
-      <ErrorState
-        message={barber.error.message}
-        onRetry={() => void barber.refetch()}
-        retrying={barber.isFetching}
-      />
-    );
-  }
-
-  return (
-    <div className="mb-6 rounded-2xl bg-card p-5">
-      <p className="text-lg font-semibold">{barber.data.name}</p>
-      <p className="text-muted">{barber.data.shop_name}</p>
-    </div>
   );
 }
 

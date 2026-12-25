@@ -94,7 +94,7 @@ React Hook Form y Zod, como en el inicio de sesión, con los mismos límites que
 
 ### 5. Pantalla
 
-Orden: Servicios y precios, Horario, Agenda, Confirmación para clientes, Perfil y "Cerrar sesión". Cada sección carga y falla por separado, y "Cerrar sesión" sigue disponible aunque todo falle.
+Orden: Servicios y precios, Horario, Agenda, Confirmación para clientes, Perfil y "Cerrar sesión". Servicios y horario cargan y fallan por separado. Si falla el perfil se muestra un solo aviso con "Reintentar" en lugar de las secciones, porque casi todas lo necesitan. "Cerrar sesión" sigue disponible siempre.
 
 ### 6. Tests
 

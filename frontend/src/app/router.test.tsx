@@ -6,6 +6,8 @@ import { fetchAgenda } from '@/features/agenda/api/agenda.api';
 import * as authApi from '@/features/auth/api/auth.api';
 import { fetchBarber } from '@/features/barber/api/barber.api';
 import { CalendarPage } from '@/features/calendar/pages/CalendarPage';
+import { fetchAllServices } from '@/features/services/api/services.api';
+import { fetchWorkingHours } from '@/features/settings/api/working-hours.api';
 import { AppError } from '@/shared/lib/errors';
 import { AppProviders } from './providers';
 import { routes } from './router';
@@ -14,6 +16,8 @@ vi.mock('@/features/agenda/api/agenda.api');
 vi.mock('@/features/auth/api/auth.api');
 vi.mock('@/features/barber/api/barber.api');
 vi.mock('@/features/calendar/pages/CalendarPage', { spy: true });
+vi.mock('@/features/services/api/services.api');
+vi.mock('@/features/settings/api/working-hours.api');
 
 const barber = {
   id: 'a',
@@ -45,6 +49,8 @@ beforeEach(() => {
   vi.mocked(fetchBarber).mockReset().mockResolvedValue(barber);
   vi.mocked(CalendarPage).mockReset();
   vi.mocked(fetchAgenda).mockResolvedValue({ workingHours: [], appointments: [], timeOff: [] });
+  vi.mocked(fetchAllServices).mockResolvedValue([]);
+  vi.mocked(fetchWorkingHours).mockResolvedValue([]);
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.mocked(authApi.onSessionChange).mockImplementation((listener) => {
     emit = listener;
@@ -196,6 +202,15 @@ describe('perfil', () => {
     vi.mocked(fetchBarber).mockRejectedValue(offline);
     renderApp('/app/ajustes');
     await screen.findByRole('alert');
+    expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeEnabled();
+  });
+
+  it('si un bloque de Ajustes no carga, los demás siguen sirviendo', async () => {
+    vi.mocked(fetchAllServices).mockRejectedValue(offline);
+    vi.mocked(fetchWorkingHours).mockRejectedValue(offline);
+    renderApp('/app/ajustes');
+    await vi.waitFor(() => expect(screen.getAllByRole('alert')).toHaveLength(2));
+    expect(screen.getByText('Juan Pérez')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeEnabled();
   });
 
