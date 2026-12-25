@@ -3,7 +3,8 @@
 [build]
   base = "frontend"
   command = "npm run build"
-  publish = "dist"
+  # Desde la raíz del repo, no desde base.
+  publish = "frontend/dist"
 
 # Las rutas las maneja la app: sin esto, recargar /app/calendario daría error 404.
 [[redirects]]

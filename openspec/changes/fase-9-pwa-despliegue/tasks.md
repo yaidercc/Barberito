@@ -21,7 +21,7 @@
 - [x] 4.1 Yaider crea el sitio vacío `elbarberito` en Netlify y el proyecto de Supabase, y lo enlaza. Aplicar las migraciones, después de revisar la simulación. Verificar que están las cinco y que no hay datos demo
 - [x] 4.2 Completar `[remotes.production]` con el identificador del proyecto, y enviar la configuración después de revisar las diferencias. Verificar contra el servidor que `site_url` y las URLs de redirección tienen solo `https://elbarberito.netlify.app`, que el registro se rechaza y que sin sesión no se lee ninguna tabla ni se ejecuta ninguna función
 - [x] 4.3 Yaider guarda la clave de Groq. Publicar la función de voz. Verificar que sin sesión responde `UNAUTHORIZED`
-- [ ] 4.4 Yaider crea la cuenta del barbero. Verificar que existe una sola cuenta, con su perfil, que la cuenta demo no entra y que los registros nuevos siguen desactivados: un intento de registro se rechaza
+- [x] 4.4 Yaider crea la cuenta del barbero. Verificar que existe una sola cuenta, con su perfil, que la cuenta demo no entra y que los registros nuevos siguen desactivados: un intento de registro se rechaza
 - [ ] 4.5 Publicar la app en `https://elbarberito.netlify.app`. Verificar que se puede recargar cualquier pantalla, que `http://` lleva a `https://`, que los archivos publicados no tienen claves secretas y que una frase real se interpreta bien
 - [ ] 4.6 Sacar la primera copia de los datos, fuera del repo. Verificar que incluye el perfil del barbero
 
