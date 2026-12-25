@@ -22,7 +22,7 @@
 
 ## 5. Cierre de la fase
 
-- [ ] 5.1 Verificar que `npm run db:reset`, `npm run db:test`, y en `frontend/` `npm run lint`, `npm run format:check`, `npm run build` y `npm test` pasan
-- [ ] 5.2 Verificar en el navegador a 390 px, con una cuenta local nueva sin servicios ni horario, el "Hecho cuando" de la fase: crear servicios, configurar de lunes a sábado con almuerzo, y ver que Hoy, el Calendario, el formulario y la voz lo reflejan de inmediato
-- [ ] 5.3 Verificar en el navegador con la cuenta demo: subir un precio no cambia las citas existentes, desactivar y deshacer, cerrar un día con citas, cambiar el intervalo, y cambiar la dirección, la nota y el perfil
-- [ ] 5.4 Medir los tamaños para tocar, el contraste, el foco con teclado y que no hay desplazamiento horizontal en Ajustes y sus paneles. Recargar los datos demo al final
+- [x] 5.1 Verificar que `npm run db:reset`, `npm run db:test`, y en `frontend/` `npm run lint`, `npm run format:check`, `npm run build` y `npm test` pasan
+- [x] 5.2 Verificar en el navegador a 390 px, con una cuenta local nueva sin servicios ni horario, el "Hecho cuando" de la fase: crear servicios, configurar de lunes a sábado con almuerzo, y ver que Hoy, el Calendario, el formulario y la voz lo reflejan de inmediato
+- [x] 5.3 Verificar en el navegador con la cuenta demo: subir un precio no cambia las citas existentes, desactivar y deshacer, cerrar un día con citas, cambiar el intervalo, y cambiar la dirección, la nota y el perfil
+- [x] 5.4 Medir los tamaños para tocar, el contraste, el foco con teclado y que no hay desplazamiento horizontal en Ajustes y sus paneles. Recargar los datos demo al final
