@@ -12,7 +12,7 @@
 ## 3. Horario
 
 - [x] 3.1 Crear `day-hours.ts`. Verificar con tests la conversión de ida y vuelta, bloques que se tocan, tres bloques, medianoche y cada error. Agregar a `clients_and_hours.test.sql` un bloque que termina a las `24:00`. Commit: `feat(settings): convert blocks to day hours`
-- [ ] 3.2 Crear `working-hours.api.ts`, sus hooks, `WorkingHoursSection` y `DayHoursSheet`. Verificar con tests los escenarios de "Editar el horario desde Ajustes" y "Aplicar un horario a varios días". Commit: `feat(settings): edit weekly schedule`
+- [x] 3.2 Crear `working-hours.api.ts`, sus hooks, `WorkingHoursSection` y `DayHoursSheet`. Verificar con tests los escenarios de "Editar el horario desde Ajustes" y "Aplicar un horario a varios días". Commit: `feat(settings): edit weekly schedule`
 
 ## 4. Perfil y preferencias
 
