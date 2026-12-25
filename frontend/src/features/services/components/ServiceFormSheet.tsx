@@ -21,7 +21,7 @@ interface ServiceFormSheetProps {
 }
 
 export function ServiceFormSheet({ barberId, service, services, onClose }: ServiceFormSheetProps) {
-  const { save } = useSaveService(barberId);
+  const { save, setActive } = useSaveService(barberId);
   const takenNames = services.filter(({ id }) => id !== service?.id).map(({ name }) => name);
   const {
     control,
@@ -47,6 +47,12 @@ export function ServiceFormSheet({ barberId, service, services, onClose }: Servi
       setError('root', { message: toAppError(error).message });
     }
   });
+
+  /** Cierra enseguida: el resultado sale en un aviso, que quedaría tapado por el panel. */
+  function toggleActive(current: ManagedService) {
+    void setActive(current, !current.is_active);
+    onClose();
+  }
 
   return (
     <Sheet title={service ? 'Editar servicio' : 'Nuevo servicio'} onClose={onClose} dirty={isDirty}>
@@ -100,6 +106,12 @@ export function ServiceFormSheet({ barberId, service, services, onClose }: Servi
         <Button type="submit" loading={isSubmitting}>
           {isSubmitting ? 'Guardando…' : 'Guardar'}
         </Button>
+        {/* Con cambios sin guardar se esconde: cerraría el panel y se perderían. */}
+        {service && !isDirty && (
+          <Button variant="secondary" onClick={() => toggleActive(service)}>
+            {service.is_active ? 'Desactivar' : 'Activar'}
+          </Button>
+        )}
       </form>
     </Sheet>
   );

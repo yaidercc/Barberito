@@ -142,3 +142,45 @@ describe('administrar servicios', () => {
     expect(screen.getByLabelText('Nombre')).toHaveValue('Cejas');
   });
 });
+
+describe('desactivar y activar', () => {
+  it('pasa a los desactivados y se puede deshacer', async () => {
+    await openSection();
+    click(/^Barba/);
+    click('Desactivar');
+    expect(await screen.findByText('Barba quedó desactivado')).toBeInTheDocument();
+    expect(updateService).toHaveBeenCalledWith('barba', { is_active: false });
+    await screen.findByRole('list', { name: 'Servicios desactivados' });
+    expect(names('Servicios activos')).toEqual(['Corte 30 min $25.000']);
+    expect(names('Servicios desactivados')).toEqual(['Barba 20 min $15.000']);
+
+    click('Deshacer');
+    expect(await screen.findByText('Barba está activo')).toBeInTheDocument();
+    await vi.waitFor(() => expect(names('Servicios activos')).toHaveLength(2));
+  });
+
+  it('vuelve a activar uno desactivado', async () => {
+    stored = [{ ...BARBA, is_active: false }, CORTE];
+    await openSection();
+    click(/^Barba/);
+    click('Activar');
+    await vi.waitFor(() => expect(names('Servicios activos')).toHaveLength(2));
+    expect(updateService).toHaveBeenCalledWith('barba', { is_active: true });
+  });
+
+  it('si falla, avisa por qué y todo sigue igual', async () => {
+    vi.mocked(updateService).mockRejectedValue(new AppError('NETWORK', 'Sin conexión'));
+    await openSection();
+    click(/^Barba/);
+    click('Desactivar');
+    expect(await screen.findByText('Sin conexión')).toBeInTheDocument();
+    expect(names('Servicios activos')).toHaveLength(2);
+  });
+
+  it('con cambios sin guardar no ofrece desactivar', async () => {
+    await openSection();
+    click(/^Barba/);
+    type('Nombre', 'Barba completa');
+    expect(screen.queryByRole('button', { name: 'Desactivar' })).not.toBeInTheDocument();
+  });
+});

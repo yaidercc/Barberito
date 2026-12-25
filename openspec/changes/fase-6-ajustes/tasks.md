@@ -7,7 +7,7 @@
 
 - [x] 2.1 Mover `service-color.ts` a `services/lib`. Verificar que `npm run lint`, `npm run build` y `npm test` pasan sin otros cambios. Commit: `refactor(services): own service colors`
 - [x] 2.2 Crear `service-schema.ts`, `useAllServices`, `useSaveService`, `ServicesSection` y `ServiceFormSheet` para agregar y editar. Verificar con tests los escenarios de "Administrar servicios desde Ajustes". Commit: `feat(services): add and edit services`
-- [ ] 2.3 Agregar desactivar con "Deshacer" y activar. Verificar con tests los escenarios de "Desactivar y activar desde Ajustes". Commit: `feat(services): deactivate and restore services`
+- [x] 2.3 Agregar desactivar con "Deshacer" y activar. Verificar con tests los escenarios de "Desactivar y activar desde Ajustes". Commit: `feat(services): deactivate and restore services`
 
 ## 3. Horario
 
