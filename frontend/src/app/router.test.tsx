@@ -6,6 +6,7 @@ import { fetchAgenda } from '@/features/agenda/api/agenda.api';
 import * as authApi from '@/features/auth/api/auth.api';
 import { fetchBarber } from '@/features/barber/api/barber.api';
 import { CalendarPage } from '@/features/calendar/pages/CalendarPage';
+import { fetchEarnings } from '@/features/earnings/api/earnings.api';
 import { fetchAllServices } from '@/features/services/api/services.api';
 import { fetchWorkingHours } from '@/features/settings/api/working-hours.api';
 import { AppError } from '@/shared/lib/errors';
@@ -15,6 +16,7 @@ import { routes } from './router';
 vi.mock('@/features/agenda/api/agenda.api');
 vi.mock('@/features/auth/api/auth.api');
 vi.mock('@/features/barber/api/barber.api');
+vi.mock('@/features/earnings/api/earnings.api');
 vi.mock('@/features/calendar/pages/CalendarPage', { spy: true });
 vi.mock('@/features/services/api/services.api');
 vi.mock('@/features/settings/api/working-hours.api');
@@ -49,6 +51,7 @@ beforeEach(() => {
   vi.mocked(CalendarPage).mockReset();
   vi.mocked(fetchAgenda).mockResolvedValue({ workingHours: [], appointments: [], timeOff: [] });
   vi.mocked(fetchAllServices).mockResolvedValue([]);
+  vi.mocked(fetchEarnings).mockResolvedValue([]);
   vi.mocked(fetchWorkingHours).mockResolvedValue([]);
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.mocked(authApi.onSessionChange).mockImplementation((listener) => {
